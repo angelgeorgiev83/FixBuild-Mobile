@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#133c2e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>FixBuild Mobile — Бързи Оферти (€)</title>
   <style>
     :root {
@@ -2609,6 +2612,13 @@
 
     // Boot
     loadState();
+    if (!appState.firm.name || !appState.firm.name.trim()) {
+      appState.firm.name = "Ангел Георгиев (АГ)";
+      appState.firm.initials = "АГ";
+      appState.firm.phone = "0886 321 665";
+      appState.firm.city = "гр. Пловдив";
+    }
+    loadFirmInputs();
     saveFirmSettings();
     renderQuotesList();
   </script>
