@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#133c2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FixBuild Mobile — Бързи Оферти (€)</title>
+  <style>
+    :root {
+      --bg-dark: #133c2e;
+      --bg-dark-2: #1b4d3c;
+      --bg-cream: #f7f4eb;
+      --bg-card: #ffffff;
+      --bg-soft: #efeadd;
+      --accent-gold: #e5a93c;
+      --accent-gold-dark: #c98d22;
+      --text-main: #182620;
+      --text-muted: #5c6b64;
+      --border: #dfd8c8;
+      --danger: #c93b3b;
+      --success: #1f7a53;
+      --shadow: 0 4px 16px rgba(19, 60, 46, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-main);
+      padding-bottom: 84px;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #b8d1c7;
+    }
+
+    .top-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f7e4b8;
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-dark {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .card-warn {
+      background: #fff9eb;
+      border: 1px solid #ecd296;
+    }
+
+    .card-private {
+      background: #f1f7f4;
+      border: 1px solid #b8d8c9;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-block {
+      width: 100%;
+    }
+    .btn-primary {
+      background: var(--bg-dark);
+      color: #fff;
+    }
+    .btn-gold {
+      background: var(--accent-gold);
+      color: var(--bg-dark);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--bg-dark);
+      border: 1.5px solid var(--bg-dark);
+    }
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: #fdecec;
+      color: var(--danger);
+      border: 1px solid #f5c2c2;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* Inputs */
+    .field {
+      margin-bottom: 11px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--bg-dark);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Mode Pills */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      border-color: var(--bg-dark);
+      background: #eef6f2;
+    }
+    .mode-btn strong {
+      display: block;
+      font-size: 13px;
+      color: var(--bg-dark);
+    }
+    .mode-btn span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Marko AI Box */
+    .marko-box {
+      background: #164434;
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .marko-box textarea {
+      background: rgba(255, 255, 255, 0.96);
+      border: none;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .marko-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* SVG Room Diagram */
+    .diagram-wrap {
+      background: #faf8f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .area-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .badge {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-green {
+      background: #e3f3ec;
+      border-color: #b7decb;
+      color: var(--bg-dark);
+    }
+
+    /* Line Items */
+    .item-row {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .item-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .item-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .item-controls input {
+      padding: 7px 9px;
+      font-size: 14px;
+    }
+
+    /* Checkboxes for Hidden Costs */
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed #e2cfa2;
+    }
+    .chk-row:last-child {
+      border-bottom: none;
+    }
+    .chk-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--bg-dark);
+      flex-shrink: 0;
+    }
+    .chk-body {
+      flex: 1;
+    }
+    .chk-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .chk-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .chk-input {
+      width: 92px !important;
+      padding: 6px 8px !important;
+      font-size: 14px !important;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Sticky Bottom Summary Bar inside Editor */
+    .quote-summary-box {
+      background: var(--bg-dark);
+      color: #fff;
+      border-radius: 15px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+      color: #d6e6df;
+    }
+    .sum-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 60;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--bg-dark);
+      font-weight: 800;
+    }
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 32, 26, 0.6);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-sheet {
+      background: var(--bg-cream);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Client Quote Document Preview */
+    .doc-paper {
+      background: #fff;
+      border: 1px solid #d5cfc0;
+      border-radius: 12px;
+      padding: 18px;
+      color: #111;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--bg-dark);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 12.5px;
+    }
+    .doc-table th {
+      background: var(--bg-dark);
+      color: #fff;
+      text-align: left;
+      padding: 7px 6px;
+      font-weight: 600;
+    }
+    .doc-table td {
+      border-bottom: 1px solid #e6e1d3;
+      padding: 7px 6px;
+      vertical-align: top;
+    }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #182620;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .topbar,
+      .bottom-nav,
+      .no-print {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: none !important;
+        display: block !important;
+      }
+      .modal-sheet {
+        max-height: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+      .doc-paper {
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" id="hdrInitials">АГ</div>
+      <div>
+        <div class="brand-title">FixBuild Mobile</div>
+        <div class="brand-sub" id="hdrSub">Ангел Георгиев • Пловдив • €</div>
+      </div>
+    </div>
+    <button class="top-pill" onclick="startNewQuote()">+ Нова оферта</button>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: ОФЕРТИ ==================== -->
+    <section id="view-quotes" class="view active">
+      <div class="card card-dark">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:12px; color:#b8d1c7; text-transform:uppercase; letter-spacing:0.5px;">Одобрени оферти</div>
+            <div id="dashApprovedTotal" style="font-size:28px; font-weight:800; color:var(--accent-gold); margin-top:2px;">0,00 €</div>
+            <div id="dashStatsSub" style="font-size:12px; color:#d6e6df; margin-top:4px;">0 одобрени • 0 чакащи отговор</div>
+          </div>
+          <button class="btn btn-gold" onclick="startNewQuote()">+ Нова</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="quoteSearch" placeholder="🔍 Търси по клиент или адрес..." oninput="renderQuotesList()" />
+        <label class="btn btn-soft btn-sm" style="white-space:nowrap; cursor:pointer;">
+          📂 Зареди .json
+          <input type="file" accept=".json" style="display:none;" onchange="importQuoteJson(event)" />
+        </label>
+      </div>
+
+      <div id="quotesListContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 1B: РЕДАКТОР НА ОФЕРТА ==================== -->
+    <section id="view-editor" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <button class="btn btn-soft btn-sm" onclick="switchTab('quotes')">← Към списъка</button>
+        <span id="edOfferBadge" class="badge badge-green">Оферта № 2027-001</span>
+      </div>
+
+      <!-- Marko AI Voice / Quick Text -->
+      <div class="marko-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">🎙️ Марко AI — диктувай или опиши обекта</strong>
+          <span style="font-size:11px; color:#b8d1c7;">Бързо попълване</span>
+        </div>
+        <textarea id="markoInput" rows="2" placeholder="Пример: Иван Петров, ж.к. Тракия, хол 5 на 4, височина 2.60, грунд, шпакловка и латекс"></textarea>
+        <div class="marko-actions">
+          <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="startVoiceDictation()">🎤 Говори</button>
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="parseMarkoText()">⚡ Подреди офертата</button>
+        </div>
+      </div>
+
+      <!-- Client & Mode -->
+      <div class="card">
+        <div class="section-title">1. Клиент и вид оферта</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Име на клиент *</label>
+            <input type="text" id="edClientName" placeholder="напр. Иван Петров" oninput="syncEditorMeta()" />
+          </div>
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" id="edClientPhone" placeholder="088..." oninput="syncEditorMeta()" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Адрес / Обект</label>
+            <input type="text" id="edClientAddress" placeholder="гр. Пловдив, ул. ..." oninput="syncEditorMeta()" />
+          </div>
+          <div class="field">
+            <label>Валидност (дни)</label>
+            <input type="number" id="edValidDays" value="15" min="1" oninput="syncEditorMeta()" />
+          </div>
+        </div>
+
+        <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Режим на ценообразуване:</label>
+        <div class="mode-grid">
+          <div class="mode-btn" id="mode-labor" onclick="setPricingMode('labor')">
+            <strong>Само труд (Препоръчано)</strong>
+            <span>Материалите са от клиента (пази прага за ДДС)</span>
+          </div>
+          <div class="mode-btn" id="mode-split" onclick="setPricingMode('split')">
+            <strong>С разбивка (Труд + Материал)</strong>
+            <span>Отделни сметки за труд и материали с фира</span>
+          </div>
+          <div class="mode-btn" id="mode-combined" onclick="setPricingMode('combined')">
+            <strong>Обща цена с материал</strong>
+            <span>Единна сума за клиента</span>
+          </div>
+          <div class="mode-btn" id="mode-facade" onclick="setPricingMode('facade')">
+            <strong>Фасада / Топлоизолация</strong>
+            <span>Стени без прозорци, ъгли, дюбели, мазилка</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room / Facade Geometry Calculator -->
+      <div class="card">
+        <div class="section-title">
+          <span>2. Размери на помещение / фасада</span>
+          <button class="btn btn-soft btn-sm" onclick="addRoom()">+ Стая</button>
+        </div>
+
+        <div id="roomTabs" style="display:flex; gap:6px; overflow-x:auto; margin-bottom:10px; padding-bottom:2px;"></div>
+
+        <div id="roomEditorBody"></div>
+      </div>
+
+      <!-- Labor Items -->
+      <div class="card">
+        <div class="section-title">
+          <span>3. Дейности — Труд (€)</span>
+          <button class="btn btn-primary btn-sm" onclick="openCatalogModal('labor')">+ Добави труд</button>
+        </div>
+        <div id="edLaborList"></div>
+      </div>
+
+      <!-- Material Items (shown when mode is split or combined, or user adds materials) -->
+      <div class="card" id="edMaterialsCard">
+        <div class="section-title">
+          <span>4. Материали с включена фира (€)</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="autoCalcMaterialsFromLabor()">🪄 Сметни по труда</button>
+            <button class="btn btn-primary btn-sm" onclick="openCatalogModal('material')">+ Материал</button>
+          </div>
+        </div>
+        <div id="edMaterialList"></div>
+      </div>
+
+      <!-- HIDDEN COSTS (PRIVATE - NEVER SHOWN TO CLIENT) -->
+      <div class="card card-warn">
+        <div class="section-title" style="color:#7c5200;">
+          <span>🔒 Скрито разпределение само в труда</span>
+          <span class="badge" style="background:#f5e1b0; border-color:#dfc075;">Невидимо за клиента</span>
+        </div>
+        <p class="muted" style="margin-top:0; font-size:12px;">
+          Избраните разходи се разпределят автоматично и пропорционално в единичните цени на труда, за да не остават за Ваша сметка:
+        </p>
+
+        <div class="chk-row">
+          <input type="checkbox" id="chkUnforeseen" onchange="recalcAndRender()" />
+          <div class="chk-body">
+            <div class="chk-title">Непредвидени разходи (% върху труда)</div>
+            <div class="chk-desc">За криви стени, корекции и дребни довършителни работи</div>
+          </div>
+          <input type="number" id="valUnforeseenPct" class="chk-input" value="10" min="0" max="50" step="1" oninput="recalcAndRender()" />
+        </div>
+
+        <div class="chk-row">
+          <input type="checkbox" id="chkOrg" onchange="recalcAndRender()" />
+          <div class="chk-body">
+            <div class="chk-title">Обща работа и организация (€)</div>
+            <div class="chk-desc">Качване на материали, опаковане, почистване, изнасяне</div>
+          </div>
+          <input type="number" id="valOrgEur" class="chk-input" value="150" min="0" step="10" oninput="recalcAndRender()" />
+        </div>
+
+        <div class="chk-row">
+          <input type="checkbox" id="chkTransport" onchange="recalcAndRender()" />
+          <div class="chk-body">
+            <div class="chk-title">Транспорт и гориво в Пловдив (€)</div>
+            <div class="chk-desc">Курсове до обекта и строителните складове</div>
+          </div>
+          <input type="number" id="valTransportEur" class="chk-input" value="60" min="0" step="5" oninput="recalcAndRender()" />
+        </div>
+
+        <div class="chk-row">
+          <input type="checkbox" id="chkOverhead" onchange="recalcAndRender()" />
+          <div class="chk-body">
+            <div class="chk-title">Фирмени и осигурителни разходи (€)</div>
+            <div class="chk-desc">База 12,50 €/работен ден (250 €/мес. ÷ 20 дни) или ръчна сума</div>
+          </div>
+          <input type="number" id="valOverheadEur" class="chk-input" value="75" min="0" step="5" oninput="recalcAndRender()" />
+        </div>
+      </div>
+
+      <!-- PRIVATE PROFIT & DAILY WAGE CALCULATOR -->
+      <div class="card card-private">
+        <div class="section-title" style="color:var(--bg-dark);">
+          <span>💰 Моята чиста печалба и надник</span>
+          <span class="badge badge-green">Само за мен</span>
+        </div>
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:6px;">
+            <label>Очаквани работни дни</label>
+            <input type="number" id="edWorkDays" value="5" min="0.5" step="0.5" oninput="recalcAndRender()" />
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label>Симулация отстъпка (%)</label>
+            <input type="number" id="edDiscountPct" value="0" min="0" max="40" step="1" oninput="recalcAndRender()" />
+          </div>
+        </div>
+        <div id="privateProfitStats" style="font-size:13px; margin-top:6px;"></div>
+      </div>
+
+      <!-- QUOTE SUMMARY & EXPORT ACTIONS -->
+      <div class="quote-summary-box">
+        <div class="sum-line">
+          <span>Труд за клиента (с включени скрити такси):</span>
+          <strong id="sumLaborClient">0,00 €</strong>
+        </div>
+        <div class="sum-line" id="sumMatRow">
+          <span>Материали (с технологична фира):</span>
+          <strong id="sumMatClient">0,00 €</strong>
+        </div>
+        <div class="sum-total">
+          <span>ОБЩО ЗА КЛИЕНТА:</span>
+          <span id="sumGrandTotal">0,00 €</span>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn btn-gold" onclick="openPreviewModal()">👁️ Преглед / Viber</button>
+          <button class="btn btn-soft" onclick="exportOfferForDesktop()">⬇️ За FixBuild (.json)</button>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <button class="btn btn-soft btn-sm" onclick="markQuoteApproved()">✅ Одобрена (към Обекти)</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCurrentQuote()">🗑️ Изтрий офертата</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ОБЕКТИ ==================== -->
+    <section id="view-projects" class="view">
+      <div class="card card-dark">
+        <div style="font-size:12px; color:#b8d1c7;">АКТИВНИ И ЗАВЪРШЕНИ ОБЕКТИ</div>
+        <div id="projSummaryLine" style="font-size:18px; font-weight:800; color:var(--accent-gold); margin-top:4px;">0 активни обекта</div>
+        <div class="muted" style="color:#d6e6df; font-size:12px; margin-top:3px;">Когато клиент одобри оферта, тя влиза тук за отчет на капаро и разходи.</div>
+      </div>
+      <div id="projectsListContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ЦЕНИ (€) ==================== -->
+    <section id="view-prices" class="view">
+      <div class="card">
+        <div class="section-title">
+          <span>Ценова листа в евро (€)</span>
+          <button class="btn btn-gold btn-sm" onclick="openAddCustomPriceModal()">+ Нова позиция</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <select id="priceTabType" onchange="renderPricesCatalog()">
+            <option value="labor">👷 Труд (Услуги)</option>
+            <option value="material">🧱 Материали (с фира %)</option>
+          </select>
+          <select id="priceCatFilter" onchange="renderPricesCatalog()">
+            <option value="ALL">Всички категории</option>
+          </select>
+        </div>
+        <input type="text" id="priceSearch" placeholder="🔍 Търси услуга или материал..." oninput="renderPricesCatalog()" />
+      </div>
+      <div id="pricesCatalogContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 4: ФИРМА И НАСТРОЙКИ ==================== -->
+    <section id="view-firm" class="view">
+      <div class="card">
+        <div class="section-title">Данни на изпълнителя (за оферти и PDF)</div>
+        <div class="field">
+          <label>Име / Фирма</label>
+          <input type="text" id="firmName" oninput="saveFirmSettings()" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Инициали (лого)</label>
+            <input type="text" id="firmInitials" maxlength="4" oninput="saveFirmSettings()" />
+          </div>
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" id="firmPhone" oninput="saveFirmSettings()" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Град / Адрес</label>
+            <input type="text" id="firmCity" oninput="saveFirmSettings()" />
+          </div>
+          <div class="field">
+            <label>ЕИК (ако е регистрирано ЕООД)</label>
+            <input type="text" id="firmEik" placeholder="Остави празно за частно лице" oninput="saveFirmSettings()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Правен и ДДС статут (изписва се в офертата)</label>
+          <select id="firmVatStatus" onchange="saveFirmSettings()">
+            <option value="Частно лице • Изпълнителят не е регистриран по ЗДДС">Частно лице • Не е регистриран по ЗДДС</option>
+            <option value="Изпълнителят не е регистриран по ЗДДС">Фирма (ЕООД) • Не е регистрирана по ЗДДС</option>
+            <option value="Цените са без ДДС (регистриран по ЗДДС)">Регистриран по ЗДДС (цени без ДДС)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Връзка с компютърния FixBuild & Архив</div>
+        <p class="muted" style="margin-top:0;">
+          Можете да архивирате всички оферти, обекти и променени цени в един файл или да възстановите данни на друго устройство.
+        </p>
+        <div class="grid-2">
+          <button class="btn btn-primary btn-sm" onclick="exportFullBackup()">💾 Пълен архив (.json)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            📥 Възстанови архив
+            <input type="file" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
+          </label>
+        </div>
+        <button class="btn btn-danger btn-sm btn-block" style="margin-top:10px;" onclick="resetAllDefaults()">🔄 Възстанови фабричните цени на FixBuild</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-quotes" onclick="switchTab('quotes')">
+      <span class="nav-icon">📋</span>
+      <span>Оферти</span>
+    </button>
+    <button class="nav-btn" id="nav-projects" onclick="switchTab('projects')">
+      <span class="nav-icon">🏠</span>
+      <span>Обекти</span>
+    </button>
+    <button class="nav-btn" id="nav-prices" onclick="switchTab('prices')">
+      <span class="nav-icon">💶</span>
+      <span>Цени (€)</span>
+    </button>
+    <button class="nav-btn" id="nav-firm" onclick="switchTab('firm')">
+      <span class="nav-icon">👷</span>
+      <span>Фирма</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: ИЗБОР ОТ КАТАЛОГА ==================== -->
+  <div id="catalogModal" class="modal-backdrop" onclick="if(event.target===this) closeCatalogModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="catModalTitle" style="font-size:16px;">Избери дейност</strong>
+        <button class="btn btn-soft btn-sm" onclick="closeCatalogModal()">✕ Затвори</button>
+      </div>
+      <div class="field">
+        <select id="catModalFilter" onchange="renderModalCatalogItems()"></select>
+      </div>
+      <div class="field">
+        <input type="text" id="catModalSearch" placeholder="🔍 Търси..." oninput="renderModalCatalogItems()" />
+      </div>
+      <div style="background:#eef6f2; padding:8px 10px; border-radius:10px; font-size:12px; margin-bottom:10px;">
+        Активна стая: <strong id="catActiveRoomInfo">—</strong> (натисни бутон за автоматично количество)
+      </div>
+      <div id="catModalList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ПРЕГЛЕД НА ОФЕРТА / VIBER / PDF ==================== -->
+  <div id="previewModal" class="modal-backdrop" onclick="if(event.target===this) closePreviewModal()">
+    <div class="modal-sheet">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-gold btn-sm" onclick="copyQuoteForViber()">💜 Копирай за Viber</button>
+        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ PDF / Печат</button>
+        <button class="btn btn-soft btn-sm" onclick="exportOfferForDesktop()">⬇️ За FixBuild</button>
+        <button class="btn btn-soft btn-sm" onclick="closePreviewModal()">✕</button>
+      </div>
+      <div id="previewDocContainer" class="doc-paper"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: НОВА ПОЗИЦИЯ В ЦЕНОВАТА ЛИСТА ==================== -->
+  <div id="customPriceModal" class="modal-backdrop" onclick="if(event.target===this) closeCustomPriceModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:16px;">Добави нова позиция в цените (€)</strong>
+        <button class="btn btn-soft btn-sm" onclick="closeCustomPriceModal()">✕</button>
+      </div>
+      <div class="field">
+        <label>Тип</label>
+        <select id="cpType">
+          <option value="labor">Труд (услуга)</option>
+          <option value="material">Материал</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Категория</label>
+        <input type="text" id="cpCat" value="Други довършителни дейности" />
+      </div>
+      <div class="field">
+        <label>Наименование</label>
+        <input type="text" id="cpName" placeholder="напр. Монтаж на первази MDF" />
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label>Мярка</label>
+          <input type="text" id="cpUnit" value="кв.м" />
+        </div>
+        <div class="field">
+          <label>Цена (€)</label>
+          <input type="number" id="cpPrice" value="5.00" step="0.10" />
+        </div>
+        <div class="field">
+          <label>Фира % (материал)</label>
+          <input type="number" id="cpWaste" value="10" step="1" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveNewCustomPrice()">Запази позицията</button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DEFAULT FIXBUILD CATALOG (EUR) ====================
+    const DEFAULT_LABOR_CATALOG = [
+      // 1. Подготовка и къртене
+      { id: "L01", cat: "Подготовка и къртене", name: "Опаковане на под, мебели и дограма с найлон и тиксо", unit: "кв.м", price: 1.50, areaHint: "floor" },
+      { id: "L02", cat: "Подготовка и къртене", name: "Сваляне на стари тапети (1-2 пласта)", unit: "кв.м", price: 3.50, areaHint: "walls" },
+      { id: "L03", cat: "Подготовка и къртене", name: "Сваляне / остъргване на стара постна или подкожушена боя", unit: "кв.м", price: 4.50, areaHint: "walls" },
+      { id: "L04", cat: "Подготовка и къртене", name: "Къртене на стари плочки (фаянс / теракот)", unit: "кв.м", price: 9.00, areaHint: "walls" },
+      { id: "L05", cat: "Подготовка и къртене", name: "Къртене на стара циментова замазка до 5 см", unit: "кв.м", price: 11.00, areaHint: "floor" },
+      { id: "L06", cat: "Подготовка и къртене", name: "Къртене на тухлена стена (единичка)", unit: "кв.м", price: 16.00, areaHint: "walls" },
+      { id: "L07", cat: "Подготовка и къртене", name: "Демонтаж на интериорна врата с каса", unit: "бр.", price: 22.00, areaHint: "one" },
+      { id: "L08", cat: "Подготовка и къртене", name: "Събиране в чували, сваляне и извозване на отпадъци (курс)", unit: "курс", price: 75.00, areaHint: "one" },
+
+      // 2. Гипсокартон и сухо строителство
+      { id: "L10", cat: "Гипсокартон и сухо строителство", name: "Окачен таван от гипсокартон на двойна метална конструкция", unit: "кв.м", price: 19.00, areaHint: "ceiling" },
+      { id: "L11", cat: "Гипсокартон и сухо строителство", name: "Предстенна обшивка от гипсокартон на конструкция с вата", unit: "кв.м", price: 18.00, areaHint: "walls" },
+      { id: "L12", cat: "Гипсокартон и сухо строителство", name: "Лепене на гипсокартон по стени с гипсово лепило", unit: "кв.м", price: 13.50, areaHint: "walls" },
+      { id: "L13", cat: "Гипсокартон и сухо строителство", name: "Преградна стена от гипсокартон (двустранно с вата)", unit: "кв.м", price: 25.00, areaHint: "walls" },
+      { id: "L14", cat: "Гипсокартон и сухо строителство", name: "Куфар / скрито LED осветление от гипсокартон", unit: "л.м", price: 22.00, areaHint: "perim" },
+      { id: "L15", cat: "Гипсокартон и сухо строителство", name: "Обръщане на прозорци / врати с гипсокартон", unit: "л.м", price: 11.00, areaHint: "openingsPerim" },
+      { id: "L16", cat: "Гипсокартон и сухо строителство", name: "Монтаж на ревизионна вратичка в гипсокартон", unit: "бр.", price: 18.00, areaHint: "one" },
+      { id: "L17", cat: "Гипсокартон и сухо строителство", name: "Фугиране на гипсокартон с лента (ниво Q2)", unit: "кв.м", price: 4.00, areaHint: "ceiling" },
+
+      // 3. Шпакловки и мазилки
+      { id: "L20", cat: "Шпакловки и мазилки", name: "Грундиране преди шпакловка (дълбокопроникващ грунд)", unit: "кв.м", price: 1.50, areaHint: "walls" },
+      { id: "L21", cat: "Шпакловки и мазилки", name: "Хастарна гипсова шпакловка (изравнителна, 1 ръка)", unit: "кв.м", price: 6.50, areaHint: "walls" },
+      { id: "L22", cat: "Шпакловки и мазилки", name: "Гипсова шпакловка + фина шпакловка (2 ръце + шкурене)", unit: "кв.м", price: 9.50, areaHint: "walls" },
+      { id: "L23", cat: "Шпакловки и мазилки", name: "Фина шпакловка (колор кит / шийтрок, 2 ръце + шкурене)", unit: "кв.м", price: 7.50, areaHint: "walls" },
+      { id: "L24", cat: "Шпакловки и мазилки", name: "Шпакловка с армираща стъклофибърна мрежа", unit: "кв.м", price: 11.50, areaHint: "walls" },
+      { id: "L25", cat: "Шпакловки и мазилки", name: "Машинно шкурене с жираф и прахосмукачка", unit: "кв.м", price: 2.20, areaHint: "walls" },
+      { id: "L26", cat: "Шпакловки и мазилки", name: "Монтаж на алуминиеви ъглохранители", unit: "л.м", price: 3.50, areaHint: "openingsPerim" },
+      { id: "L27", cat: "Шпакловки и мазилки", name: "Обръщане на прозорци / врати с мазилка и шпакловка", unit: "л.м", price: 12.00, areaHint: "openingsPerim" },
+      { id: "L28", cat: "Шпакловки и мазилки", name: "Варо-циментова хастарна мазилка по стени", unit: "кв.м", price: 11.00, areaHint: "walls" },
+
+      // 4. Боядисване и декорации
+      { id: "L30", cat: "Боядисване и декорации", name: "Грундиране преди боядисване с латекс", unit: "кв.м", price: 1.50, areaHint: "walls" },
+      { id: "L31", cat: "Боядисване и декорации", name: "Боядисване с бял латекс (2 ръце)", unit: "кв.м", price: 5.00, areaHint: "wallsAndCeiling" },
+      { id: "L32", cat: "Боядисване и декорации", name: "Боядисване с цветен латекс (2 ръце + отсичане)", unit: "кв.м", price: 6.00, areaHint: "walls" },
+      { id: "L33", cat: "Боядисване и декорации", name: "Боядисване на таван с латекс (2 ръце)", unit: "кв.м", price: 5.50, areaHint: "ceiling" },
+      { id: "L34", cat: "Боядисване и декорации", name: "Декоративна мазилка (Травертин / Стуко / Перла)", unit: "кв.м", price: 18.00, areaHint: "walls" },
+      { id: "L35", cat: "Боядисване и декорации", name: "Боядисване на тръби / радиатор с емайллак", unit: "бр.", price: 20.00, areaHint: "one" },
+
+      // 5. Плочки, баня и хидроизолация
+      { id: "L40", cat: "Плочки, баня и хидроизолация", name: "Грундиране на баня с бетонконтакт / дълбок грунд", unit: "кв.м", price: 2.00, areaHint: "wallsAndFloor" },
+      { id: "L41", cat: "Плочки, баня и хидроизолация", name: "Течна хидроизолация (2 ръце + хидроизолационни ленти)", unit: "кв.м", price: 8.50, areaHint: "floor" },
+      { id: "L42", cat: "Плочки, баня и хидроизолация", name: "Полагане на фаянс по стени (право редене)", unit: "кв.м", price: 24.00, areaHint: "walls" },
+      { id: "L43", cat: "Плочки, баня и хидроизолация", name: "Полагане на теракот / гранитогрес (право редене)", unit: "кв.м", price: 24.00, areaHint: "floor" },
+      { id: "L44", cat: "Плочки, баня и хидроизолация", name: "Полагане на плочки по диагонал или тип рибена кост", unit: "кв.м", price: 28.00, areaHint: "floor" },
+      { id: "L45", cat: "Плочки, баня и хидроизолация", name: "Полагане на широкоформатни плочки (над 60×120 см)", unit: "кв.м", price: 32.00, areaHint: "walls" },
+      { id: "L46", cat: "Плочки, баня и хидроизолация", name: "Външно скосяване на ръб на 45° (герунг)", unit: "л.м", price: 14.00, areaHint: "one" },
+      { id: "L47", cat: "Плочки, баня и хидроизолация", name: "Монтаж на алуминиева / PVC лайсна за плочки", unit: "л.м", price: 4.50, areaHint: "one" },
+      { id: "L48", cat: "Плочки, баня и хидроизолация", name: "Фугиране с циментова фуга и силикониране", unit: "кв.м", price: 3.50, areaHint: "wallsAndFloor" },
+      { id: "L49", cat: "Плочки, баня и хидроизолация", name: "Фугиране с двукомпонентна епоксидна фуга", unit: "кв.м", price: 9.00, areaHint: "wallsAndFloor" },
+      { id: "L50", cat: "Плочки, баня и хидроизолация", name: "Монтаж и нивелация на линеен сифон", unit: "бр.", price: 35.00, areaHint: "one" },
+      { id: "L51", cat: "Плочки, баня и хидроизолация", name: "Обличане на структура за вграждане с влагоустойчив картон", unit: "бр.", price: 55.00, areaHint: "one" },
+
+      // 6. Подови настилки и замазки
+      { id: "L60", cat: "Подови настилки и замазки", name: "Саморазливна подова замазка (до 10 мм)", unit: "кв.м", price: 7.50, areaHint: "floor" },
+      { id: "L61", cat: "Подови настилки и замазки", name: "Армирана цименто-пясъчна замазка (до 5 см)", unit: "кв.м", price: 12.00, areaHint: "floor" },
+      { id: "L62", cat: "Подови настилки и замазки", name: "Редене на ламиниран паркет с подложка", unit: "кв.м", price: 4.50, areaHint: "floor" },
+      { id: "L63", cat: "Подови настилки и замазки", name: "Монтаж на первази (PVC / MDF) с крепежи", unit: "л.м", price: 2.80, areaHint: "perim" },
+      { id: "L64", cat: "Подови настилки и замазки", name: "Монтаж на преходна подова лайсна", unit: "бр.", price: 6.00, areaHint: "one" },
+      { id: "L65", cat: "Подови настилки и замазки", name: "Епоксидно подово покритие (грунд + 2 ръце)", unit: "кв.м", price: 16.00, areaHint: "floor" },
+
+      // 7. Фасади и топлоизолация
+      { id: "L70", cat: "Фасади и топлоизолация", name: "Лепене на топлоизолация (EPS / XPS / вата) с дюбелиране", unit: "кв.м", price: 16.00, areaHint: "facade" },
+      { id: "L71", cat: "Фасади и топлоизолация", name: "Шпакловка на фасада с армираща мрежа (2 ръце)", unit: "кв.м", price: 11.00, areaHint: "facade" },
+      { id: "L72", cat: "Фасади и топлоизолация", name: "Полагане на силиконова / минерална драскана мазилка", unit: "кв.м", price: 9.50, areaHint: "facade" },
+      { id: "L73", cat: "Фасади и топлоизолация", name: "Монтаж на цокълен и ъглов профил с мрежа", unit: "л.м", price: 3.50, areaHint: "openingsPerim" },
+
+      // 8. ВиК и Електро услуги
+      { id: "L80", cat: "ВиК и Електро услуги", name: "Изграждане на нова ВиК точка (топла/студена вода + канал)", unit: "точка", price: 30.00, areaHint: "one" },
+      { id: "L81", cat: "ВиК и Електро услуги", name: "Монтаж на моноблок / конзолна тоалетна чиния", unit: "бр.", price: 45.00, areaHint: "one" },
+      { id: "L82", cat: "ВиК и Електро услуги", name: "Монтаж на мивка със шкаф, смесител и сифон", unit: "бр.", price: 40.00, areaHint: "one" },
+      { id: "L83", cat: "ВиК и Електро услуги", name: "Сглобяване и монтаж на душ кабина / параван", unit: "бр.", price: 85.00, areaHint: "one" },
+      { id: "L84", cat: "ВиК и Електро услуги", name: "Монтаж на лира за баня (алуминиева / ел.)", unit: "бр.", price: 30.00, areaHint: "one" },
+      { id: "L85", cat: "ВиК и Електро услуги", name: "Изграждане на нова Ел. точка / конзола в тухла или картон", unit: "точка", price: 14.00, areaHint: "one" },
+      { id: "L86", cat: "ВиК и Електро услуги", name: "Монтаж на ключ, контакт или LED луничка", unit: "бр.", price: 6.00, areaHint: "one" },
+      { id: "L87", cat: "ВиК и Електро услуги", name: "Монтаж на осветително тяло (плафон / полилей)", unit: "бр.", price: 15.00, areaHint: "one" }
+    ];
+
+    const DEFAULT_MATERIAL_CATALOG = [
+      { id: "M01", cat: "Грундове и бои", name: "Дълбокопроникващ грунд (туба 5 л, разход 0.12 л/кв.м)", unit: "туба 5л", normPerSqm: 0.024, wastePct: 5, price: 14.50 },
+      { id: "M02", cat: "Грундове и бои", name: "Бетонконтакт грунд (кофа 5 кг, разход 0.30 кг/кв.м)", unit: "кофа 5кг", normPerSqm: 0.06, wastePct: 5, price: 16.00 },
+      { id: "M03", cat: "Грундове и бои", name: "Латекс интериорен бял (кофа 15 л за ~90 кв.м 2 ръце)", unit: "кофа 15л", normPerSqm: 0.011, wastePct: 10, price: 48.00 },
+      { id: "M04", cat: "Грундове и бои", name: "Латекс цветен / миещ се (кофа 10 л за ~60 кв.м 2 ръце)", unit: "кофа 10л", normPerSqm: 0.017, wastePct: 10, price: 54.00 },
+      { id: "M10", cat: "Шпакловки и мазилки", name: "Гипсова шпакловка (торба 25 кг, разход 1.8 кг/кв.м)", unit: "торба 25кг", normPerSqm: 0.072, wastePct: 10, price: 11.50 },
+      { id: "M11", cat: "Шпакловки и мазилки", name: "Фина готова шпакловка Sheetrock / Колор кит (кофа 25 кг)", unit: "кофа 25кг", normPerSqm: 0.045, wastePct: 10, price: 24.00 },
+      { id: "M12", cat: "Шпакловки и мазилки", name: "Стъклофибърна армираща мрежа (ролка 50 кв.м)", unit: "ролка 50м²", normPerSqm: 0.02, wastePct: 10, price: 26.00 },
+      { id: "M13", cat: "Шпакловки и мазилки", name: "Алуминиев ъглохранител 2.5 м", unit: "бр.", normPerSqm: 0.4, wastePct: 10, price: 1.60 },
+      { id: "M20", cat: "Гипсокартон и профили", name: "Гипсокартон стандартен 12.5 мм (лист 120×200 см = 2.4 кв.м)", unit: "лист", normPerSqm: 0.417, wastePct: 10, price: 7.80 },
+      { id: "M21", cat: "Гипсокартон и профили", name: "Гипсокартон влагоустойчив зелен (лист 2.4 кв.м)", unit: "лист", normPerSqm: 0.417, wastePct: 10, price: 11.20 },
+      { id: "M22", cat: "Гипсокартон и профили", name: "CD профил 60/27 (3.0 м)", unit: "бр.", normPerSqm: 0.9, wastePct: 10, price: 3.40 },
+      { id: "M23", cat: "Гипсокартон и профили", name: "UD профил 28/27 (3.0 м)", unit: "бр.", normPerSqm: 0.4, wastePct: 10, price: 2.30 },
+      { id: "M24", cat: "Гипсокартон и профили", name: "Минерална вата 5 см (ролка 15 кв.м)", unit: "ролка 15м²", normPerSqm: 0.067, wastePct: 5, price: 29.00 },
+      { id: "M25", cat: "Гипсокартон и профили", name: "Фугопълнител Knauf Fugenfüller (торба 5 кг) + лента", unit: "комплект", normPerSqm: 0.05, wastePct: 5, price: 9.50 },
+      { id: "M30", cat: "Плочки и хидроизолация", name: "Течна хидроизолация (кофа 5 кг за ~4 кв.м 2 ръце)", unit: "кофа 5кг", normPerSqm: 0.25, wastePct: 10, price: 28.00 },
+      { id: "M31", cat: "Плочки и хидроизолация", name: "Хидроизолационна лента (ролка 10 м)", unit: "ролка 10м", normPerSqm: 0.15, wastePct: 5, price: 13.50 },
+      { id: "M32", cat: "Плочки и хидроизолация", name: "Флексово лепило за плочки C2TE S1 (торба 25 кг за 5 кв.м)", unit: "торба 25кг", normPerSqm: 0.20, wastePct: 10, price: 15.50 },
+      { id: "M33", cat: "Плочки и хидроизолация", name: "Фугираща смес гъвкава (пакет 2 кг)", unit: "пакет 2кг", normPerSqm: 0.18, wastePct: 10, price: 6.50 },
+      { id: "M34", cat: "Плочки и хидроизолация", name: "Санитарен силикон + клинове и нивелатори", unit: "комплект", normPerSqm: 0.1, wastePct: 0, price: 12.00 },
+      { id: "M40", cat: "Подове и замазки", name: "Саморазливна замазка (торба 25 кг, разход 1.6 кг/мм/кв.м)", unit: "торба 25кг", normPerSqm: 0.32, wastePct: 5, price: 14.00 },
+      { id: "M41", cat: "Подове и замазки", name: "Подложка за ламинат XPS 3 мм (пакет 5 кв.м)", unit: "пакет 5м²", normPerSqm: 0.20, wastePct: 7, price: 8.50 },
+      { id: "M42", cat: "Подове и замазки", name: "Перваз PVC / MDF с кабелен канал (2.5 м) + ъгли", unit: "бр.", normPerSqm: 0.45, wastePct: 10, price: 4.80 },
+      { id: "M50", cat: "Фасада и консумативи", name: "Фасаден EPS 10 см (пакет 2.5 кв.м)", unit: "пакет 2.5м²", normPerSqm: 0.40, wastePct: 5, price: 18.50 },
+      { id: "M51", cat: "Фасада и консумативи", name: "Лепило и шпакловка за топлоизолация (торба 25 кг)", unit: "торба 25кг", normPerSqm: 0.42, wastePct: 10, price: 10.50 },
+      { id: "M52", cat: "Фасада и консумативи", name: "Дюбели за топлоизолация (кутия 200 бр.)", unit: "кутия 200бр", normPerSqm: 0.03, wastePct: 5, price: 16.00 },
+      { id: "M53", cat: "Фасада и консумативи", name: "Силиконова фасадна мазилка 1.5 мм (кофа 25 кг за 10 кв.м)", unit: "кофа 25кг", normPerSqm: 0.10, wastePct: 10, price: 46.00 },
+      { id: "M60", cat: "Консумативи", name: "Покривен найлон, хартиени тикса, шкурки и валяци (комплект)", unit: "комплект", normPerSqm: 0.05, wastePct: 0, price: 18.00 }
+    ];
+
+    // ==================== STORAGE KEYS & STATE ====================
+    const STORAGE_KEY = "fixbuild_mobile_v1";
+
+    let appState = {
+      firm: {
+        name: "Ангел Георгиев (АГ)",
+        initials: "АГ",
+        phone: "0886 321 665",
+        city: "гр. Пловдив",
+        eik: "",
+        vatStatus: "Частно лице • Изпълнителят не е регистриран по ЗДДС"
+      },
+      laborCatalog: JSON.parse(JSON.stringify(DEFAULT_LABOR_CATALOG)),
+      materialCatalog: JSON.parse(JSON.stringify(DEFAULT_MATERIAL_CATALOG)),
+      quotes: [],
+      projects: [],
+      currentQuoteId: null,
+      activeRoomIdx: 0,
+      modalCatalogType: "labor"
+    };
+
+    // ==================== INITIALIZATION ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.firm) appState.firm = { ...appState.firm, ...parsed.firm };
+          if (Array.isArray(parsed.laborCatalog) && parsed.laborCatalog.length) appState.laborCatalog = parsed.laborCatalog;
+          if (Array.isArray(parsed.materialCatalog) && parsed.materialCatalog.length) appState.materialCatalog = parsed.materialCatalog;
+          if (Array.isArray(parsed.quotes)) appState.quotes = parsed.quotes;
+          if (Array.isArray(parsed.projects)) appState.projects = parsed.projects;
+        }
+      } catch (e) {
+        console.error("Load error", e);
+      }
+
+      // Seed one realistic Plovdiv sample quote if empty
+      if (appState.quotes.length === 0) {
+        const sample = createEmptyQuoteObject("2027-001");
+        sample.clientName = "Иван Петров (Пример)";
+        sample.clientPhone = "0888 123 456";
+        sample.clientAddress = "гр. Пловдив, ж.к. Тракия";
+        sample.rooms[0] = {
+          name: "Хол",
+          length: 5.0,
+          width: 4.0,
+          height: 2.6,
+          doors: [{ count: 1, w: 0.9, h: 2.0 }],
+          windows: [{ count: 1, w: 1.8, h: 1.4 }],
+          insulationType: "EPS (бял)",
+          insulationThick: 10
+        };
+        const areas = calcRoomAreas(sample.rooms[0], false);
+        sample.laborItems = [
+          { uid: uid(), refId: "L20", name: "Грундиране преди шпакловка (дълбокопроникващ грунд)", unit: "кв.м", qty: areas.netWalls, basePrice: 1.50 },
+          { uid: uid(), refId: "L22", name: "Гипсова шпакловка + фина шпакловка (2 ръце + шкурене)", unit: "кв.м", qty: areas.netWalls, basePrice: 9.50 },
+          { uid: uid(), refId: "L31", name: "Боядисване с бял латекс (2 ръце)", unit: "кв.м", qty: +(areas.netWalls + areas.ceiling).toFixed(2), basePrice: 5.00 }
+        ];
+        appState.quotes.push(sample);
+        saveState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        firm: appState.firm,
+        laborCatalog: appState.laborCatalog,
+        materialCatalog: appState.materialCatalog,
+        quotes: appState.quotes,
+        projects: appState.projects
+      }));
+    }
+
+    function uid() {
+      return "id_" + Math.random().toString(36).slice(2, 9);
+    }
+
+    function fmtEur(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString("bg-BG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      if (tab === "editor") {
+        document.getElementById("view-editor").classList.add("active");
+        document.getElementById("nav-quotes").classList.add("active");
+      } else {
+        document.getElementById("view-" + tab).classList.add("active");
+        const navBtn = document.getElementById("nav-" + tab);
+        if (navBtn) navBtn.classList.add("active");
+      }
+
+      if (tab === "quotes") renderQuotesList();
+      if (tab === "projects") renderProjectsList();
+      if (tab === "prices") renderPricesCatalog();
+      if (tab === "firm") loadFirmInputs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== QUOTE DATA MODEL ====================
+    function createEmptyQuoteObject(offerNumber) {
+      const nextNum = offerNumber || ("2027-" + String(appState.quotes.length + 1).padStart(3, "0"));
+      return {
+        id: uid(),
+        offerNumber: nextNum,
+        date: new Date().toISOString().slice(0, 10),
+        validDays: 15,
+        status: "pending", // pending | approved
+        clientName: "",
+        clientPhone: "",
+        clientAddress: "гр. Пловдив",
+        pricingMode: "labor", // labor | split | combined | facade
+        rooms: [
+          {
+            name: "Стая 1",
+            length: 4.5,
+            width: 3.5,
+            height: 2.6,
+            doors: [{ count: 1, w: 0.9, h: 2.0 }],
+            windows: [{ count: 1, w: 1.4, h: 1.4 }],
+            insulationType: "EPS (бял)",
+            insulationThick: 10
+          }
+        ],
+        laborItems: [],
+        materialItems: [],
+        hidden: {
+          unforeseenOn: true,
+          unforeseenPct: 10,
+          orgOn: true,
+          orgEur: 150,
+          transportOn: true,
+          transportEur: 60,
+          overheadOn: true,
+          overheadEur: 75
+        },
+        workDays: 5,
+        discountPct: 0
+      };
+    }
+
+    function getCurrentQuote() {
+      return appState.quotes.find(q => q.id === appState.currentQuoteId);
+    }
+
+    function startNewQuote() {
+      const q = createEmptyQuoteObject();
+      appState.quotes.unshift(q);
+      appState.currentQuoteId = q.id;
+      appState.activeRoomIdx = 0;
+      saveState();
+      openQuoteEditor(q.id);
+      showToast("Създадена е нова оферта № " + q.offerNumber);
+    }
+
+    function openQuoteEditor(quoteId) {
+      appState.currentQuoteId = quoteId;
+      appState.activeRoomIdx = 0;
+      const q = getCurrentQuote();
+      if (!q) return;
+
+      document.getElementById("edOfferBadge").textContent = "Оферта № " + q.offerNumber;
+      document.getElementById("edClientName").value = q.clientName || "";
+      document.getElementById("edClientPhone").value = q.clientPhone || "";
+      document.getElementById("edClientAddress").value = q.clientAddress || "";
+      document.getElementById("edValidDays").value = q.validDays || 15;
+
+      document.getElementById("chkUnforeseen").checked = !!q.hidden.unforeseenOn;
+      document.getElementById("valUnforeseenPct").value = q.hidden.unforeseenPct;
+      document.getElementById("chkOrg").checked = !!q.hidden.orgOn;
+      document.getElementById("valOrgEur").value = q.hidden.orgEur;
+      document.getElementById("chkTransport").checked = !!q.hidden.transportOn;
+      document.getElementById("valTransportEur").value = q.hidden.transportEur;
+      document.getElementById("chkOverhead").checked = !!q.hidden.overheadOn;
+      document.getElementById("valOverheadEur").value = q.hidden.overheadEur;
+
+      document.getElementById("edWorkDays").value = q.workDays || 5;
+      document.getElementById("edDiscountPct").value = q.discountPct || 0;
+
+      updateModeButtonsUI(q.pricingMode);
+      renderRoomTabsAndEditor();
+      renderEditorItems();
+      recalcAndRender();
+      switchTab("editor");
+    }
+
+    function syncEditorMeta() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      q.clientName = document.getElementById("edClientName").value;
+      q.clientPhone = document.getElementById("edClientPhone").value;
+      q.clientAddress = document.getElementById("edClientAddress").value;
+      q.validDays = Number(document.getElementById("edValidDays").value) || 15;
+      saveState();
+    }
+
+    function setPricingMode(mode) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      q.pricingMode = mode;
+      updateModeButtonsUI(mode);
+      renderRoomTabsAndEditor();
+      recalcAndRender();
+      saveState();
+    }
+
+    function updateModeButtonsUI(mode) {
+      ["labor", "split", "combined", "facade"].forEach(m => {
+        const el = document.getElementById("mode-" + m);
+        if (el) el.classList.toggle("active", m === mode);
+      });
+    }
+
+    // ==================== ROOM & FACADE GEOMETRY ====================
+    function calcRoomAreas(room, isFacade) {
+      const L = Math.max(0, Number(room.length) || 0);
+      const W = Math.max(0, Number(room.width) || 0);
+      const H = Math.max(0, Number(room.height) || 0);
+
+      let doorsArea = 0;
+      let doorsWidth = 0;
+      let openingsPerim = 0;
+
+      (room.doors || []).forEach(d => {
+        const c = Number(d.count) || 0;
+        const dw = Number(d.w) || 0;
+        const dh = Number(d.h) || 0;
+        doorsArea += c * dw * dh;
+        doorsWidth += c * dw;
+        openingsPerim += c * (2 * dh + dw);
+      });
+
+      let winArea = 0;
+      (room.windows || []).forEach(w => {
+        const c = Number(w.count) || 0;
+        const ww = Number(w.w) || 0;
+        const wh = Number(w.h) || 0;
+        winArea += c * ww * wh;
+        openingsPerim += c * (2 * (ww + wh));
+      });
+
+      const floor = +(L * W).toFixed(2);
+      const ceiling = floor;
+      const perim = +(2 * (L + W)).toFixed(2);
+      const grossWalls = +(perim * H).toFixed(2);
+      const openingsTotal = +(doorsArea + winArea).toFixed(2);
+      const netWalls = +Math.max(0, grossWalls - openingsTotal).toFixed(2);
+      const skirtingPerim = +Math.max(0, perim - doorsWidth).toFixed(2);
+
+      return {
+        floor,
+        ceiling,
+        perim,
+        grossWalls,
+        openingsTotal,
+        netWalls,
+        skirtingPerim,
+        openingsPerim: +openingsPerim.toFixed(2),
+        facadeNet: netWalls
+      };
+    }
+
+    function addRoom() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const idx = q.rooms.length + 1;
+      q.rooms.push({
+        name: q.pricingMode === "facade" ? "Фасада " + idx : "Стая " + idx,
+        length: 4.0,
+        width: 3.5,
+        height: 2.6,
+        doors: [{ count: 1, w: 0.9, h: 2.0 }],
+        windows: [{ count: 1, w: 1.4, h: 1.4 }],
+        insulationType: "EPS (бял)",
+        insulationThick: 10
+      });
+      appState.activeRoomIdx = q.rooms.length - 1;
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    function selectRoom(idx) {
+      appState.activeRoomIdx = idx;
+      renderRoomTabsAndEditor();
+    }
+
+    function renderRoomTabsAndEditor() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (appState.activeRoomIdx >= q.rooms.length) appState.activeRoomIdx = 0;
+
+      const tabsEl = document.getElementById("roomTabs");
+      tabsEl.innerHTML = q.rooms.map((r, i) => `
+        <button class="btn btn-sm ${i === appState.activeRoomIdx ? 'btn-primary' : 'btn-soft'}"
+                style="white-space:nowrap;" onclick="selectRoom(${i})">
+          ${r.name || ('Стая ' + (i + 1))}
+        </button>
+      `).join("");
+
+      const r = q.rooms[appState.activeRoomIdx];
+      const isFacade = q.pricingMode === "facade";
+      const areas = calcRoomAreas(r, isFacade);
+
+      const doorsHtml = (r.doors || []).map((d, di) => `
+        <div class="grid-3" style="margin-bottom:6px; align-items:center;">
+          <input type="number" value="${d.count}" min="0" placeholder="Бр." oninput="updateOpening('doors', ${di}, 'count', this.value)" />
+          <input type="number" value="${d.w}" step="0.05" placeholder="Шир. м" oninput="updateOpening('doors', ${di}, 'w', this.value)" />
+          <div style="display:flex; gap:4px;">
+            <input type="number" value="${d.h}" step="0.05" placeholder="Вис. м" oninput="updateOpening('doors', ${di}, 'h', this.value)" />
+            <button class="btn btn-danger btn-sm" style="padding:6px 8px;" onclick="removeOpening('doors', ${di})">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      const winHtml = (r.windows || []).map((w, wi) => `
+        <div class="grid-3" style="margin-bottom:6px; align-items:center;">
+          <input type="number" value="${w.count}" min="0" placeholder="Бр." oninput="updateOpening('windows', ${wi}, 'count', this.value)" />
+          <input type="number" value="${w.w}" step="0.05" placeholder="Шир. м" oninput="updateOpening('windows', ${wi}, 'w', this.value)" />
+          <div style="display:flex; gap:4px;">
+            <input type="number" value="${w.h}" step="0.05" placeholder="Вис. м" oninput="updateOpening('windows', ${wi}, 'h', this.value)" />
+            <button class="btn btn-danger btn-sm" style="padding:6px 8px;" onclick="removeOpening('windows', ${wi})">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      const facadeExtra = isFacade ? `
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="field">
+            <label>Вид топлоизолация</label>
+            <select onchange="updateRoomField('insulationType', this.value)">
+              <option ${r.insulationType==='EPS (бял)'?'selected':''}>EPS (бял)</option>
+              <option ${r.insulationType==='Графитен EPS'?'selected':''}>Графитен EPS</option>
+              <option ${r.insulationType==='Каменна вата'?'selected':''}>Каменна вата</option>
+              <option ${r.insulationType==='Без изолация'?'selected':''}>Без изолация</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Дебелина (см)</label>
+            <select onchange="updateRoomField('insulationThick', Number(this.value))">
+              ${[5,8,10,12,15].map(t => `<option value="${t}" ${Number(r.insulationThick)===t?'selected':''}>${t} см</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      ` : "";
+
+      const svgDiagram = isFacade ? `
+        <svg viewBox="0 0 260 120" width="100%" style="max-width:260px; height:auto;">
+          <polygon points="30,45 130,14 230,45" fill="#c96b43" stroke="#133c2e" stroke-width="2"/>
+          <rect x="42" y="45" width="176" height="62" fill="#efe6cf" stroke="#133c2e" stroke-width="2"/>
+          <rect x="65" y="60" width="28" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.5"/>
+          <rect x="165" y="60" width="28" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.5"/>
+          <rect x="118" y="68" width="22" height="39" fill="#c79c63" stroke="#133c2e" stroke-width="1.5"/>
+          <text x="130" y="117" font-size="11" text-anchor="middle" fill="#133c2e" font-weight="bold">Д: ${r.length} м × Ш: ${r.width} м | Вис: ${r.height} м</text>
+        </svg>
+      ` : `
+        <svg viewBox="0 0 260 125" width="100%" style="max-width:260px; height:auto;">
+          <polygon points="45,22 215,22 185,44 75,44" fill="#e5ece8" stroke="#133c2e" stroke-width="1.5"/>
+          <rect x="75" y="44" width="110" height="54" fill="#f5efe0" stroke="#133c2e" stroke-width="1.5"/>
+          <polygon points="45,22 75,44 75,98 45,112" fill="#e9dfc7" stroke="#133c2e" stroke-width="1.5"/>
+          <polygon points="215,22 185,44 185,98 215,112" fill="#e9dfc7" stroke="#133c2e" stroke-width="1.5"/>
+          <polygon points="75,98 185,98 215,112 45,112" fill="#d7c29e" stroke="#133c2e" stroke-width="1.5"/>
+          <rect x="112" y="54" width="36" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.2"/>
+          <text x="130" y="17" font-size="10.5" text-anchor="middle" fill="#133c2e" font-weight="bold">Таван / Под: ${areas.floor} кв.м</text>
+          <text x="130" y="92" font-size="10.5" text-anchor="middle" fill="#133c2e" font-weight="bold">Стени нето: ${areas.netWalls} кв.м</text>
+          <text x="24" y="70" font-size="10" text-anchor="middle" fill="#5c6b64">${r.height} м</text>
+        </svg>
+      `;
+
+      document.getElementById("roomEditorBody").innerHTML = `
+        <div class="grid-2">
+          <div class="field">
+            <label>Име на помещението</label>
+            <input type="text" value="${r.name}" oninput="updateRoomField('name', this.value)" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            ${q.rooms.length > 1 ? `<button class="btn btn-danger btn-sm btn-block" onclick="removeRoom(${appState.activeRoomIdx})">Премахни стаята</button>` : ''}
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Дължина (м)</label>
+            <input type="number" value="${r.length}" step="0.05" oninput="updateRoomField('length', this.value)" />
+          </div>
+          <div class="field">
+            <label>Ширина (м)</label>
+            <input type="number" value="${r.width}" step="0.05" oninput="updateRoomField('width', this.value)" />
+          </div>
+          <div class="field">
+            <label>Височина (м)</label>
+            <input type="number" value="${r.height}" step="0.05" oninput="updateRoomField('height', this.value)" />
+          </div>
+        </div>
+
+        ${facadeExtra}
+
+        <div class="diagram-wrap">
+          ${svgDiagram}
+          <div class="area-badges">
+            <span class="badge">Таван/Под: <strong>${areas.floor} м²</strong></span>
+            <span class="badge badge-green">Стени нето: <strong>${areas.netWalls} м²</strong></span>
+            <span class="badge">Отвори: -${areas.openingsTotal} м²</span>
+            <span class="badge">Первази: ${areas.skirtingPerim} л.м</span>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+            <span style="font-size:12px; font-weight:700;">🚪 Врати (Бр. / Ширина / Височина)</span>
+            <button class="btn btn-soft btn-sm" style="padding:4px 9px; font-size:12px;" onclick="addOpening('doors')">+ Врата</button>
+          </div>
+          ${doorsHtml || '<div class="muted" style="font-size:12px;">Няма добавени врати</div>'}
+        </div>
+
+        <div style="margin-top:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+            <span style="font-size:12px; font-weight:700;">🪟 Прозорци (Бр. / Ширина / Височина)</span>
+            <button class="btn btn-soft btn-sm" style="padding:4px 9px; font-size:12px;" onclick="addOpening('windows')">+ Прозорец</button>
+          </div>
+          ${winHtml || '<div class="muted" style="font-size:12px;">Няма добавени прозорци</div>'}
+        </div>
+      `;
+    }
+
+    function updateRoomField(field, val) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const r = q.rooms[appState.activeRoomIdx];
+      r[field] = (field === "name" || field === "insulationType") ? val : (Number(val) || 0);
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    function addOpening(type) {
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      r[type] = r[type] || [];
+      r[type].push(type === "doors" ? { count: 1, w: 0.9, h: 2.0 } : { count: 1, w: 1.4, h: 1.4 });
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    function updateOpening(type, idx, field, val) {
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      r[type][idx][field] = Number(val) || 0;
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    function removeOpening(type, idx) {
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      r[type].splice(idx, 1);
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    function removeRoom(idx) {
+      const q = getCurrentQuote();
+      if (q.rooms.length <= 1) return;
+      q.rooms.splice(idx, 1);
+      appState.activeRoomIdx = 0;
+      renderRoomTabsAndEditor();
+      saveState();
+    }
+
+    // ==================== MARKO AI PARSER & VOICE ====================
+    function startVoiceDictation() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Браузърът не поддържа глас — напиши текста в полето.");
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "bg-BG";
+      rec.interimResults = false;
+      showToast("🎤 Слушам... говори спокойно");
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        document.getElementById("markoInput").value = transcript;
+        parseMarkoText();
+      };
+      rec.onerror = () => showToast("Не успях да чуя ясно — опитай пак или напиши.");
+      rec.start();
+    }
+
+    function parseMarkoText() {
+      const txt = (document.getElementById("markoInput").value || "").trim();
+      if (!txt) {
+        showToast("Напиши или издиктувай описание първо.");
+        return;
+      }
+      const q = getCurrentQuote();
+      if (!q) return;
+      const lower = txt.toLowerCase();
+
+      // Extract dimensions like "5 на 4" or "5x4" or "5 x 4.2"
+      const dimMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:на|x|х|\*)\s*(\d+(?:[.,]\d+)?)/);
+      if (dimMatch) {
+        q.rooms[appState.activeRoomIdx].length = parseFloat(dimMatch[1].replace(",", "."));
+        q.rooms[appState.activeRoomIdx].width = parseFloat(dimMatch[2].replace(",", "."));
+      }
+      const hMatch = lower.match(/(?:височина|вис\.?)\s*(\d+(?:[.,]\d+)?)/);
+      if (hMatch) {
+        q.rooms[appState.activeRoomIdx].height = parseFloat(hMatch[1].replace(",", "."));
+      }
+
+      // Room name
+      const roomNames = ["хол", "спалня", "кухня", "баня", "коридор", "тераса", "гараж", "детска", "фасада"];
+      for (const rn of roomNames) {
+        if (lower.includes(rn)) {
+          q.rooms[appState.activeRoomIdx].name = rn.charAt(0).toUpperCase() + rn.slice(1);
+          if (rn === "фасада") q.pricingMode = "facade";
+          break;
+        }
+      }
+
+      // Client name (first two capitalized words before comma if present)
+      const parts = txt.split(",");
+      if (parts.length > 1 && parts[0].trim().split(/\s+/).length <= 3 && !/\d/.test(parts[0])) {
+        q.clientName = parts[0].trim();
+        document.getElementById("edClientName").value = q.clientName;
+      }
+
+      const r = q.rooms[appState.activeRoomIdx];
+      const areas = calcRoomAreas(r, q.pricingMode === "facade");
+
+      // Keyword mapping to catalog IDs
+      const keywordMap = [
+        { kw: ["грунд"], id: "L20", qty: areas.netWalls },
+        { kw: ["шпаклов"], id: "L22", qty: areas.netWalls },
+        { kw: ["мрежа"], id: "L24", qty: areas.netWalls },
+        { kw: ["латекс", "боя"], id: "L31", qty: +(areas.netWalls + areas.ceiling).toFixed(2) },
+        { kw: ["окачен таван", "гипсокартон таван"], id: "L10", qty: areas.ceiling },
+        { kw: ["гипсокартон", "картон"], id: "L11", qty: areas.netWalls },
+        { kw: ["хидроизолац"], id: "L41", qty: areas.floor },
+        { kw: ["фаянс", "плочки стени"], id: "L42", qty: areas.netWalls },
+        { kw: ["теракот", "гранитогрес", "плочки под", "плочки"], id: "L43", qty: areas.floor },
+        { kw: ["ламинат"], id: "L62", qty: areas.floor },
+        { kw: ["перваз"], id: "L63", qty: areas.skirtingPerim },
+        { kw: ["замазка"], id: "L60", qty: areas.floor },
+        { kw: ["топлоизолац", "фасад"], id: "L70", qty: areas.netWalls }
+      ];
+
+      let addedCount = 0;
+      keywordMap.forEach(m => {
+        if (m.kw.some(k => lower.includes(k))) {
+          const catItem = appState.laborCatalog.find(x => x.id === m.id);
+          if (catItem && !q.laborItems.some(li => li.refId === m.id)) {
+            q.laborItems.push({
+              uid: uid(),
+              refId: catItem.id,
+              name: catItem.name,
+              unit: catItem.unit,
+              qty: m.qty || 1,
+              basePrice: catItem.price
+            });
+            addedCount++;
+          }
+        }
+      });
+
+      updateModeButtonsUI(q.pricingMode);
+      renderRoomTabsAndEditor();
+      renderEditorItems();
+      recalcAndRender();
+      saveState();
+      showToast(`⚡ Марко обнови стаята (${areas.netWalls} м² стени) и добави ${addedCount} дейности!`);
+    }
+
+    // ==================== LABOR & MATERIAL ITEMS IN EDITOR ====================
+    function renderEditorItems() {
+      const q = getCurrentQuote();
+      if (!q) return;
+
+      const laborEl = document.getElementById("edLaborList");
+      if (q.laborItems.length === 0) {
+        laborEl.innerHTML = `<div class="muted">Няма добавени дейности. Натисни „+ Добави труд“ или опиши на Марко горе.</div>`;
+      } else {
+        laborEl.innerHTML = q.laborItems.map((item, idx) => `
+          <div class="item-row">
+            <div class="item-head">
+              <div>
+                <div class="item-name">${item.name}</div>
+                <div class="item-meta">Базова цена: ${fmtEur(item.basePrice)} / ${item.unit} • Клиентска: <strong id="clientUnit_${item.uid}">${fmtEur(item.basePrice)}</strong></div>
+              </div>
+              <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('labor', ${idx})">✕</button>
+            </div>
+            <div class="item-controls">
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">Кол-во (${item.unit})</label>
+                <input type="number" value="${item.qty}" step="0.1" min="0" oninput="updateQuoteItem('labor', ${idx}, 'qty', this.value)" />
+              </div>
+              <div>
+                <label style="font-size:11px; color:var(--text-muted);">База €/ед.</label>
+                <input type="number" value="${item.basePrice}" step="0.1" min="0" oninput="updateQuoteItem('labor', ${idx}, 'basePrice', this.value)" />
+              </div>
+              <div style="text-align:right; padding-top:14px;">
+                <strong id="clientLine_${item.uid}" style="font-size:14px; color:var(--bg-dark);">0,00 €</strong>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const matCard = document.getElementById("edMaterialsCard");
+      const showMat = (q.pricingMode === "split" || q.pricingMode === "combined" || q.pricingMode === "facade" || q.materialItems.length > 0);
+      matCard.style.display = showMat ? "block" : "none";
+
+      const matEl = document.getElementById("edMaterialList");
+      if (q.materialItems.length === 0) {
+        matEl.innerHTML = `<div class="muted">Няма добавени материали. Натисни „🪄 Сметни по труда“ или „+ Материал“.</div>`;
+      } else {
+        matEl.innerHTML = q.materialItems.map((item, idx) => {
+          const lineTotal = (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
+          return `
+            <div class="item-row">
+              <div class="item-head">
+                <div>
+                  <div class="item-name">${item.name}</div>
+                  <div class="item-meta">Включена фира: +${item.wastePct || 0}% (закръглено до цели опаковки)</div>
+                </div>
+                <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('material', ${idx})">✕</button>
+              </div>
+              <div class="item-controls">
+                <div>
+                  <label style="font-size:11px; color:var(--text-muted);">Брой (${item.unit})</label>
+                  <input type="number" value="${item.qty}" step="1" min="0" oninput="updateQuoteItem('material', ${idx}, 'qty', this.value)" />
+                </div>
+                <div>
+                  <label style="font-size:11px; color:var(--text-muted);">Цена €/ед.</label>
+                  <input type="number" value="${item.unitPrice}" step="0.1" min="0" oninput="updateQuoteItem('material', ${idx}, 'unitPrice', this.value)" />
+                </div>
+                <div style="text-align:right; padding-top:14px;">
+                  <strong style="font-size:14px;">${fmtEur(lineTotal)}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function updateQuoteItem(type, idx, field, val) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const list = type === "labor" ? q.laborItems : q.materialItems;
+      list[idx][field] = Number(val) || 0;
+      if (type === "material") renderEditorItems();
+      recalcAndRender();
+      saveState();
+    }
+
+    function removeQuoteItem(type, idx) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (type === "labor") q.laborItems.splice(idx, 1);
+      else q.materialItems.splice(idx, 1);
+      renderEditorItems();
+      recalcAndRender();
+      saveState();
+    }
+
+    function autoCalcMaterialsFromLabor() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (q.pricingMode === "labor") q.pricingMode = "split";
+      updateModeButtonsUI(q.pricingMode);
+
+      const newMats = [];
+      const addMatById = (matId, sqm) => {
+        const m = appState.materialCatalog.find(x => x.id === matId);
+        if (!m || sqm <= 0) return;
+        const rawQty = sqm * m.normPerSqm * (1 + (m.wastePct || 0) / 100);
+        const packs = Math.max(1, Math.ceil(rawQty));
+        const existing = newMats.find(x => x.refId === matId);
+        if (existing) {
+          existing.qty += packs;
+        } else {
+          newMats.push({
+            uid: uid(),
+            refId: m.id,
+            name: m.name,
+            unit: m.unit,
+            qty: packs,
+            wastePct: m.wastePct,
+            unitPrice: m.price
+          });
+        }
+      };
+
+      q.laborItems.forEach(li => {
+        const qty = Number(li.qty) || 0;
+        if (["L20", "L30"].includes(li.refId)) addMatById("M01", qty);
+        if (["L21", "L22"].includes(li.refId)) { addMatById("M10", qty); addMatById("M11", qty); }
+        if (li.refId === "L23") addMatById("M11", qty);
+        if (li.refId === "L24") { addMatById("M10", qty); addMatById("M12", qty); }
+        if (li.refId === "L26") addMatById("M13", qty);
+        if (["L31", "L33"].includes(li.refId)) addMatById("M03", qty);
+        if (li.refId === "L32") addMatById("M04", qty);
+        if (["L10", "L11", "L12"].includes(li.refId)) { addMatById("M20", qty); addMatById("M22", qty); addMatById("M23", qty); addMatById("M25", qty); }
+        if (li.refId === "L41") { addMatById("M30", qty); addMatById("M31", qty); }
+        if (["L42", "L43", "L44", "L45"].includes(li.refId)) { addMatById("M32", qty); addMatById("M33", qty); }
+        if (li.refId === "L60") addMatById("M40", qty);
+        if (li.refId === "L62") addMatById("M41", qty);
+        if (li.refId === "L63") addMatById("M42", qty);
+        if (li.refId === "L70") { addMatById("M50", qty); addMatById("M51", qty); addMatById("M52", qty); }
+        if (li.refId === "L72") addMatById("M53", qty);
+      });
+
+      addMatById("M60", 20);
+      q.materialItems = newMats;
+      renderEditorItems();
+      recalcAndRender();
+      saveState();
+      showToast(`🪄 Изчислени са ${newMats.length} материала с включена фира!`);
+    }
+
+    // ==================== CORE FINANCIAL & HIDDEN COST ENGINE ====================
+    function computeQuoteTotals(q) {
+      let baseLaborTotal = 0;
+      q.laborItems.forEach(item => {
+        baseLaborTotal += (Number(item.qty) || 0) * (Number(item.basePrice) || 0);
+      });
+
+      const h = q.hidden || {};
+      const unforeseenEur = h.unforeseenOn ? baseLaborTotal * ((Number(h.unforeseenPct) || 0) / 100) : 0;
+      const orgEur = h.orgOn ? (Number(h.orgEur) || 0) : 0;
+      const transportEur = h.transportOn ? (Number(h.transportEur) || 0) : 0;
+      const overheadEur = h.overheadOn ? (Number(h.overheadEur) || 0) : 0;
+
+      const totalHidden = unforeseenEur + orgEur + transportEur + overheadEur;
+      const multiplier = baseLaborTotal > 0 ? (baseLaborTotal + totalHidden) / baseLaborTotal : 1;
+
+      let clientLaborTotal = 0;
+      const computedLabor = q.laborItems.map(item => {
+        const qty = Number(item.qty) || 0;
+        const baseUnit = Number(item.basePrice) || 0;
+        const clientUnit = +(baseUnit * multiplier).toFixed(2);
+        const clientLine = +(qty * clientUnit).toFixed(2);
+        clientLaborTotal += clientLine;
+        return {
+          ...item,
+          clientUnit,
+          clientLine
+        };
+      });
+
+      let materialTotal = 0;
+      const computedMaterials = q.materialItems.map(item => {
+        const qty = Number(item.qty) || 0;
+        const unitPrice = Number(item.unitPrice) || 0;
+        const lineTotal = +(qty * unitPrice).toFixed(2);
+        materialTotal += lineTotal;
+        return { ...item, lineTotal };
+      });
+
+      const showMatInQuote = (q.pricingMode !== "labor" || materialTotal > 0);
+      const grandTotal = +(clientLaborTotal + (showMatInQuote ? materialTotal : 0)).toFixed(2);
+
+      // Private profit & daily wage
+      const workDays = Math.max(0.5, Number(q.workDays) || 1);
+      const discountPct = Math.max(0, Number(q.discountPct) || 0);
+      const discountedLabor = clientLaborTotal * (1 - discountPct / 100);
+      const directOutOfPocket = transportEur; // fuel/transport paid out of pocket
+      const netProfit = discountedLabor - directOutOfPocket;
+      const dailyWage = netProfit / workDays;
+
+      return {
+        baseLaborTotal: +baseLaborTotal.toFixed(2),
+        totalHidden: +totalHidden.toFixed(2),
+        multiplier,
+        computedLabor,
+        clientLaborTotal: +clientLaborTotal.toFixed(2),
+        computedMaterials,
+        materialTotal: +materialTotal.toFixed(2),
+        showMatInQuote,
+        grandTotal,
+        discountedLabor: +discountedLabor.toFixed(2),
+        netProfit: +netProfit.toFixed(2),
+        dailyWage: +dailyWage.toFixed(2),
+        workDays,
+        discountPct
+      };
+    }
+
+    function recalcAndRender() {
+      const q = getCurrentQuote();
+      if (!q) return;
+
+      q.hidden = {
+        unforeseenOn: document.getElementById("chkUnforeseen").checked,
+        unforeseenPct: Number(document.getElementById("valUnforeseenPct").value) || 0,
+        orgOn: document.getElementById("chkOrg").checked,
+        orgEur: Number(document.getElementById("valOrgEur").value) || 0,
+        transportOn: document.getElementById("chkTransport").checked,
+        transportEur: Number(document.getElementById("valTransportEur").value) || 0,
+        overheadOn: document.getElementById("chkOverhead").checked,
+        overheadEur: Number(document.getElementById("valOverheadEur").value) || 0
+      };
+      q.workDays = Number(document.getElementById("edWorkDays").value) || 1;
+      q.discountPct = Number(document.getElementById("edDiscountPct").value) || 0;
+
+      const t = computeQuoteTotals(q);
+
+      t.computedLabor.forEach(item => {
+        const uEl = document.getElementById("clientUnit_" + item.uid);
+        const lEl = document.getElementById("clientLine_" + item.uid);
+        if (uEl) uEl.textContent = fmtEur(item.clientUnit);
+        if (lEl) lEl.textContent = fmtEur(item.clientLine);
+      });
+
+      document.getElementById("sumLaborClient").textContent = fmtEur(t.clientLaborTotal);
+      document.getElementById("sumMatRow").style.display = t.showMatInQuote ? "flex" : "none";
+      document.getElementById("sumMatClient").textContent = fmtEur(t.materialTotal);
+      document.getElementById("sumGrandTotal").textContent = fmtEur(t.grandTotal);
+
+      document.getElementById("privateProfitStats").innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Чист труд по база:</span><strong>${fmtEur(t.baseLaborTotal)}</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Покрити скрити разходи в труда:</span><strong style="color:#7c5200;">+${fmtEur(t.totalHidden)}</strong>
+        </div>
+        ${t.discountPct > 0 ? `
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:var(--danger);">
+          <span>Труд след ${t.discountPct}% отстъпка:</span><strong>${fmtEur(t.discountedLabor)}</strong>
+        </div>` : ''}
+        <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px solid #b8d8c9; font-size:15px;">
+          <span>Чист надник (${t.workDays} дни):</span>
+          <strong style="color:var(--bg-dark); font-size:17px;">${fmtEur(t.dailyWage)} / ден</strong>
+        </div>
+      `;
+
+      saveState();
+    }
+
+    // ==================== CATALOG MODAL ====================
+    function openCatalogModal(type) {
+      appState.modalCatalogType = type;
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      const areas = calcRoomAreas(r, q.pricingMode === "facade");
+
+      document.getElementById("catModalTitle").textContent = type === "labor" ? "Добави дейност (Труд)" : "Добави материал";
+      document.getElementById("catActiveRoomInfo").textContent = `${r.name} — Стени: ${areas.netWalls} м², Таван/Под: ${areas.floor} м²`;
+
+      const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
+      const cats = ["ALL", ...new Set(list.map(x => x.cat))];
+      document.getElementById("catModalFilter").innerHTML = cats.map(c => `<option value="${c}">${c === "ALL" ? "Всички категории" : c}</option>`).join("");
+      document.getElementById("catModalSearch").value = "";
+
+      renderModalCatalogItems();
+      document.getElementById("catalogModal").classList.add("open");
+    }
+
+    function closeCatalogModal() {
+      document.getElementById("catalogModal").classList.remove("open");
+    }
+
+    function getSuggestedQtyForHint(hint, areas) {
+      if (hint === "walls") return areas.netWalls;
+      if (hint === "floor" || hint === "ceiling") return areas.floor;
+      if (hint === "wallsAndCeiling") return +(areas.netWalls + areas.ceiling).toFixed(2);
+      if (hint === "wallsAndFloor") return +(areas.netWalls + areas.floor).toFixed(2);
+      if (hint === "perim") return areas.skirtingPerim;
+      if (hint === "openingsPerim") return areas.openingsPerim;
+      if (hint === "facade") return areas.facadeNet;
+      return 1;
+    }
+
+    function renderModalCatalogItems() {
+      const type = appState.modalCatalogType;
+      const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
+      const cat = document.getElementById("catModalFilter").value;
+      const search = (document.getElementById("catModalSearch").value || "").toLowerCase();
+
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      const areas = calcRoomAreas(r, q.pricingMode === "facade");
+
+      const filtered = list.filter(item => {
+        if (cat !== "ALL" && item.cat !== cat) return false;
+        if (search && !item.name.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById("catModalList").innerHTML = filtered.map(item => {
+        const sugQty = type === "labor" ? getSuggestedQtyForHint(item.areaHint, areas) : 1;
+        return `
+          <div class="card" style="padding:11px; margin-bottom:8px;">
+            <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+            <div class="muted" style="font-size:12px; margin:3px 0 8px 0;">
+              ${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong> ${item.wastePct ? `(фира +${item.wastePct}%)` : ''}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="addItemFromCatalog('${type}', '${item.id}', ${sugQty})">
+                + Добави (${sugQty} ${item.unit})
+              </button>
+              ${sugQty !== 1 ? `<button class="btn btn-soft btn-sm" onclick="addItemFromCatalog('${type}', '${item.id}', 1)">+ 1 ${item.unit}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addItemFromCatalog(type, id, qty) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (type === "labor") {
+        const c = appState.laborCatalog.find(x => x.id === id);
+        if (!c) return;
+        q.laborItems.push({
+          uid: uid(),
+          refId: c.id,
+          name: c.name,
+          unit: c.unit,
+          qty: Number(qty) || 1,
+          basePrice: c.price
+        });
+      } else {
+        const m = appState.materialCatalog.find(x => x.id === id);
+        if (!m) return;
+        q.materialItems.push({
+          uid: uid(),
+          refId: m.id,
+          name: m.name,
+          unit: m.unit,
+          qty: Number(qty) || 1,
+          wastePct: m.wastePct || 0,
+          unitPrice: m.price
+        });
+      }
+      renderEditorItems();
+      recalcAndRender();
+      saveState();
+      showToast("Добавено в офертата");
+    }
+
+    // ==================== CLIENT PREVIEW, VIBER & JSON EXPORT ====================
+    function openPreviewModal() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const t = computeQuoteTotals(q);
+      const f = appState.firm;
+
+      const roomsSummary = q.rooms.map(r => {
+        const a = calcRoomAreas(r, q.pricingMode === "facade");
+        return `${r.name} (${r.length}×${r.width}×${r.height} м — стени ${a.netWalls} м², таван/под ${a.floor} м²)`;
+      }).join("; ");
+
+      const laborRows = t.computedLabor.map((item, i) => `
+        <tr>
+          <td>${i + 1}. ${item.name}</td>
+          <td class="num">${item.qty} ${item.unit}</td>
+          <td class="num">${fmtEur(item.clientUnit)}</td>
+          <td class="num"><strong>${fmtEur(item.clientLine)}</strong></td>
+        </tr>
+      `).join("");
+
+      const matSection = (t.showMatInQuote && t.computedMaterials.length > 0) ? `
+        <h4 style="margin:14px 0 6px 0; color:var(--bg-dark);">II. Необходими материали (с включена технологична фира)</h4>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Материал / Опаковка</th>
+              <th class="num">Кол-во</th>
+              <th class="num">Ед. цена</th>
+              <th class="num">Сума</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${t.computedMaterials.map((m, i) => `
+              <tr>
+                <td>${i + 1}. ${m.name}</td>
+                <td class="num">${m.qty} ${m.unit}</td>
+                <td class="num">${fmtEur(m.unitPrice)}</td>
+                <td class="num"><strong>${fmtEur(m.lineTotal)}</strong></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : "";
+
+      const modeNote = q.pricingMode === "labor"
+        ? "Офертата е само за труд. Строителните материали се закупуват директно от Възложителя."
+        : "Включва описаните строително-монтажни дейности и материали по спецификация.";
+
+      document.getElementById("previewDocContainer").innerHTML = `
+        <div class="doc-header">
+          <div>
+            <div style="font-size:18px; font-weight:800; color:var(--bg-dark);">${f.name}</div>
+            <div style="font-size:12px; color:#444;">${f.city} • Тел.: ${f.phone}</div>
+            ${f.eik ? `<div style="font-size:12px; color:#444;">ЕИК: ${f.eik}</div>` : ''}
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:17px; font-weight:800; color:var(--bg-dark);">ОФЕРТА</div>
+            <div style="font-size:12px;">№ ${q.offerNumber}</div>
+            <div style="font-size:12px;">Дата: ${q.date}</div>
+            <div style="font-size:11px; color:#555;">Валидна ${q.validDays} дни</div>
+          </div>
+        </div>
+
+        <div style="background:#f7f4eb; padding:10px; border-radius:8px; font-size:12.5px; margin-bottom:10px;">
+          <div><strong>Възложител:</strong> ${q.clientName || "—"} ${q.clientPhone ? `(${q.clientPhone})` : ''}</div>
+          <div><strong>Обект:</strong> ${q.clientAddress || "—"}</div>
+          <div style="margin-top:4px; color:#444;"><strong>Помещения:</strong> ${roomsSummary}</div>
+        </div>
+
+        <h4 style="margin:10px 0 6px 0; color:var(--bg-dark);">I. Строително-монтажни дейности (Труд)</h4>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Дейност</th>
+              <th class="num">Кол-во</th>
+              <th class="num">Ед. цена</th>
+              <th class="num">Сума</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${laborRows || '<tr><td colspan="4">Няма добавени дейности</td></tr>'}
+          </tbody>
+        </table>
+
+        ${matSection}
+
+        <div style="background:var(--bg-dark); color:#fff; padding:12px 14px; border-radius:10px; margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span>Общо труд:</span>
+            <strong>${fmtEur(t.clientLaborTotal)}</strong>
+          </div>
+          ${t.showMatInQuote ? `
+          <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:4px;">
+            <span>Общо материали (ориентировъчно с фира):</span>
+            <strong>${fmtEur(t.materialTotal)}</strong>
+          </div>` : ''}
+          <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; color:var(--accent-gold); border-top:1px solid rgba(255,255,255,0.2); padding-top:7px; margin-top:7px;">
+            <span>КРАЙНА СУМА:</span>
+            <span>${fmtEur(t.grandTotal)}</span>
+          </div>
+        </div>
+
+        <div style="font-size:11.5px; color:#555; margin-top:10px;">
+          • ${modeNote}<br/>
+          • ${f.vatStatus}.<br/>
+          • Всички суми са в евро (€).
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-top:26px; font-size:12px; color:#333;">
+          <div>Изпълнител: ______________________<br/><span style="font-size:11px; color:#666;">${f.name}</span></div>
+          <div>Приемам офертата: ______________________<br/><span style="font-size:11px; color:#666;">${q.clientName || "Възложител"}</span></div>
+        </div>
+      `;
+
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreviewModal() {
+      document.getElementById("previewModal").classList.remove("open");
+    }
+
+    function copyQuoteForViber() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const t = computeQuoteTotals(q);
+      const f = appState.firm;
+
+      let lines = [
+        `📋 *ОФЕРТА № ${q.offerNumber}* (${q.date})`,
+        `👷 Изпълнител: *${f.name}* | Тел.: ${f.phone}`,
+        `👤 Клиент: ${q.clientName || "—"}`,
+        `📍 Обект: ${q.clientAddress || "—"}`,
+        ``,
+        `🔨 *ДЕЙНОСТИ (ТРУД):*`
+      ];
+
+      t.computedLabor.forEach((item, i) => {
+        lines.push(`${i + 1}. ${item.name} — ${item.qty} ${item.unit} × ${fmtEur(item.clientUnit)} = *${fmtEur(item.clientLine)}*`);
+      });
+
+      if (t.showMatInQuote && t.computedMaterials.length > 0) {
+        lines.push(``, `🧱 *МАТЕРИАЛИ (с включена фира):*`);
+        t.computedMaterials.forEach((m, i) => {
+          lines.push(`${i + 1}. ${m.name} — ${m.qty} ${m.unit} × ${fmtEur(m.unitPrice)} = *${fmtEur(m.lineTotal)}*`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`💶 *ОБЩО ТРУД:* ${fmtEur(t.clientLaborTotal)}`);
+      if (t.showMatInQuote) lines.push(`📦 *ОБЩО МАТЕРИАЛИ:* ${fmtEur(t.materialTotal)}`);
+      lines.push(`✅ *КРАЙНА СУМА:* *${fmtEur(t.grandTotal)}*`);
+      lines.push(`ℹ️ ${f.vatStatus}. Валидност: ${q.validDays} дни.`);
+
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        showToast("💜 Офертата е копирана! Постави я във Viber.");
+      }).catch(() => {
+        showToast("Копирай текста от прегледа.");
+      });
+    }
+
+    // Export compatible JSON for Desktop FixBuild (to issue CMR Contract / Annex / Protocol)
+    function exportOfferForDesktop() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const t = computeQuoteTotals(q);
+
+      const payload = {
+        sourceApp: "FixBuild-Mobile",
+        schemaVersion: "1.0",
+        currency: "EUR",
+        exportedAt: new Date().toISOString(),
+        offerNumber: q.offerNumber,
+        date: q.date,
+        validDays: q.validDays,
+        contractor: appState.firm,
+        client: {
+          name: q.clientName,
+          phone: q.clientPhone,
+          address: q.clientAddress
+        },
+        pricingMode: q.pricingMode,
+        rooms: q.rooms,
+        laborItems: t.computedLabor.map(li => ({
+          id: li.refId,
+          name: li.name,
+          unit: li.unit,
+          qty: li.qty,
+          unitPrice: li.clientUnit, // Client unit price with distributed hidden costs
+          basePrice: li.basePrice,
+          total: li.clientLine
+        })),
+        materialItems: t.computedMaterials.map(mi => ({
+          id: mi.refId,
+          name: mi.name,
+          unit: mi.unit,
+          qty: mi.qty,
+          wastePct: mi.wastePct,
+          unitPrice: mi.unitPrice,
+          total: mi.lineTotal
+        })),
+        hiddenCosts: q.hidden,
+        totals: {
+          laborTotal: t.clientLaborTotal,
+          materialTotal: t.showMatInQuote ? t.materialTotal : 0,
+          grandTotal: t.grandTotal
+        }
+      };
+
+      const safeName = (q.clientName || q.offerNumber).replace(/[^a-zA-Z0-9а-яА-Я_-]/g, "_");
+      downloadJsonFile(payload, `FixBuild_Oferta_${safeName}.json`);
+      showToast("⬇️ Свален е файл за компютърния FixBuild!");
+    }
+
+    function importQuoteJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const q = createEmptyQuoteObject(data.offerNumber || undefined);
+          if (data.client) {
+            q.clientName = data.client.name || "";
+            q.clientPhone = data.client.phone || "";
+            q.clientAddress = data.client.address || "";
+          } else if (data.clientName) {
+            q.clientName = data.clientName;
+          }
+          if (data.pricingMode) q.pricingMode = data.pricingMode;
+          if (Array.isArray(data.rooms) && data.rooms.length) q.rooms = data.rooms;
+          if (Array.isArray(data.laborItems)) {
+            q.laborItems = data.laborItems.map(li => ({
+              uid: uid(),
+              refId: li.id || li.refId || "CUSTOM",
+              name: li.name,
+              unit: li.unit || "кв.м",
+              qty: Number(li.qty) || 1,
+              basePrice: Number(li.basePrice ?? li.unitPrice) || 0
+            }));
+          }
+          if (Array.isArray(data.materialItems)) {
+            q.materialItems = data.materialItems.map(mi => ({
+              uid: uid(),
+              refId: mi.id || mi.refId || "CUSTOM",
+              name: mi.name,
+              unit: mi.unit || "бр.",
+              qty: Number(mi.qty) || 1,
+              wastePct: Number(mi.wastePct) || 0,
+              unitPrice: Number(mi.unitPrice) || 0
+            }));
+          }
+          appState.quotes.unshift(q);
+          saveState();
+          openQuoteEditor(q.id);
+          showToast("✅ Офертата е заредена успешно!");
+        } catch (err) {
+          showToast("❌ Невалиден JSON файл.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ==================== QUOTES LIST & PROJECTS ====================
+    function renderQuotesList() {
+      const search = (document.getElementById("quoteSearch").value || "").toLowerCase();
+      let approvedSum = 0;
+      let approvedCount = 0;
+      let pendingCount = 0;
+
+      appState.quotes.forEach(q => {
+        const t = computeQuoteTotals(q);
+        if (q.status === "approved") {
+          approvedSum += t.grandTotal;
+          approvedCount++;
+        } else {
+          pendingCount++;
+        }
+      });
+
+      document.getElementById("dashApprovedTotal").textContent = fmtEur(approvedSum);
+      document.getElementById("dashStatsSub").textContent = `${approvedCount} одобрени • ${pendingCount} чакащи отговор`;
+
+      const filtered = appState.quotes.filter(q => {
+        if (!search) return true;
+        return (q.clientName || "").toLowerCase().includes(search) ||
+               (q.clientAddress || "").toLowerCase().includes(search) ||
+               (q.offerNumber || "").toLowerCase().includes(search);
+      });
+
+      const container = document.getElementById("quotesListContainer");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card muted" style="text-align:center;">Няма намерени оферти. Натисни „+ Нова оферта“.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(q => {
+        const t = computeQuoteTotals(q);
+        const isApp = q.status === "approved";
+        return `
+          <div class="card" onclick="openQuoteEditor('${q.id}')" style="cursor:pointer;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <div style="font-weight:800; font-size:15px;">${q.clientName || "Нов клиент"}</div>
+                <div class="muted" style="font-size:12px;">№ ${q.offerNumber} • ${q.date} • ${q.clientAddress || "Пловдив"}</div>
+              </div>
+              <span class="badge ${isApp ? 'badge-green' : ''}">${isApp ? '✅ Одобрена' : '⏳ Чернова'}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+              <span class="muted" style="font-size:12px;">${q.laborItems.length} дейности • Надник: ${fmtEur(t.dailyWage)}/ден</span>
+              <strong style="font-size:16px; color:var(--bg-dark);">${fmtEur(t.grandTotal)}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function markQuoteApproved() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      q.status = "approved";
+      const t = computeQuoteTotals(q);
+
+      let proj = appState.projects.find(p => p.quoteId === q.id);
+      if (!proj) {
+        proj = {
+          id: uid(),
+          quoteId: q.id,
+          offerNumber: q.offerNumber,
+          clientName: q.clientName || "Клиент",
+          address: q.clientAddress || "Пловдив",
+          agreedTotal: t.grandTotal,
+          advancePaid: 0,
+          siteExpenses: 0,
+          notes: ""
+        };
+        appState.projects.unshift(proj);
+      } else {
+        proj.agreedTotal = t.grandTotal;
+        proj.clientName = q.clientName || proj.clientName;
+        proj.address = q.clientAddress || proj.address;
+      }
+
+      saveState();
+      showToast("✅ Офертата е одобрена и прехвърлена в „Обекти“!");
+      switchTab("projects");
+    }
+
+    function deleteCurrentQuote() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (!confirm("Сигурни ли сте, че искате да изтриете тази оферта?")) return;
+      appState.quotes = appState.quotes.filter(x => x.id !== q.id);
+      appState.currentQuoteId = null;
+      saveState();
+      switchTab("quotes");
+      showToast("Офертата е изтрита.");
+    }
+
+    function renderProjectsList() {
+      document.getElementById("projSummaryLine").textContent = `${appState.projects.length} активни обекта`;
+      const container = document.getElementById("projectsListContainer");
+      if (appState.projects.length === 0) {
+        container.innerHTML = `<div class="card muted" style="text-align:center;">Все още няма одобрени обекти. Отвори оферта и натисни „✅ Одобрена (към Обекти)“.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.projects.map((p, idx) => {
+        const remaining = (Number(p.agreedTotal) || 0) - (Number(p.advancePaid) || 0);
+        const netLeft = (Number(p.agreedTotal) || 0) - (Number(p.siteExpenses) || 0);
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+              <div>
+                <div style="font-weight:800; font-size:15px;">🏠 ${p.clientName}</div>
+                <div class="muted" style="font-size:12px;">Оферта № ${p.offerNumber} • ${p.address}</div>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="openQuoteEditor('${p.quoteId}')">Оферта →</button>
+            </div>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="field" style="margin-bottom:0;">
+                <label>Договорено (€)</label>
+                <input type="number" value="${p.agreedTotal}" step="10" oninput="updateProjectField(${idx}, 'agreedTotal', this.value)" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Капаро (€)</label>
+                <input type="number" value="${p.advancePaid}" step="10" oninput="updateProjectField(${idx}, 'advancePaid', this.value)" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Разходи (€)</label>
+                <input type="number" value="${p.siteExpenses}" step="10" oninput="updateProjectField(${idx}, 'siteExpenses', this.value)" />
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:13px;">
+              <span>Остатък от клиент: <strong>${fmtEur(remaining)}</strong></span>
+              <span>Чисто по обекта: <strong style="color:var(--bg-dark);">${fmtEur(netLeft)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateProjectField(idx, field, val) {
+      appState.projects[idx][field] = Number(val) || 0;
+      saveState();
+      renderProjectsList();
+    }
+
+    // ==================== PRICES CATALOG TAB ====================
+    function renderPricesCatalog() {
+      const type = document.getElementById("priceTabType").value;
+      const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
+      const catSel = document.getElementById("priceCatFilter");
+      const currentCat = catSel.value;
+
+      const cats = ["ALL", ...new Set(list.map(x => x.cat))];
+      catSel.innerHTML = cats.map(c => `<option value="${c}" ${c === currentCat ? 'selected' : ''}>${c === "ALL" ? "Всички категории (" + list.length + ")" : c}</option>`).join("");
+
+      const search = (document.getElementById("priceSearch").value || "").toLowerCase();
+      const filtered = list.filter(item => {
+        if (catSel.value !== "ALL" && item.cat !== catSel.value) return false;
+        if (search && !item.name.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      document.getElementById("pricesCatalogContainer").innerHTML = filtered.map(item => `
+        <div class="card" style="padding:12px; margin-bottom:8px;">
+          <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+          <div class="muted" style="font-size:11.5px; margin-bottom:8px;">${item.cat} • Мярка: ${item.unit}</div>
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">Ед. цена (€ / ${item.unit})</label>
+              <input type="number" value="${item.price}" step="0.10" oninput="updateCatalogPrice('${type}', '${item.id}', 'price', this.value)" />
+            </div>
+            ${type === "material" ? `
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">Технологична фира (%)</label>
+              <input type="number" value="${item.wastePct || 0}" step="1" oninput="updateCatalogPrice('${type}', '${item.id}', 'wastePct', this.value)" />
+            </div>` : `<div class="muted" style="font-size:12px; padding-top:14px;">Базова цена за труд</div>`}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCatalogPrice(type, id, field, val) {
+      const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item[field] = Number(val) || 0;
+        saveState();
+      }
+    }
+
+    function openAddCustomPriceModal() {
+      document.getElementById("customPriceModal").classList.add("open");
+    }
+    function closeCustomPriceModal() {
+      document.getElementById("customPriceModal").classList.remove("open");
+    }
+    function saveNewCustomPrice() {
+      const type = document.getElementById("cpType").value;
+      const cat = document.getElementById("cpCat").value.trim() || "Други";
+      const name = document.getElementById("cpName").value.trim();
+      const unit = document.getElementById("cpUnit").value.trim() || "кв.м";
+      const price = Number(document.getElementById("cpPrice").value) || 0;
+      const wastePct = Number(document.getElementById("cpWaste").value) || 0;
+      if (!name) {
+        showToast("Въведи име на позицията.");
+        return;
+      }
+      if (type === "labor") {
+        appState.laborCatalog.unshift({ id: "LC_" + uid(), cat, name, unit, price, areaHint: "walls" });
+      } else {
+        appState.materialCatalog.unshift({ id: "MC_" + uid(), cat, name, unit, normPerSqm: 0.1, wastePct, price });
+      }
+      saveState();
+      closeCustomPriceModal();
+      renderPricesCatalog();
+      showToast("✅ Позицията е добавена в ценовата листа!");
+    }
+
+    // ==================== FIRM SETTINGS & BACKUP ====================
+    function loadFirmInputs() {
+      const f = appState.firm;
+      document.getElementById("firmName").value = f.name || "";
+      document.getElementById("firmInitials").value = f.initials || "АГ";
+      document.getElementById("firmPhone").value = f.phone || "";
+      document.getElementById("firmCity").value = f.city || "";
+      document.getElementById("firmEik").value = f.eik || "";
+      document.getElementById("firmVatStatus").value = f.vatStatus;
+    }
+
+    function saveFirmSettings() {
+      appState.firm = {
+        name: document.getElementById("firmName").value,
+        initials: document.getElementById("firmInitials").value || "АГ",
+        phone: document.getElementById("firmPhone").value,
+        city: document.getElementById("firmCity").value,
+        eik: document.getElementById("firmEik").value,
+        vatStatus: document.getElementById("firmVatStatus").value
+      };
+      document.getElementById("hdrInitials").textContent = appState.firm.initials;
+      document.getElementById("hdrSub").textContent = `${appState.firm.name} • ${appState.firm.city} • €`;
+      saveState();
+    }
+
+    function downloadJsonFile(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportFullBackup() {
+      downloadJsonFile(appState, `FixBuild_Mobile_Backup_${new Date().toISOString().slice(0,10)}.json`);
+      showToast("💾 Пълният архив е свален!");
+    }
+
+    function importFullBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.firm) appState.firm = parsed.firm;
+          if (parsed.laborCatalog) appState.laborCatalog = parsed.laborCatalog;
+          if (parsed.materialCatalog) appState.materialCatalog = parsed.materialCatalog;
+          if (parsed.quotes) appState.quotes = parsed.quotes;
+          if (parsed.projects) appState.projects = parsed.projects;
+          saveState();
+          loadFirmInputs();
+          saveFirmSettings();
+          renderQuotesList();
+          showToast("✅ Архивът е възстановен!");
+        } catch (err) {
+          showToast("❌ Грешка при четене на архива.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetAllDefaults() {
+      if (!confirm("Възстановяване на стандартните цени и материали на FixBuild?")) return;
+      appState.laborCatalog = JSON.parse(JSON.stringify(DEFAULT_LABOR_CATALOG));
+      appState.materialCatalog = JSON.parse(JSON.stringify(DEFAULT_MATERIAL_CATALOG));
+      saveState();
+      renderPricesCatalog();
+      showToast("🔄 Ценовата листа е възстановена.");
+    }
+
+    // Boot
+    loadState();
+    saveFirmSettings();
+    renderQuotesList();
+  </script>
+</body>
+</html>
