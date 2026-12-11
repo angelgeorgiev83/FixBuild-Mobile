@@ -6,32 +6,51 @@
   <meta name="theme-color" content="#133c2e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=2" />
-  <title>FixBuild Mobile — Бързи Оферти (€)</title>
+  <link rel="manifest" href="manifest.json?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=3" />
+  <title>FixBuild Mobile v3 — Бързи Оферти (€)</title>
   <style>
     :root {
       --bg-dark: #133c2e;
       --bg-dark-2: #1b4d3c;
-      --bg-cream: #f7f4eb;
+      --bg-cream: #f5f2e9;
       --bg-card: #ffffff;
-      --bg-soft: #efeadd;
+      --bg-soft: #ebe6d8;
       --accent-gold: #e5a93c;
       --accent-gold-dark: #c98d22;
       --text-main: #182620;
       --text-muted: #5c6b64;
-      --border: #dfd8c8;
+      --border: #dcd5c5;
       --danger: #c93b3b;
       --success: #1f7a53;
-      --shadow: 0 4px 16px rgba(19, 60, 46, 0.08);
-      --radius: 16px;
+      --warn-bg: #fff9eb;
+      --warn-border: #ecd296;
+      --priv-bg: #eff7f3;
+      --priv-border: #b8d8c9;
+      --input-bg: #ffffff;
+      --shadow: 0 4px 14px rgba(19, 60, 46, 0.08);
+      --radius: 15px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    body.dark {
+      --bg-dark: #0d2a20;
+      --bg-dark-2: #143d2f;
+      --bg-cream: #101715;
+      --bg-card: #182320;
+      --bg-soft: #22302c;
+      --text-main: #eef4f1;
+      --text-muted: #9eb3aa;
+      --border: #2a3c36;
+      --warn-bg: #2a2415;
+      --warn-border: #6e5420;
+      --priv-bg: #152b23;
+      --priv-border: #275443;
+      --input-bg: #121b18;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -40,542 +59,309 @@
       color: var(--text-main);
       padding-bottom: 84px;
       line-height: 1.4;
+      transition: background 0.2s, color 0.2s;
     }
 
     /* Header */
     .topbar {
       background: var(--bg-dark);
       color: #fff;
-      padding: 14px 16px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
-      background: var(--accent-gold);
-      color: var(--bg-dark);
-      font-weight: 800;
-      font-size: 16px;
+      background: #184838;
+      border: 2px solid var(--accent-gold);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.5px;
       flex-shrink: 0;
+      line-height: 1;
     }
+    .brand-logo svg { width: 22px; height: 9px; margin-bottom: 1px; }
+    .brand-logo span { color: var(--accent-gold); font-weight: 900; font-size: 13px; letter-spacing: -0.5px; }
 
-    .brand-title {
+    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: #b8d1c7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
       font-size: 16px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: #b8d1c7;
-    }
-
-    .top-pill {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f7e4b8;
-      border: 1px solid rgba(229, 169, 60, 0.45);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
+    .icon-btn:active { transform: scale(0.94); }
 
-    /* Container */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
+    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
 
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
-
-    /* Cards & Typography */
+    /* Cards */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
-
     .card-dark {
       background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
       color: #fff;
       border: none;
     }
-
-    .card-warn {
-      background: #fff9eb;
-      border: 1px solid #ecd296;
-    }
-
-    .card-private {
-      background: #f1f7f4;
-      border: 1px solid #b8d8c9;
-    }
+    .card-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); }
+    .card-private { background: var(--priv-bg); border: 1px solid var(--priv-border); }
 
     .section-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       margin: 0 0 10px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
-
-    .muted {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 11px; padding: 11px 14px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      transition: transform 0.08s ease;
       text-decoration: none;
     }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-block {
-      width: 100%;
-    }
-    .btn-primary {
-      background: var(--bg-dark);
-      color: #fff;
-    }
-    .btn-gold {
-      background: var(--accent-gold);
-      color: var(--bg-dark);
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--bg-dark);
-      border: 1.5px solid var(--bg-dark);
-    }
-    .btn-soft {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-    .btn-danger {
-      background: #fdecec;
-      color: var(--danger);
-      border: 1px solid #f5c2c2;
-    }
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 13px;
-      border-radius: 10px;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--bg-dark); color: #fff; }
+    .btn-gold { background: var(--accent-gold); color: #132920; }
+    .btn-outline { background: transparent; color: var(--text-main); border: 1.5px solid var(--border); }
+    .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-danger { background: #fdecec; color: var(--danger); border: 1px solid #f5c2c2; }
+    body.dark .btn-danger { background: #3b1c1c; color: #ff8e8e; border-color: #6b2b2b; }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
 
     /* Inputs */
-    .field {
-      margin-bottom: 11px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-    input[type="text"],
-    input[type="number"],
-    input[type="tel"],
-    select,
-    textarea {
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="tel"], select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 11px;
       border: 1.5px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       font-size: 15px;
-      background: #fff;
+      background: var(--input-bg);
       color: var(--text-main);
       font-family: inherit;
     }
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--bg-dark);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-gold); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; }
 
-    /* Mode Pills */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    /* Modes */
+    .mode-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
     .mode-btn {
-      padding: 10px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
-      background: #fff;
+      background: var(--input-bg);
       text-align: left;
       cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
     .mode-btn.active {
-      border-color: var(--bg-dark);
-      background: #eef6f2;
+      border-color: var(--accent-gold);
+      background: rgba(229, 169, 60, 0.14);
     }
-    .mode-btn strong {
-      display: block;
-      font-size: 13px;
-      color: var(--bg-dark);
+    .mode-btn strong { display: block; font-size: 13.5px; color: var(--text-main); }
+    .mode-btn span { display: block; font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .mode-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid var(--border); flex-shrink: 0;
     }
-    .mode-btn span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .mode-btn.active .mode-dot {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold);
     }
 
-    /* Marko AI Box */
+    /* Marko AI */
     .marko-box {
-      background: #164434;
+      background: linear-gradient(135deg, #123a2c 0%, #1d5240 100%);
       color: #fff;
       border-radius: 14px;
       padding: 13px;
       margin-bottom: 12px;
     }
     .marko-box textarea {
-      background: rgba(255, 255, 255, 0.96);
-      border: none;
-      margin-top: 8px;
-      font-size: 14px;
+      background: #fff; color: #182620; border: none; margin-top: 8px; font-size: 14px;
     }
-    .marko-actions {
-      display: flex;
-      gap: 8px;
+    .marko-log {
       margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(0,0,0,0.28);
+      font-size: 12.5px;
+      color: #f6e7c3;
+      display: none;
     }
+    .marko-log.show { display: block; }
+    .btn-listening {
+      background: #e03c3c !important;
+      color: #fff !important;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.72; } 100% { opacity: 1; } }
 
-    /* SVG Room Diagram */
-    .diagram-wrap {
-      background: #faf8f2;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      margin: 10px 0;
-    }
-    .area-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin-top: 8px;
-    }
+    /* Badges */
     .badge {
       background: var(--bg-soft);
       border: 1px solid var(--border);
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .badge-green {
-      background: #e3f3ec;
-      border-color: #b7decb;
-      color: var(--bg-dark);
-    }
+    .badge-green { background: #dff3e8; border-color: #9dd4b7; color: #134a31; }
+    body.dark .badge-green { background: #193e2e; border-color: #2f7356; color: #9be8c2; }
 
     /* Line Items */
-    .item-row {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
+    .item-row { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .item-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-name { font-weight: 700; font-size: 13.5px; }
+    .item-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .item-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin-top: 7px; }
+    .item-controls input { padding: 7px 8px; font-size: 14px; }
+
+    /* Checkboxes */
+    .chk-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--warn-border); }
+    .chk-row:last-child { border-bottom: none; }
+    .chk-row input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--bg-dark); flex-shrink: 0; }
+    .chk-body { flex: 1; }
+    .chk-title { font-size: 13px; font-weight: 700; }
+    .chk-desc { font-size: 11px; color: var(--text-muted); }
+    .chk-input { width: 88px !important; padding: 6px 8px !important; font-size: 14px !important; text-align: right; font-weight: 700; }
+
+    /* Latex Colors Box */
+    .latex-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px;
+      margin-bottom: 8px;
     }
-    .item-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .item-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .item-meta {
+
+    /* Project Status Lamps */
+    .lamp-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 9px; }
+    .lamp-btn {
+      padding: 7px 6px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-muted);
       font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .item-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      align-items: center;
-      margin-top: 8px;
-    }
-    .item-controls input {
-      padding: 7px 9px;
-      font-size: 14px;
-    }
-
-    /* Checkboxes for Hidden Costs */
-    .chk-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px dashed #e2cfa2;
-    }
-    .chk-row:last-child {
-      border-bottom: none;
-    }
-    .chk-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--bg-dark);
-      flex-shrink: 0;
-    }
-    .chk-body {
-      flex: 1;
-    }
-    .chk-title {
-      font-size: 13.5px;
       font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .chk-desc {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-    .chk-input {
-      width: 92px !important;
-      padding: 6px 8px !important;
-      font-size: 14px !important;
-      text-align: right;
-      font-weight: 700;
-    }
+    .lamp-dot { width: 10px; height: 10px; border-radius: 50%; background: #888; }
+    .lamp-btn.active-green { border-color: #1f9d55; background: rgba(31,157,85,0.15); color: #15803d; }
+    .lamp-btn.active-green .lamp-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .lamp-btn.active-yellow { border-color: #d97706; background: rgba(245,158,11,0.16); color: #b45309; }
+    .lamp-btn.active-yellow .lamp-dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .lamp-btn.active-blue { border-color: #2563eb; background: rgba(59,130,246,0.16); color: #1d4ed8; }
+    .lamp-btn.active-blue .lamp-dot { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+    body.dark .lamp-btn.active-green { color: #86efac; }
+    body.dark .lamp-btn.active-yellow { color: #fde047; }
+    body.dark .lamp-btn.active-blue { color: #93c5fd; }
 
-    /* Sticky Bottom Summary Bar inside Editor */
-    .quote-summary-box {
-      background: var(--bg-dark);
-      color: #fff;
-      border-radius: 15px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .sum-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 5px;
-      color: #d6e6df;
-    }
+    /* Summary Box */
+    .quote-summary-box { background: var(--bg-dark); color: #fff; border-radius: 15px; padding: 14px; margin-top: 12px; }
+    .sum-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; color: #d6e6df; }
     .sum-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      padding-top: 8px;
-      margin-top: 6px;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--accent-gold);
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; margin-top: 6px;
+      font-size: 18px; font-weight: 800; color: var(--accent-gold);
     }
 
     /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      z-index: 60;
-      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+      z-index: 60; box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
     }
     .nav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 2px;
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
+      background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 5px 2px; color: var(--text-muted); font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-    .nav-btn.active {
-      color: var(--bg-dark);
-      font-weight: 800;
-    }
-    .nav-icon {
-      font-size: 19px;
-      line-height: 1;
-    }
+    .nav-btn.active { color: var(--accent-gold-dark); font-weight: 800; }
+    body.dark .nav-btn.active { color: var(--accent-gold); }
+    .nav-icon { font-size: 19px; line-height: 1; }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 32, 26, 0.6);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
+      position: fixed; inset: 0; background: rgba(10, 22, 18, 0.68);
+      display: none; align-items: flex-end; justify-content: center; z-index: 100;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: var(--bg-cream);
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      border-radius: 20px 20px 0 0;
-      padding: 16px;
-      overflow-y: auto;
-      box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.25);
+      background: var(--bg-cream); width: 100%; max-width: 680px; max-height: 90vh;
+      border-radius: 20px 20px 0 0; padding: 15px; overflow-y: auto;
     }
 
-    /* Client Quote Document Preview */
-    .doc-paper {
-      background: #fff;
-      border: 1px solid #d5cfc0;
-      border-radius: 12px;
-      padding: 18px;
-      color: #111;
-    }
-    .doc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid var(--bg-dark);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 14px 0;
-      font-size: 12.5px;
-    }
-    .doc-table th {
-      background: var(--bg-dark);
-      color: #fff;
-      text-align: left;
-      padding: 7px 6px;
-      font-weight: 600;
-    }
-    .doc-table td {
-      border-bottom: 1px solid #e6e1d3;
-      padding: 7px 6px;
-      vertical-align: top;
-    }
-    .num {
-      text-align: right;
-      white-space: nowrap;
-    }
+    /* Client Quote Document Preview (always white paper) */
+    .doc-paper { background: #fff; border: 1px solid #d5cfc0; border-radius: 12px; padding: 16px; color: #111; }
+    .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #133c2e; padding-bottom: 10px; margin-bottom: 10px; gap: 10px; }
+    .doc-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 12.5px; }
+    .doc-table th { background: #133c2e; color: #fff; text-align: left; padding: 6px; font-weight: 600; }
+    .doc-table td { border-bottom: 1px solid #e6e1d3; padding: 6px; vertical-align: top; }
+    .num { text-align: right; white-space: nowrap; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #182620;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      background: #182620; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 200; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.3); text-align: center; max-width: 92vw;
     }
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
 
-    /* Print Styles */
     @media print {
-      body {
-        background: #fff !important;
-        padding: 0 !important;
-      }
-      .topbar,
-      .bottom-nav,
-      .no-print {
-        display: none !important;
-      }
-      .modal-backdrop {
-        position: static !important;
-        background: none !important;
-        display: block !important;
-      }
-      .modal-sheet {
-        max-height: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        background: #fff !important;
-      }
-      .doc-paper {
-        border: none !important;
-        padding: 0 !important;
-      }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .topbar, .bottom-nav, .no-print { display: none !important; }
+      .modal-backdrop { position: static !important; background: none !important; display: block !important; }
+      .modal-sheet { max-height: none !important; padding: 0 !important; background: #fff !important; }
+      .doc-paper { border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
@@ -583,38 +369,50 @@
 
   <header class="topbar">
     <div class="brand">
-      <div class="brand-badge" id="hdrInitials">АГ</div>
+      <div class="brand-logo" title="FixBuild">
+        <svg viewBox="0 0 28 11" fill="none"><path d="M2 9.5L14 2L26 9.5" stroke="#e5a93c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="hdrInitials">АГ</span>
+      </div>
       <div>
         <div class="brand-title">FixBuild Mobile</div>
-        <div class="brand-sub" id="hdrSub">Ангел Георгиев • Пловдив • €</div>
+        <div class="brand-sub" id="hdrSub">Ангел Георгиев (АГ) • Пловдив • €</div>
       </div>
     </div>
-    <button class="top-pill" onclick="startNewQuote()">+ Нова оферта</button>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="Светла / Тъмна тема" onclick="toggleTheme()">🌙</button>
+      <button class="icon-btn" title="Опресни (Рефреш)" onclick="location.reload()">🔄</button>
+      <button class="btn btn-gold btn-sm" onclick="startNewQuote()">+ Нова</button>
+    </div>
   </header>
 
   <div id="toast" class="toast"></div>
 
   <main class="container">
 
-    <!-- ==================== TAB 1: ОФЕРТИ ==================== -->
+    <!-- ==================== TAB 1: ОФЕРТИ & АРХИВ ==================== -->
     <section id="view-quotes" class="view active">
       <div class="card card-dark">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div>
-            <div style="font-size:12px; color:#b8d1c7; text-transform:uppercase; letter-spacing:0.5px;">Одобрени оферти</div>
-            <div id="dashApprovedTotal" style="font-size:28px; font-weight:800; color:var(--accent-gold); margin-top:2px;">0,00 €</div>
-            <div id="dashStatsSub" style="font-size:12px; color:#d6e6df; margin-top:4px;">0 одобрени • 0 чакащи отговор</div>
+            <div style="font-size:11.5px; color:#b8d1c7; text-transform:uppercase;">Одобрени оферти</div>
+            <div id="dashApprovedTotal" style="font-size:26px; font-weight:800; color:var(--accent-gold); margin-top:2px;">0,00 €</div>
+            <div id="dashStatsSub" style="font-size:12px; color:#d6e6df; margin-top:3px;">0 одобрени • 0 в архив (макс. 100)</div>
           </div>
-          <button class="btn btn-gold" onclick="startNewQuote()">+ Нова</button>
+          <button class="btn btn-gold" onclick="startNewQuote()">+ Нова оферта</button>
         </div>
       </div>
 
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <input type="text" id="quoteSearch" placeholder="🔍 Търси по клиент или адрес..." oninput="renderQuotesList()" />
-        <label class="btn btn-soft btn-sm" style="white-space:nowrap; cursor:pointer;">
-          📂 Зареди .json
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <button class="btn btn-sm btn-primary" id="qFilterAll" style="flex:1;" onclick="setQuoteFilter('active')">📋 Оферти</button>
+        <button class="btn btn-sm btn-soft" id="qFilterArchive" style="flex:1;" onclick="setQuoteFilter('archive')">🗄️ Архив</button>
+        <label class="btn btn-soft btn-sm" style="cursor:pointer; white-space:nowrap;">
+          📂 .json
           <input type="file" accept=".json" style="display:none;" onchange="importQuoteJson(event)" />
         </label>
+      </div>
+
+      <div class="field">
+        <input type="text" id="quoteSearch" placeholder="🔍 Търси по клиент, номер или адрес..." oninput="renderQuotesList()" />
       </div>
 
       <div id="quotesListContainer"></div>
@@ -622,27 +420,29 @@
 
     <!-- ==================== TAB 1B: РЕДАКТОР НА ОФЕРТА ==================== -->
     <section id="view-editor" class="view">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <button class="btn btn-soft btn-sm" onclick="switchTab('quotes')">← Към списъка</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px;">
+        <button class="btn btn-soft btn-sm" onclick="switchTab('quotes')">← Списък</button>
         <span id="edOfferBadge" class="badge badge-green">Оферта № 2027-001</span>
+        <button class="btn btn-gold btn-sm" onclick="saveCurrentQuoteExplicit()">💾 Запази</button>
       </div>
 
-      <!-- Marko AI Voice / Quick Text -->
+      <!-- MARKO AI ASSISTANT -->
       <div class="marko-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:14px;">🎙️ Марко AI — диктувай или опиши обекта</strong>
-          <span style="font-size:11px; color:#b8d1c7;">Бързо попълване</span>
+          <strong style="font-size:14px;">🎙️ Марко AI — Гласов и текстов асистент</strong>
+          <span style="font-size:11px; color:#b8d1c7;">Непрекъснато слушане</span>
         </div>
-        <textarea id="markoInput" rows="2" placeholder="Пример: Иван Петров, ж.к. Тракия, хол 5 на 4, височина 2.60, грунд, шпакловка и латекс"></textarea>
-        <div class="marko-actions">
-          <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="startVoiceDictation()">🎤 Говори</button>
-          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="parseMarkoText()">⚡ Подреди офертата</button>
+        <textarea id="markoInput" rows="2" placeholder="Пример: „Смени шпакловката на 20 кв“, „Махни отметката на транспорт“, „Добави стая Спалня, стени 40, таван 16, линейни метри 14“"></textarea>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" id="voiceBtn" class="btn btn-gold btn-sm" style="flex:1;" onclick="toggleVoiceDictation()">🎤 Говори (Старт)</button>
+          <button type="button" class="btn btn-soft btn-sm" style="flex:1; background:#fff; color:#133c2e;" onclick="runMarkoCommand()">⚡ Изпълни команда</button>
         </div>
+        <div id="markoLog" class="marko-log"></div>
       </div>
 
-      <!-- Client & Mode -->
+      <!-- 1. CLIENT & PRICING MODE -->
       <div class="card">
-        <div class="section-title">1. Клиент и вид оферта</div>
+        <div class="section-title">1. Клиент и режим на цената</div>
         <div class="grid-2">
           <div class="field">
             <label>Име на клиент *</label>
@@ -664,40 +464,93 @@
           </div>
         </div>
 
-        <label style="display:block; font-size:12px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Режим на ценообразуване:</label>
+        <label style="display:block; font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Как да се показва цената на клиента:</label>
         <div class="mode-grid">
           <div class="mode-btn" id="mode-labor" onclick="setPricingMode('labor')">
-            <strong>Само труд (Препоръчано)</strong>
-            <span>Материалите са от клиента (пази прага за ДДС)</span>
+            <div>
+              <strong>Само труд</strong>
+              <span>Показва само труда (със скритите разходи). Материалите са от клиента.</span>
+            </div>
+            <div class="mode-dot"></div>
           </div>
           <div class="mode-btn" id="mode-split" onclick="setPricingMode('split')">
-            <strong>С разбивка (Труд + Материал)</strong>
-            <span>Отделни сметки за труд и материали с фира</span>
+            <div>
+              <strong>Труд + Материали (С разбивка)</strong>
+              <span>Отваря секцията за материали и показва поотделно труд и материали.</span>
+            </div>
+            <div class="mode-dot"></div>
           </div>
           <div class="mode-btn" id="mode-combined" onclick="setPricingMode('combined')">
-            <strong>Обща цена с материал</strong>
-            <span>Единна сума за клиента</span>
-          </div>
-          <div class="mode-btn" id="mode-facade" onclick="setPricingMode('facade')">
-            <strong>Фасада / Топлоизолация</strong>
-            <span>Стени без прозорци, ъгли, дюбели, мазилка</span>
+            <div>
+              <strong>Обща цена с материал</strong>
+              <span>Смята труд + материали + скрити разходи и показва обща крайна сума.</span>
+            </div>
+            <div class="mode-dot"></div>
           </div>
         </div>
       </div>
 
-      <!-- Room / Facade Geometry Calculator -->
+      <!-- 2. DIRECT ROOM DIMENSIONS (SQM + LINEAR METERS, NO KEYBOARD BUG) -->
       <div class="card">
         <div class="section-title">
-          <span>2. Размери на помещение / фасада</span>
+          <span>2. Помещения — директни м² и л.м</span>
           <button class="btn btn-soft btn-sm" onclick="addRoom()">+ Стая</button>
         </div>
-
         <div id="roomTabs" style="display:flex; gap:6px; overflow-x:auto; margin-bottom:10px; padding-bottom:2px;"></div>
 
-        <div id="roomEditorBody"></div>
+        <!-- Static inputs so mobile keyboard NEVER closes while typing! -->
+        <div class="grid-2">
+          <div class="field">
+            <label>Име на помещението</label>
+            <input type="text" id="rmName" placeholder="напр. Хол, Спалня..." oninput="onRoomInput('name', this.value)" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button id="rmDeleteBtn" class="btn btn-danger btn-sm btn-block" onclick="removeActiveRoom()">🗑️ Премахни стаята</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label>Таван (кв.м)</label>
+            <input type="number" id="rmCeiling" step="0.1" min="0" placeholder="0" oninput="onRoomInput('ceiling', this.value)" />
+          </div>
+          <div class="field">
+            <label>Стени (кв.м)</label>
+            <input type="number" id="rmWalls" step="0.1" min="0" placeholder="0" oninput="onRoomInput('walls', this.value)" />
+          </div>
+          <div class="field">
+            <label>Под (кв.м)</label>
+            <input type="number" id="rmFloor" step="0.1" min="0" placeholder="0" oninput="onRoomInput('floor', this.value)" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field" style="margin-bottom:4px;">
+            <label>Линейни метри — Первази / Обиколка (л.м)</label>
+            <input type="number" id="rmLinPerim" step="0.1" min="0" placeholder="0" oninput="onRoomInput('linPerim', this.value)" />
+          </div>
+          <div class="field" style="margin-bottom:4px;">
+            <label>Линейни метри — Обръщане / Ъгли (л.м)</label>
+            <input type="number" id="rmLinCorners" step="0.1" min="0" placeholder="0" oninput="onRoomInput('linCorners', this.value)" />
+          </div>
+        </div>
+        <div id="rmSummaryLine" class="muted" style="margin-top:6px; font-weight:700;"></div>
       </div>
 
-      <!-- Labor Items -->
+      <!-- 2B. LATEX BY COLORS (1 TO 5 COLORS PER ROOM + CUSTOM PRICE) -->
+      <div class="card">
+        <div class="section-title">
+          <span>🎨 Латекс по цветове (1 до 5 цвята)</span>
+          <button class="btn btn-soft btn-sm" onclick="addLatexColorRow()">+ Цвят</button>
+        </div>
+        <div class="muted" style="margin-bottom:8px;">
+          Задай отделна квадратура (таван/стени по стаи) и твоя цена €/кв.м за всеки цвят, след което ги добави в труда:
+        </div>
+        <div id="latexRowsContainer"></div>
+        <button class="btn btn-primary btn-sm btn-block" style="margin-top:6px;" onclick="applyLatexToLabor()">➕ Включи латекса в дейностите (Труд)</button>
+      </div>
+
+      <!-- 3. LABOR ITEMS -->
       <div class="card">
         <div class="section-title">
           <span>3. Дейности — Труд (€)</span>
@@ -706,33 +559,30 @@
         <div id="edLaborList"></div>
       </div>
 
-      <!-- Material Items (shown when mode is split or combined, or user adds materials) -->
+      <!-- 4. MATERIAL ITEMS -->
       <div class="card" id="edMaterialsCard">
         <div class="section-title">
-          <span>4. Материали с включена фира (€)</span>
+          <span>4. Материали (€)</span>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-soft btn-sm" onclick="autoCalcMaterialsFromLabor()">🪄 Сметни по труда</button>
+            <button class="btn btn-soft btn-sm" onclick="autoCalcMaterialsFromLabor()">🪄 По труда</button>
             <button class="btn btn-primary btn-sm" onclick="openCatalogModal('material')">+ Материал</button>
           </div>
         </div>
         <div id="edMaterialList"></div>
       </div>
 
-      <!-- HIDDEN COSTS (PRIVATE - NEVER SHOWN TO CLIENT) -->
+      <!-- HIDDEN COSTS (PRIVATE) -->
       <div class="card card-warn">
-        <div class="section-title" style="color:#7c5200;">
+        <div class="section-title" style="color:#b07400;">
           <span>🔒 Скрито разпределение само в труда</span>
-          <span class="badge" style="background:#f5e1b0; border-color:#dfc075;">Невидимо за клиента</span>
+          <span class="badge">Невидимо за клиента</span>
         </div>
-        <p class="muted" style="margin-top:0; font-size:12px;">
-          Избраните разходи се разпределят автоматично и пропорционално в единичните цени на труда, за да не остават за Ваша сметка:
-        </p>
 
         <div class="chk-row">
           <input type="checkbox" id="chkUnforeseen" onchange="recalcAndRender()" />
           <div class="chk-body">
-            <div class="chk-title">Непредвидени разходи (% върху труда)</div>
-            <div class="chk-desc">За криви стени, корекции и дребни довършителни работи</div>
+            <div class="chk-title">Непредвидени разходи (% от труда)</div>
+            <div class="chk-desc">Криви стени, корекции, дребни довършителни</div>
           </div>
           <input type="number" id="valUnforeseenPct" class="chk-input" value="10" min="0" max="50" step="1" oninput="recalcAndRender()" />
         </div>
@@ -741,7 +591,7 @@
           <input type="checkbox" id="chkOrg" onchange="recalcAndRender()" />
           <div class="chk-body">
             <div class="chk-title">Обща работа и организация (€)</div>
-            <div class="chk-desc">Качване на материали, опаковане, почистване, изнасяне</div>
+            <div class="chk-desc">Качване, опаковане, почистване, изнасяне</div>
           </div>
           <input type="number" id="valOrgEur" class="chk-input" value="150" min="0" step="10" oninput="recalcAndRender()" />
         </div>
@@ -749,8 +599,8 @@
         <div class="chk-row">
           <input type="checkbox" id="chkTransport" onchange="recalcAndRender()" />
           <div class="chk-body">
-            <div class="chk-title">Транспорт и гориво в Пловдив (€)</div>
-            <div class="chk-desc">Курсове до обекта и строителните складове</div>
+            <div class="chk-title">Транспорт и гориво (€)</div>
+            <div class="chk-desc">Курсове в Пловдив и до складовете</div>
           </div>
           <input type="number" id="valTransportEur" class="chk-input" value="60" min="0" step="5" oninput="recalcAndRender()" />
         </div>
@@ -759,15 +609,15 @@
           <input type="checkbox" id="chkOverhead" onchange="recalcAndRender()" />
           <div class="chk-body">
             <div class="chk-title">Фирмени и осигурителни разходи (€)</div>
-            <div class="chk-desc">База 12,50 €/работен ден (250 €/мес. ÷ 20 дни) или ръчна сума</div>
+            <div class="chk-desc">База 12,50 €/ден (250 €/мес. ÷ 20 дни) или ръчно</div>
           </div>
           <input type="number" id="valOverheadEur" class="chk-input" value="75" min="0" step="5" oninput="recalcAndRender()" />
         </div>
       </div>
 
-      <!-- PRIVATE PROFIT & DAILY WAGE CALCULATOR -->
+      <!-- PRIVATE PROFIT -->
       <div class="card card-private">
-        <div class="section-title" style="color:var(--bg-dark);">
+        <div class="section-title">
           <span>💰 Моята чиста печалба и надник</span>
           <span class="badge badge-green">Само за мен</span>
         </div>
@@ -777,21 +627,21 @@
             <input type="number" id="edWorkDays" value="5" min="0.5" step="0.5" oninput="recalcAndRender()" />
           </div>
           <div class="field" style="margin-bottom:6px;">
-            <label>Симулация отстъпка (%)</label>
+            <label>Отстъпка (%)</label>
             <input type="number" id="edDiscountPct" value="0" min="0" max="40" step="1" oninput="recalcAndRender()" />
           </div>
         </div>
-        <div id="privateProfitStats" style="font-size:13px; margin-top:6px;"></div>
+        <div id="privateProfitStats" style="font-size:13px;"></div>
       </div>
 
-      <!-- QUOTE SUMMARY & EXPORT ACTIONS -->
+      <!-- SUMMARY & ACTIONS -->
       <div class="quote-summary-box">
         <div class="sum-line">
-          <span>Труд за клиента (с включени скрити такси):</span>
+          <span>Труд за клиента (със скритите такси):</span>
           <strong id="sumLaborClient">0,00 €</strong>
         </div>
         <div class="sum-line" id="sumMatRow">
-          <span>Материали (с технологична фира):</span>
+          <span>Материали:</span>
           <strong id="sumMatClient">0,00 €</strong>
         </div>
         <div class="sum-total">
@@ -801,68 +651,55 @@
 
         <div class="grid-2" style="margin-top:12px;">
           <button class="btn btn-gold" onclick="openPreviewModal()">👁️ Преглед / Viber</button>
-          <button class="btn btn-soft" onclick="exportOfferForDesktop()">⬇️ За FixBuild (.json)</button>
+          <button class="btn btn-soft" style="color:#182620; background:#ebe6d8;" onclick="exportOfferForDesktop()">⬇️ За FixBuild (.json)</button>
         </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <button class="btn btn-soft btn-sm" onclick="markQuoteApproved()">✅ Одобрена (към Обекти)</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteCurrentQuote()">🗑️ Изтрий офертата</button>
+        <div class="grid-3" style="margin-top:8px;">
+          <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="saveCurrentQuoteExplicit()">💾 Запази</button>
+          <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="markQuoteApproved()">✅ Към Обекти</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCurrentQuote()">🗑️ Изтрий</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ОБЕКТИ ==================== -->
+    <!-- ==================== TAB 2: ОБЕКТИ (С ЛАМПИЧКИ) ==================== -->
     <section id="view-projects" class="view">
       <div class="card card-dark">
-        <div style="font-size:12px; color:#b8d1c7;">АКТИВНИ И ЗАВЪРШЕНИ ОБЕКТИ</div>
-        <div id="projSummaryLine" style="font-size:18px; font-weight:800; color:var(--accent-gold); margin-top:4px;">0 активни обекта</div>
-        <div class="muted" style="color:#d6e6df; font-size:12px; margin-top:3px;">Когато клиент одобри оферта, тя влиза тук за отчет на капаро и разходи.</div>
+        <div style="font-size:11.5px; color:#b8d1c7;">УПРАВЛЕНИЕ НА ОБЕКТИ</div>
+        <div id="projSummaryLine" style="font-size:17px; font-weight:800; color:var(--accent-gold); margin-top:4px;">0 обекта</div>
+        <div style="font-size:12px; color:#d6e6df; margin-top:3px;">Отмятай статуса с лампичките: 🟢 Активен • 🟡 Чакащ • 🔵 Завършен</div>
       </div>
+
+      <div class="grid-4" style="margin-bottom:10px;">
+        <button class="btn btn-sm btn-primary" id="pf-all" onclick="setProjFilter('all')">Всички</button>
+        <button class="btn btn-sm btn-soft" id="pf-active" onclick="setProjFilter('active')">🟢 Акт.</button>
+        <button class="btn btn-sm btn-soft" id="pf-waiting" onclick="setProjFilter('waiting')">🟡 Чак.</button>
+        <button class="btn btn-sm btn-soft" id="pf-done" onclick="setProjFilter('done')">🔵 Зав.</button>
+      </div>
+
       <div id="projectsListContainer"></div>
     </section>
 
-    <!-- ==================== TAB 3: ЦЕНИ (€) ==================== -->
+    <!-- ==================== TAB 3: ЦЕНИ (€) + СИНХРОНИЗАЦИЯ prices.json ==================== -->
     <section id="view-prices" class="view">
-      <div class="card" style="border-color: var(--accent-gold); background: #fffdf7;">
-        <div class="section-title">
-          <span>🔄 Обща ценова листа с компютъра (prices.json)</span>
-          <span class="badge badge-green" id="mobDbVersionBadge">v4.8.2</span>
-        </div>
-        <p class="muted" style="margin-top:0; font-size:12px;">
-          Синхронизирайте всички <strong>98 услуги</strong> и <strong>289 материала</strong> в евро (€) между телефона и компютърния FixBuild без да сменяте програмите:
-        </p>
-        <div class="grid-3" style="margin-bottom:8px;">
-          <button class="btn btn-primary btn-sm" onclick="updateMobilePricesOnline()">🔄 Обнови от prices.json</button>
-          <label class="btn btn-gold btn-sm" style="cursor:pointer; margin:0;">
-            ⬆️ Импорт prices.json
-            <input type="file" accept=".json" style="display:none;" onchange="importMobilePricesJsonFile(event)" />
-          </label>
-          <button class="btn btn-soft btn-sm" onclick="exportMobilePricesJson()">⬇️ Експорт prices.json</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-soft btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="restoreMobilePricesBackup()">↩️ Възстанови предишни цени</button>
-          <button class="btn btn-soft btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="togglePricesUrlBox()">⚙️ Онлайн адрес на prices.json</button>
-        </div>
-        <div id="mobPricesUrlBox" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
-          <label style="font-size:11.5px; color:var(--text-muted); display:block; margin-bottom:4px;">
-            Адрес на <code>prices.json</code> в GitHub (оставете празно за автоматично търсене в FixBuild-Mobile и FixBuild):
-          </label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="mobPricesUrlInput" placeholder="https://angelgeorgiev83.github.io/FixBuild/prices.json" oninput="saveMobilePricesUrl()" />
-            <button class="btn btn-primary btn-sm" onclick="updateMobilePricesOnline()">Провери</button>
-          </div>
-        </div>
-        <div id="mobPricesSyncStatus" style="margin-top:7px; font-size:12px; color:var(--text-muted);"></div>
-      </div>
-
       <div class="card">
         <div class="section-title">
-          <span>Ценова листа в евро (€)</span>
+          <span>Ценова листа (€)</span>
           <button class="btn btn-gold btn-sm" onclick="openAddCustomPriceModal()">+ Нова позиция</button>
         </div>
+
+        <!-- Point 1: prices.json Sync Buttons -->
+        <div class="grid-2" style="margin-bottom:10px;">
+          <button class="btn btn-primary btn-sm" onclick="exportPricesJson()">⬇️ Изнеси цени (prices.json)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            ⬆️ Зареди цени (prices.json)
+            <input type="file" accept=".json" style="display:none;" onchange="importPricesJson(event)" />
+          </label>
+        </div>
+
         <div class="grid-2" style="margin-bottom:8px;">
           <select id="priceTabType" onchange="renderPricesCatalog()">
-            <option value="labor">👷 Труд (98 услуги от FixBuild)</option>
-            <option value="material">🧱 Материали (289 позиции от FixBuild)</option>
+            <option value="labor">👷 Труд (98 услуги)</option>
+            <option value="material">🧱 Материали (289 позиции)</option>
           </select>
           <select id="priceCatFilter" onchange="renderPricesCatalog()">
             <option value="ALL">Всички категории</option>
@@ -897,12 +734,12 @@
             <input type="text" id="firmCity" oninput="saveFirmSettings()" />
           </div>
           <div class="field">
-            <label>ЕИК (ако е регистрирано ЕООД)</label>
+            <label>ЕИК (ако е ЕООД)</label>
             <input type="text" id="firmEik" placeholder="Остави празно за частно лице" oninput="saveFirmSettings()" />
           </div>
         </div>
         <div class="field">
-          <label>Правен и ДДС статут (изписва се в офертата)</label>
+          <label>ДДС статут</label>
           <select id="firmVatStatus" onchange="saveFirmSettings()">
             <option value="Частно лице • Изпълнителят не е регистриран по ЗДДС">Частно лице • Не е регистриран по ЗДДС</option>
             <option value="Изпълнителят не е регистриран по ЗДДС">Фирма (ЕООД) • Не е регистрирана по ЗДДС</option>
@@ -912,71 +749,42 @@
       </div>
 
       <div class="card">
-        <div class="section-title">Връзка с компютърния FixBuild & Архив</div>
-        <p class="muted" style="margin-top:0;">
-          Можете да архивирате всички оферти, обекти и променени цени в един файл или да възстановите данни на друго устройство.
-        </p>
-        <div class="grid-2" style="margin-bottom:8px;">
+        <div class="section-title">Пълен архив на приложението</div>
+        <div class="grid-2">
           <button class="btn btn-primary btn-sm" onclick="exportFullBackup()">💾 Пълен архив (.json)</button>
           <label class="btn btn-outline btn-sm" style="cursor:pointer;">
             📥 Възстанови архив
             <input type="file" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
           </label>
         </div>
-        <div class="grid-2">
-          <button class="btn btn-gold btn-sm" onclick="exportMobilePricesJson()">⬇️ Експорт цени (prices.json)</button>
-          <label class="btn btn-soft btn-sm" style="cursor:pointer;">
-            ⬆️ Импорт цени (prices.json)
-            <input type="file" accept=".json" style="display:none;" onchange="importMobilePricesJsonFile(event)" />
-          </label>
-        </div>
-        <button class="btn btn-danger btn-sm btn-block" style="margin-top:10px;" onclick="resetAllDefaults()">🔄 Възстанови фабричните цени на FixBuild</button>
+        <button class="btn btn-danger btn-sm btn-block" style="margin-top:10px;" onclick="resetAllDefaults()">🔄 Възстанови фабричните цени (98 + 289)</button>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== BOTTOM NAVIGATION ==================== -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-quotes" onclick="switchTab('quotes')">
-      <span class="nav-icon">📋</span>
-      <span>Оферти</span>
-    </button>
-    <button class="nav-btn" id="nav-projects" onclick="switchTab('projects')">
-      <span class="nav-icon">🏠</span>
-      <span>Обекти</span>
-    </button>
-    <button class="nav-btn" id="nav-prices" onclick="switchTab('prices')">
-      <span class="nav-icon">💶</span>
-      <span>Цени (€)</span>
-    </button>
-    <button class="nav-btn" id="nav-firm" onclick="switchTab('firm')">
-      <span class="nav-icon">👷</span>
-      <span>Фирма</span>
-    </button>
+    <button class="nav-btn active" id="nav-quotes" onclick="switchTab('quotes')"><span class="nav-icon">📋</span><span>Оферти</span></button>
+    <button class="nav-btn" id="nav-projects" onclick="switchTab('projects')"><span class="nav-icon">🏠</span><span>Обекти</span></button>
+    <button class="nav-btn" id="nav-prices" onclick="switchTab('prices')"><span class="nav-icon">💶</span><span>Цени (€)</span></button>
+    <button class="nav-btn" id="nav-firm" onclick="switchTab('firm')"><span class="nav-icon">👷</span><span>Фирма</span></button>
   </nav>
 
-  <!-- ==================== MODAL: ИЗБОР ОТ КАТАЛОГА ==================== -->
+  <!-- MODAL: CATALOG -->
   <div id="catalogModal" class="modal-backdrop" onclick="if(event.target===this) closeCatalogModal()">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <strong id="catModalTitle" style="font-size:16px;">Избери дейност</strong>
         <button class="btn btn-soft btn-sm" onclick="closeCatalogModal()">✕ Затвори</button>
       </div>
-      <div class="field">
-        <select id="catModalFilter" onchange="renderModalCatalogItems()"></select>
-      </div>
-      <div class="field">
-        <input type="text" id="catModalSearch" placeholder="🔍 Търси..." oninput="renderModalCatalogItems()" />
-      </div>
-      <div style="background:#eef6f2; padding:8px 10px; border-radius:10px; font-size:12px; margin-bottom:10px;">
-        Активна стая: <strong id="catActiveRoomInfo">—</strong> (натисни бутон за автоматично количество)
-      </div>
+      <div class="field"><select id="catModalFilter" onchange="renderModalCatalogItems()"></select></div>
+      <div class="field"><input type="text" id="catModalSearch" placeholder="🔍 Търси..." oninput="renderModalCatalogItems()" /></div>
+      <div class="badge badge-green" style="margin-bottom:10px; width:100%; justify-content:center;" id="catActiveRoomInfo">—</div>
       <div id="catModalList"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: ПРЕГЛЕД НА ОФЕРТА / VIBER / PDF ==================== -->
+  <!-- MODAL: PREVIEW -->
   <div id="previewModal" class="modal-backdrop" onclick="if(event.target===this) closePreviewModal()">
     <div class="modal-sheet">
       <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
@@ -989,48 +797,29 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: НОВА ПОЗИЦИЯ В ЦЕНОВАТА ЛИСТА ==================== -->
+  <!-- MODAL: CUSTOM PRICE -->
   <div id="customPriceModal" class="modal-backdrop" onclick="if(event.target===this) closeCustomPriceModal()">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong style="font-size:16px;">Добави нова позиция в цените (€)</strong>
+        <strong style="font-size:16px;">Добави нова позиция (€)</strong>
         <button class="btn btn-soft btn-sm" onclick="closeCustomPriceModal()">✕</button>
       </div>
       <div class="field">
         <label>Тип</label>
-        <select id="cpType">
-          <option value="labor">Труд (услуга)</option>
-          <option value="material">Материал</option>
-        </select>
+        <select id="cpType"><option value="labor">Труд (услуга)</option><option value="material">Материал</option></select>
       </div>
-      <div class="field">
-        <label>Категория</label>
-        <input type="text" id="cpCat" value="Други довършителни дейности" />
-      </div>
-      <div class="field">
-        <label>Наименование</label>
-        <input type="text" id="cpName" placeholder="напр. Монтаж на первази MDF" />
-      </div>
+      <div class="field"><label>Категория</label><input type="text" id="cpCat" value="Други довършителни дейности" /></div>
+      <div class="field"><label>Наименование</label><input type="text" id="cpName" placeholder="напр. Монтаж на первази MDF" /></div>
       <div class="grid-3">
-        <div class="field">
-          <label>Мярка</label>
-          <input type="text" id="cpUnit" value="кв.м" />
-        </div>
-        <div class="field">
-          <label>Цена (€)</label>
-          <input type="number" id="cpPrice" value="5.00" step="0.10" />
-        </div>
-        <div class="field">
-          <label>Фира % (материал)</label>
-          <input type="number" id="cpWaste" value="10" step="1" />
-        </div>
+        <div class="field"><label>Мярка</label><input type="text" id="cpUnit" value="кв.м" /></div>
+        <div class="field"><label>Цена (€)</label><input type="number" id="cpPrice" value="5.00" step="0.10" /></div>
+        <div class="field"><label>Фира %</label><input type="number" id="cpWaste" value="10" step="1" /></div>
       </div>
       <button class="btn btn-primary btn-block" onclick="saveNewCustomPrice()">Запази позицията</button>
     </div>
   </div>
 
   <script>
-    // ==================== DEFAULT FIXBUILD CATALOG (EUR) ====================
     const DEFAULT_LABOR_CATALOG = [
   {
     "id": "srv_paket_banya_std",
@@ -2013,7 +1802,6 @@
     "areaHint": "one"
   }
 ];
-
     const DEFAULT_MATERIAL_CATALOG = [
   {
     "id": "mat_gk_byal",
@@ -4618,12 +4406,13 @@
   }
 ];
 
-    // ==================== STORAGE KEYS & STATE ====================
     const STORAGE_KEY = "fixbuild_mobile_v1";
     const CATALOG_VERSION = "4.8.2";
+    const MAX_QUOTES = 100;
 
     let appState = {
       catalogVersion: CATALOG_VERSION,
+      theme: "light",
       firm: {
         name: "Ангел Георгиев (АГ)",
         initials: "АГ",
@@ -4638,19 +4427,72 @@
       projects: [],
       currentQuoteId: null,
       activeRoomIdx: 0,
-      modalCatalogType: "labor"
+      modalCatalogType: "labor",
+      quoteFilter: "active", // active | archive
+      projFilter: "all" // all | active | waiting | done
     };
 
-    // ==================== INITIALIZATION ====================
+    function uid() { return "id_" + Math.random().toString(36).slice(2, 9); }
+    function fmtEur(val) { return (Number(val) || 0).toLocaleString("bg-BG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // ==================== THEME ====================
+    function applyTheme() {
+      const isDark = appState.theme === "dark";
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("themeBtn").textContent = isDark ? "☀️" : "🌙";
+    }
+    function toggleTheme() {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    // ==================== STORAGE ====================
+    function normalizeRoom(r) {
+      if (r && typeof r.walls === "number") return r;
+      // Migrate old L/W/H room to direct sqm + linear meters
+      const L = Number(r?.length) || 4.5;
+      const W = Number(r?.width) || 3.5;
+      const H = Number(r?.height) || 2.6;
+      const floor = +(L * W).toFixed(2);
+      const perim = +(2 * (L + W)).toFixed(2);
+      const walls = +Math.max(0, perim * H - 3.5).toFixed(2);
+      return {
+        name: r?.name || "Хол",
+        ceiling: floor,
+        walls: walls,
+        floor: floor,
+        linPerim: perim,
+        linCorners: 6
+      };
+    }
+
     function loadState() {
-      let upgradedCatalog = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (parsed.theme) appState.theme = parsed.theme;
           if (parsed.firm) appState.firm = { ...appState.firm, ...parsed.firm };
-          if (Array.isArray(parsed.quotes)) appState.quotes = parsed.quotes;
-          if (Array.isArray(parsed.projects)) appState.projects = parsed.projects;
+          if (Array.isArray(parsed.quotes)) {
+            appState.quotes = parsed.quotes.map(q => ({
+              ...q,
+              archived: !!q.archived,
+              rooms: (q.rooms || []).map(normalizeRoom),
+              latexColors: Array.isArray(q.latexColors) && q.latexColors.length ? q.latexColors : defaultLatexColors()
+            }));
+          }
+          if (Array.isArray(parsed.projects)) {
+            appState.projects = parsed.projects.map(p => ({ ...p, status: p.status || "active" }));
+          }
           if (parsed.catalogVersion === CATALOG_VERSION && Array.isArray(parsed.laborCatalog) && parsed.laborCatalog.length >= 90) {
             appState.laborCatalog = parsed.laborCatalog;
             appState.materialCatalog = parsed.materialCatalog;
@@ -4660,11 +4502,15 @@
             appState.laborCatalog = [...customLabor, ...JSON.parse(JSON.stringify(DEFAULT_LABOR_CATALOG))];
             appState.materialCatalog = [...customMat, ...JSON.parse(JSON.stringify(DEFAULT_MATERIAL_CATALOG))];
             appState.catalogVersion = CATALOG_VERSION;
-            upgradedCatalog = true;
           }
         }
-      } catch (e) {
-        console.error("Load error", e);
+      } catch (e) { console.error(e); }
+
+      if (!appState.firm.name || !appState.firm.name.trim()) {
+        appState.firm.name = "Ангел Георгиев (АГ)";
+        appState.firm.initials = "АГ";
+        appState.firm.phone = "0886 321 665";
+        appState.firm.city = "гр. Пловдив";
       }
 
       if (appState.quotes.length === 0) {
@@ -4672,61 +4518,40 @@
         sample.clientName = "Иван Петров (Пример)";
         sample.clientPhone = "0888 123 456";
         sample.clientAddress = "гр. Пловдив, ж.к. Тракия";
-        sample.rooms[0] = {
-          name: "Хол",
-          length: 5.0,
-          width: 4.0,
-          height: 2.6,
-          doors: [{ count: 1, w: 0.9, h: 2.0 }],
-          windows: [{ count: 1, w: 1.8, h: 1.4 }],
-          insulationType: "EPS (бял)",
-          insulationThick: 10
-        };
-        const areas = calcRoomAreas(sample.rooms[0], false);
+        sample.rooms = [{ name: "Хол", ceiling: 20, walls: 40, floor: 20, linPerim: 18, linCorners: 8 }];
         sample.laborItems = [
-          { uid: uid(), refId: "srv_grund", cat: "Мазилки и Шпакловки", name: "Грундиране на стени и тавани (дълбокопроникващ / бетонконтакт)", unit: "кв.м", qty: areas.netWalls, basePrice: 1.50 },
-          { uid: uid(), refId: "srv_shpaklovka_gips", cat: "Мазилки и Шпакловки", name: "Гипсова шпакловка (1–2 ръце) + шлайфане", unit: "кв.м", qty: areas.netWalls, basePrice: 8.50 },
-          { uid: uid(), refId: "srv_boya_byalo", cat: "Боядисване", name: "Боядисване с латекс – бял (2 ръце)", unit: "кв.м", qty: +(areas.netWalls + areas.ceiling).toFixed(2), basePrice: 4.50 }
+          { uid: uid(), refId: "srv_grund", cat: "Мазилки и Шпакловки", name: "Грундиране на стени и тавани (дълбокопроникващ / бетонконтакт)", unit: "кв.м", qty: 60, basePrice: 1.50 },
+          { uid: uid(), refId: "srv_shpaklovka_gips", cat: "Мазилки и Шпакловки", name: "Гипсова шпакловка (1–2 ръце) + шлайфане", unit: "кв.м", qty: 40, basePrice: 8.50 },
+          { uid: uid(), refId: "srv_boya_byalo", cat: "Боядисване", name: "Боядисване с латекс – бял (2 ръце)", unit: "кв.м", qty: 60, basePrice: 4.50 }
         ];
         appState.quotes.push(sample);
-        saveState();
-      } else if (upgradedCatalog) {
-        saveState();
       }
+      saveState();
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         catalogVersion: CATALOG_VERSION,
+        theme: appState.theme,
         firm: appState.firm,
         laborCatalog: appState.laborCatalog,
         materialCatalog: appState.materialCatalog,
-        quotes: appState.quotes,
+        quotes: appState.quotes.slice(0, MAX_QUOTES),
         projects: appState.projects
       }));
     }
 
-    function uid() {
-      return "id_" + Math.random().toString(36).slice(2, 9);
-    }
-
-    function fmtEur(val) {
-      const n = Number(val) || 0;
-      return n.toLocaleString("bg-BG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+    function defaultLatexColors() {
+      return [
+        { id: uid(), label: "Цвят 1 (Бял таван)", roomName: "Хол", sqm: 20, price: 4.50 },
+        { id: uid(), label: "Цвят 2 (Стени)", roomName: "Хол", sqm: 40, price: 5.50 }
+      ];
     }
 
     // ==================== NAVIGATION ====================
     function switchTab(tab) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-
       if (tab === "editor") {
         document.getElementById("view-editor").classList.add("active");
         document.getElementById("nav-quotes").classList.add("active");
@@ -4735,7 +4560,6 @@
         const navBtn = document.getElementById("nav-" + tab);
         if (navBtn) navBtn.classList.add("active");
       }
-
       if (tab === "quotes") renderQuotesList();
       if (tab === "projects") renderProjectsList();
       if (tab === "prices") renderPricesCatalog();
@@ -4743,7 +4567,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==================== QUOTE DATA MODEL ====================
+    // ==================== QUOTES ====================
     function createEmptyQuoteObject(offerNumber) {
       const nextNum = offerNumber || ("2027-" + String(appState.quotes.length + 1).padStart(3, "0"));
       return {
@@ -4751,45 +4575,29 @@
         offerNumber: nextNum,
         date: new Date().toISOString().slice(0, 10),
         validDays: 15,
-        status: "pending", // pending | approved
+        status: "pending",
+        archived: false,
         clientName: "",
         clientPhone: "",
         clientAddress: "гр. Пловдив",
-        pricingMode: "labor", // labor | split | combined | facade
-        rooms: [
-          {
-            name: "Стая 1",
-            length: 4.5,
-            width: 3.5,
-            height: 2.6,
-            doors: [{ count: 1, w: 0.9, h: 2.0 }],
-            windows: [{ count: 1, w: 1.4, h: 1.4 }],
-            insulationType: "EPS (бял)",
-            insulationThick: 10
-          }
-        ],
+        pricingMode: "labor", // labor | split | combined
+        rooms: [{ name: "Хол", ceiling: 20, walls: 40, floor: 20, linPerim: 18, linCorners: 6 }],
+        latexColors: defaultLatexColors(),
         laborItems: [],
         materialItems: [],
-        hidden: {
-          unforeseenOn: true,
-          unforeseenPct: 10,
-          orgOn: true,
-          orgEur: 150,
-          transportOn: true,
-          transportEur: 60,
-          overheadOn: true,
-          overheadEur: 75
-        },
+        hidden: { unforeseenOn: true, unforeseenPct: 10, orgOn: true, orgEur: 150, transportOn: true, transportEur: 60, overheadOn: true, overheadEur: 75 },
         workDays: 5,
         discountPct: 0
       };
     }
 
-    function getCurrentQuote() {
-      return appState.quotes.find(q => q.id === appState.currentQuoteId);
-    }
+    function getCurrentQuote() { return appState.quotes.find(q => q.id === appState.currentQuoteId); }
 
     function startNewQuote() {
+      if (appState.quotes.length >= MAX_QUOTES) {
+        showToast("⚠️ Достигнат е лимитът от 100 оферти. Изтрийте стари от Архива.");
+        return;
+      }
       const q = createEmptyQuoteObject();
       appState.quotes.unshift(q);
       appState.currentQuoteId = q.id;
@@ -4822,12 +4630,22 @@
 
       document.getElementById("edWorkDays").value = q.workDays || 5;
       document.getElementById("edDiscountPct").value = q.discountPct || 0;
+      document.getElementById("markoLog").classList.remove("show");
 
       updateModeButtonsUI(q.pricingMode);
-      renderRoomTabsAndEditor();
+      renderRoomTabs();
+      loadActiveRoomInputs();
+      renderLatexRows();
       renderEditorItems();
       recalcAndRender();
       switchTab("editor");
+    }
+
+    function saveCurrentQuoteExplicit() {
+      syncEditorMeta();
+      recalcAndRender();
+      saveState();
+      showToast("💾 Офертата е запазена успешно!");
     }
 
     function syncEditorMeta() {
@@ -4845,394 +4663,423 @@
       if (!q) return;
       q.pricingMode = mode;
       updateModeButtonsUI(mode);
-      renderRoomTabsAndEditor();
+      renderEditorItems();
       recalcAndRender();
       saveState();
+      if (mode === "split" || mode === "combined") {
+        showToast("Секция „4. Материали“ е активна долу.");
+      } else {
+        showToast("Режим: Само труд (материалите са скрити).");
+      }
     }
 
     function updateModeButtonsUI(mode) {
-      ["labor", "split", "combined", "facade"].forEach(m => {
+      ["labor", "split", "combined"].forEach(m => {
         const el = document.getElementById("mode-" + m);
         if (el) el.classList.toggle("active", m === mode);
       });
     }
 
-    // ==================== ROOM & FACADE GEOMETRY ====================
-    function calcRoomAreas(room, isFacade) {
-      const L = Math.max(0, Number(room.length) || 0);
-      const W = Math.max(0, Number(room.width) || 0);
-      const H = Math.max(0, Number(room.height) || 0);
-
-      let doorsArea = 0;
-      let doorsWidth = 0;
-      let openingsPerim = 0;
-
-      (room.doors || []).forEach(d => {
-        const c = Number(d.count) || 0;
-        const dw = Number(d.w) || 0;
-        const dh = Number(d.h) || 0;
-        doorsArea += c * dw * dh;
-        doorsWidth += c * dw;
-        openingsPerim += c * (2 * dh + dw);
-      });
-
-      let winArea = 0;
-      (room.windows || []).forEach(w => {
-        const c = Number(w.count) || 0;
-        const ww = Number(w.w) || 0;
-        const wh = Number(w.h) || 0;
-        winArea += c * ww * wh;
-        openingsPerim += c * (2 * (ww + wh));
-      });
-
-      const floor = +(L * W).toFixed(2);
-      const ceiling = floor;
-      const perim = +(2 * (L + W)).toFixed(2);
-      const grossWalls = +(perim * H).toFixed(2);
-      const openingsTotal = +(doorsArea + winArea).toFixed(2);
-      const netWalls = +Math.max(0, grossWalls - openingsTotal).toFixed(2);
-      const skirtingPerim = +Math.max(0, perim - doorsWidth).toFixed(2);
-
-      return {
-        floor,
-        ceiling,
-        perim,
-        grossWalls,
-        openingsTotal,
-        netWalls,
-        skirtingPerim,
-        openingsPerim: +openingsPerim.toFixed(2),
-        facadeNet: netWalls
-      };
-    }
-
-    function addRoom() {
+    // ==================== ROOMS (DIRECT SQM + LINEAR METERS, KEYBOARD-SAFE) ====================
+    function renderRoomTabs() {
       const q = getCurrentQuote();
       if (!q) return;
-      const idx = q.rooms.length + 1;
-      q.rooms.push({
-        name: q.pricingMode === "facade" ? "Фасада " + idx : "Стая " + idx,
-        length: 4.0,
-        width: 3.5,
-        height: 2.6,
-        doors: [{ count: 1, w: 0.9, h: 2.0 }],
-        windows: [{ count: 1, w: 1.4, h: 1.4 }],
-        insulationType: "EPS (бял)",
-        insulationThick: 10
-      });
-      appState.activeRoomIdx = q.rooms.length - 1;
-      renderRoomTabsAndEditor();
+      if (appState.activeRoomIdx >= q.rooms.length) appState.activeRoomIdx = 0;
+      document.getElementById("roomTabs").innerHTML = q.rooms.map((r, i) => `
+        <button class="btn btn-sm ${i === appState.activeRoomIdx ? 'btn-primary' : 'btn-soft'}"
+                id="rtab_${i}" style="white-space:nowrap;" onclick="selectRoom(${i})">
+          ${r.name || ('Стая ' + (i + 1))}
+        </button>
+      `).join("");
+      document.getElementById("rmDeleteBtn").style.display = q.rooms.length > 1 ? "inline-flex" : "none";
+    }
+
+    function loadActiveRoomInputs() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const r = q.rooms[appState.activeRoomIdx];
+      document.getElementById("rmName").value = r.name || "";
+      document.getElementById("rmCeiling").value = r.ceiling || "";
+      document.getElementById("rmWalls").value = r.walls || "";
+      document.getElementById("rmFloor").value = r.floor || "";
+      document.getElementById("rmLinPerim").value = r.linPerim || "";
+      document.getElementById("rmLinCorners").value = r.linCorners || "";
+      updateRoomSummaryLine();
+    }
+
+    function onRoomInput(field, val) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const r = q.rooms[appState.activeRoomIdx];
+      if (field === "name") {
+        r.name = val;
+        const tabBtn = document.getElementById("rtab_" + appState.activeRoomIdx);
+        if (tabBtn) tabBtn.textContent = val.trim() || ("Стая " + (appState.activeRoomIdx + 1));
+      } else {
+        r[field] = Number(val) || 0;
+      }
+      updateRoomSummaryLine();
       saveState();
+    }
+
+    function updateRoomSummaryLine() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const r = q.rooms[appState.activeRoomIdx];
+      const totalWc = +((Number(r.ceiling) || 0) + (Number(r.walls) || 0)).toFixed(2);
+      const totalLin = +((Number(r.linPerim) || 0) + (Number(r.linCorners) || 0)).toFixed(2);
+      document.getElementById("rmSummaryLine").textContent =
+        `Стени + Таван: ${totalWc} м² • Под: ${r.floor || 0} м² • Общо л.м: ${totalLin} л.м`;
     }
 
     function selectRoom(idx) {
       appState.activeRoomIdx = idx;
-      renderRoomTabsAndEditor();
+      renderRoomTabs();
+      loadActiveRoomInputs();
     }
 
-    function renderRoomTabsAndEditor() {
+    function addRoom(customRoom) {
       const q = getCurrentQuote();
       if (!q) return;
-      if (appState.activeRoomIdx >= q.rooms.length) appState.activeRoomIdx = 0;
-
-      const tabsEl = document.getElementById("roomTabs");
-      tabsEl.innerHTML = q.rooms.map((r, i) => `
-        <button class="btn btn-sm ${i === appState.activeRoomIdx ? 'btn-primary' : 'btn-soft'}"
-                style="white-space:nowrap;" onclick="selectRoom(${i})">
-          ${r.name || ('Стая ' + (i + 1))}
-        </button>
-      `).join("");
-
-      const r = q.rooms[appState.activeRoomIdx];
-      const isFacade = q.pricingMode === "facade";
-      const areas = calcRoomAreas(r, isFacade);
-
-      const doorsHtml = (r.doors || []).map((d, di) => `
-        <div class="grid-3" style="margin-bottom:6px; align-items:center;">
-          <input type="number" value="${d.count}" min="0" placeholder="Бр." oninput="updateOpening('doors', ${di}, 'count', this.value)" />
-          <input type="number" value="${d.w}" step="0.05" placeholder="Шир. м" oninput="updateOpening('doors', ${di}, 'w', this.value)" />
-          <div style="display:flex; gap:4px;">
-            <input type="number" value="${d.h}" step="0.05" placeholder="Вис. м" oninput="updateOpening('doors', ${di}, 'h', this.value)" />
-            <button class="btn btn-danger btn-sm" style="padding:6px 8px;" onclick="removeOpening('doors', ${di})">✕</button>
-          </div>
-        </div>
-      `).join("");
-
-      const winHtml = (r.windows || []).map((w, wi) => `
-        <div class="grid-3" style="margin-bottom:6px; align-items:center;">
-          <input type="number" value="${w.count}" min="0" placeholder="Бр." oninput="updateOpening('windows', ${wi}, 'count', this.value)" />
-          <input type="number" value="${w.w}" step="0.05" placeholder="Шир. м" oninput="updateOpening('windows', ${wi}, 'w', this.value)" />
-          <div style="display:flex; gap:4px;">
-            <input type="number" value="${w.h}" step="0.05" placeholder="Вис. м" oninput="updateOpening('windows', ${wi}, 'h', this.value)" />
-            <button class="btn btn-danger btn-sm" style="padding:6px 8px;" onclick="removeOpening('windows', ${wi})">✕</button>
-          </div>
-        </div>
-      `).join("");
-
-      const facadeExtra = isFacade ? `
-        <div class="grid-2" style="margin-top:8px;">
-          <div class="field">
-            <label>Вид топлоизолация</label>
-            <select onchange="updateRoomField('insulationType', this.value)">
-              <option ${r.insulationType==='EPS (бял)'?'selected':''}>EPS (бял)</option>
-              <option ${r.insulationType==='Графитен EPS'?'selected':''}>Графитен EPS</option>
-              <option ${r.insulationType==='Каменна вата'?'selected':''}>Каменна вата</option>
-              <option ${r.insulationType==='Без изолация'?'selected':''}>Без изолация</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Дебелина (см)</label>
-            <select onchange="updateRoomField('insulationThick', Number(this.value))">
-              ${[5,8,10,12,15].map(t => `<option value="${t}" ${Number(r.insulationThick)===t?'selected':''}>${t} см</option>`).join("")}
-            </select>
-          </div>
-        </div>
-      ` : "";
-
-      const svgDiagram = isFacade ? `
-        <svg viewBox="0 0 260 120" width="100%" style="max-width:260px; height:auto;">
-          <polygon points="30,45 130,14 230,45" fill="#c96b43" stroke="#133c2e" stroke-width="2"/>
-          <rect x="42" y="45" width="176" height="62" fill="#efe6cf" stroke="#133c2e" stroke-width="2"/>
-          <rect x="65" y="60" width="28" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.5"/>
-          <rect x="165" y="60" width="28" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.5"/>
-          <rect x="118" y="68" width="22" height="39" fill="#c79c63" stroke="#133c2e" stroke-width="1.5"/>
-          <text x="130" y="117" font-size="11" text-anchor="middle" fill="#133c2e" font-weight="bold">Д: ${r.length} м × Ш: ${r.width} м | Вис: ${r.height} м</text>
-        </svg>
-      ` : `
-        <svg viewBox="0 0 260 125" width="100%" style="max-width:260px; height:auto;">
-          <polygon points="45,22 215,22 185,44 75,44" fill="#e5ece8" stroke="#133c2e" stroke-width="1.5"/>
-          <rect x="75" y="44" width="110" height="54" fill="#f5efe0" stroke="#133c2e" stroke-width="1.5"/>
-          <polygon points="45,22 75,44 75,98 45,112" fill="#e9dfc7" stroke="#133c2e" stroke-width="1.5"/>
-          <polygon points="215,22 185,44 185,98 215,112" fill="#e9dfc7" stroke="#133c2e" stroke-width="1.5"/>
-          <polygon points="75,98 185,98 215,112 45,112" fill="#d7c29e" stroke="#133c2e" stroke-width="1.5"/>
-          <rect x="112" y="54" width="36" height="24" fill="#d9eef7" stroke="#133c2e" stroke-width="1.2"/>
-          <text x="130" y="17" font-size="10.5" text-anchor="middle" fill="#133c2e" font-weight="bold">Таван / Под: ${areas.floor} кв.м</text>
-          <text x="130" y="92" font-size="10.5" text-anchor="middle" fill="#133c2e" font-weight="bold">Стени нето: ${areas.netWalls} кв.м</text>
-          <text x="24" y="70" font-size="10" text-anchor="middle" fill="#5c6b64">${r.height} м</text>
-        </svg>
-      `;
-
-      document.getElementById("roomEditorBody").innerHTML = `
-        <div class="grid-2">
-          <div class="field">
-            <label>Име на помещението</label>
-            <input type="text" value="${r.name}" oninput="updateRoomField('name', this.value)" />
-          </div>
-          <div class="field" style="display:flex; align-items:flex-end;">
-            ${q.rooms.length > 1 ? `<button class="btn btn-danger btn-sm btn-block" onclick="removeRoom(${appState.activeRoomIdx})">Премахни стаята</button>` : ''}
-          </div>
-        </div>
-        <div class="grid-3">
-          <div class="field">
-            <label>Дължина (м)</label>
-            <input type="number" value="${r.length}" step="0.05" oninput="updateRoomField('length', this.value)" />
-          </div>
-          <div class="field">
-            <label>Ширина (м)</label>
-            <input type="number" value="${r.width}" step="0.05" oninput="updateRoomField('width', this.value)" />
-          </div>
-          <div class="field">
-            <label>Височина (м)</label>
-            <input type="number" value="${r.height}" step="0.05" oninput="updateRoomField('height', this.value)" />
-          </div>
-        </div>
-
-        ${facadeExtra}
-
-        <div class="diagram-wrap">
-          ${svgDiagram}
-          <div class="area-badges">
-            <span class="badge">Таван/Под: <strong>${areas.floor} м²</strong></span>
-            <span class="badge badge-green">Стени нето: <strong>${areas.netWalls} м²</strong></span>
-            <span class="badge">Отвори: -${areas.openingsTotal} м²</span>
-            <span class="badge">Первази: ${areas.skirtingPerim} л.м</span>
-          </div>
-        </div>
-
-        <div style="margin-top:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <span style="font-size:12px; font-weight:700;">🚪 Врати (Бр. / Ширина / Височина)</span>
-            <button class="btn btn-soft btn-sm" style="padding:4px 9px; font-size:12px;" onclick="addOpening('doors')">+ Врата</button>
-          </div>
-          ${doorsHtml || '<div class="muted" style="font-size:12px;">Няма добавени врати</div>'}
-        </div>
-
-        <div style="margin-top:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-            <span style="font-size:12px; font-weight:700;">🪟 Прозорци (Бр. / Ширина / Височина)</span>
-            <button class="btn btn-soft btn-sm" style="padding:4px 9px; font-size:12px;" onclick="addOpening('windows')">+ Прозорец</button>
-          </div>
-          ${winHtml || '<div class="muted" style="font-size:12px;">Няма добавени прозорци</div>'}
-        </div>
-      `;
-    }
-
-    function updateRoomField(field, val) {
-      const q = getCurrentQuote();
-      if (!q) return;
-      const r = q.rooms[appState.activeRoomIdx];
-      r[field] = (field === "name" || field === "insulationType") ? val : (Number(val) || 0);
-      renderRoomTabsAndEditor();
+      const idx = q.rooms.length + 1;
+      q.rooms.push(customRoom || { name: "Стая " + idx, ceiling: 15, walls: 35, floor: 15, linPerim: 16, linCorners: 6 });
+      appState.activeRoomIdx = q.rooms.length - 1;
+      renderRoomTabs();
+      loadActiveRoomInputs();
       saveState();
     }
 
-    function addOpening(type) {
+    function removeActiveRoom() {
       const q = getCurrentQuote();
-      const r = q.rooms[appState.activeRoomIdx];
-      r[type] = r[type] || [];
-      r[type].push(type === "doors" ? { count: 1, w: 0.9, h: 2.0 } : { count: 1, w: 1.4, h: 1.4 });
-      renderRoomTabsAndEditor();
-      saveState();
-    }
-
-    function updateOpening(type, idx, field, val) {
-      const q = getCurrentQuote();
-      const r = q.rooms[appState.activeRoomIdx];
-      r[type][idx][field] = Number(val) || 0;
-      renderRoomTabsAndEditor();
-      saveState();
-    }
-
-    function removeOpening(type, idx) {
-      const q = getCurrentQuote();
-      const r = q.rooms[appState.activeRoomIdx];
-      r[type].splice(idx, 1);
-      renderRoomTabsAndEditor();
-      saveState();
-    }
-
-    function removeRoom(idx) {
-      const q = getCurrentQuote();
-      if (q.rooms.length <= 1) return;
-      q.rooms.splice(idx, 1);
+      if (!q || q.rooms.length <= 1) return;
+      q.rooms.splice(appState.activeRoomIdx, 1);
       appState.activeRoomIdx = 0;
-      renderRoomTabsAndEditor();
+      renderRoomTabs();
+      loadActiveRoomInputs();
       saveState();
     }
 
-    // ==================== MARKO AI PARSER & VOICE ====================
-    function startVoiceDictation() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        showToast("Браузърът не поддържа глас — напиши текста в полето.");
+    // ==================== LATEX BY COLORS (1 TO 5 COLORS) ====================
+    function renderLatexRows() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (!Array.isArray(q.latexColors)) q.latexColors = defaultLatexColors();
+      const container = document.getElementById("latexRowsContainer");
+      container.innerHTML = q.latexColors.map((c, idx) => `
+        <div class="latex-row">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+            <input type="text" value="${c.label}" placeholder="Цвят ${idx+1}" style="padding:6px 8px; font-size:13px; font-weight:700;" oninput="updateLatexField(${idx}, 'label', this.value)" />
+            <input type="text" value="${c.roomName || ''}" placeholder="Стая" style="padding:6px 8px; font-size:13px; max-width:110px;" oninput="updateLatexField(${idx}, 'roomName', this.value)" />
+            ${q.latexColors.length > 1 ? `<button class="btn btn-danger btn-sm" style="padding:5px 8px;" onclick="removeLatexRow(${idx})">✕</button>` : ''}
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">Площ (кв.м)</label>
+              <input type="number" value="${c.sqm}" step="0.5" min="0" style="padding:7px 8px; font-size:14px;" oninput="updateLatexField(${idx}, 'sqm', this.value)" />
+            </div>
+            <div>
+              <label style="font-size:11px; color:var(--text-muted);">Цена (€ / кв.м)</label>
+              <input type="number" value="${c.price}" step="0.1" min="0" style="padding:7px 8px; font-size:14px;" oninput="updateLatexField(${idx}, 'price', this.value)" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addLatexColorRow() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (q.latexColors.length >= 5) {
+        showToast("Максимум 5 цвята латекс.");
         return;
       }
-      const rec = new SpeechRecognition();
-      rec.lang = "bg-BG";
-      rec.interimResults = false;
-      showToast("🎤 Слушам... говори спокойно");
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        document.getElementById("markoInput").value = transcript;
-        parseMarkoText();
-      };
-      rec.onerror = () => showToast("Не успях да чуя ясно — опитай пак или напиши.");
-      rec.start();
+      const r = q.rooms[appState.activeRoomIdx];
+      q.latexColors.push({ id: uid(), label: "Цвят " + (q.latexColors.length + 1), roomName: r?.name || "Стая", sqm: 25, price: 5.50 });
+      renderLatexRows();
+      saveState();
     }
 
-    function parseMarkoText() {
+    function updateLatexField(idx, field, val) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      q.latexColors[idx][field] = (field === "sqm" || field === "price") ? (Number(val) || 0) : val;
+      saveState();
+    }
+
+    function removeLatexRow(idx) {
+      const q = getCurrentQuote();
+      if (!q || q.latexColors.length <= 1) return;
+      q.latexColors.splice(idx, 1);
+      renderLatexRows();
+      saveState();
+    }
+
+    function applyLatexToLabor() {
+      const q = getCurrentQuote();
+      if (!q) return;
+      let added = 0;
+      q.latexColors.forEach(c => {
+        if ((Number(c.sqm) || 0) <= 0) return;
+        const fullName = `Боядисване с латекс – ${c.label}${c.roomName ? ' (' + c.roomName + ')' : ''}`;
+        const exists = q.laborItems.find(x => x.name === fullName);
+        if (exists) {
+          exists.qty = Number(c.sqm);
+          exists.basePrice = Number(c.price);
+        } else {
+          q.laborItems.push({
+            uid: uid(),
+            refId: "srv_boya_cvyat",
+            cat: "Боядисване",
+            name: fullName,
+            unit: "кв.м",
+            qty: Number(c.sqm),
+            basePrice: Number(c.price)
+          });
+        }
+        added++;
+      });
+      renderEditorItems();
+      recalcAndRender();
+      saveState();
+      showToast(`🎨 Включени са ${added} цвята латекс в труда (синхронизирани със скритите такси)!`);
+    }
+
+    // ==================== MARKO AI (CONTINUOUS VOICE + FULL COMMAND ENGINE) ====================
+    let _recognition = null;
+    let _isListening = false;
+
+    function toggleVoiceDictation() {
+      const btn = document.getElementById("voiceBtn");
+      if (_isListening && _recognition) {
+        _recognition.stop();
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Браузърът не поддържа глас — напиши командата в полето.");
+        return;
+      }
+      _recognition = new SpeechRecognition();
+      _recognition.lang = "bg-BG";
+      _recognition.continuous = true;
+      _recognition.interimResults = true;
+
+      let finalTranscript = document.getElementById("markoInput").value.trim();
+      if (finalTranscript) finalTranscript += " ";
+
+      _recognition.onstart = () => {
+        _isListening = true;
+        btn.textContent = "⏹️ Спри слушането";
+        btn.classList.add("btn-listening");
+        showToast("🎤 Слушам непрекъснато... натисни Спри, когато приключиш.");
+      };
+      _recognition.onresult = (e) => {
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) finalTranscript += e.results[i][0].transcript + " ";
+          else interim += e.results[i][0].transcript;
+        }
+        document.getElementById("markoInput").value = (finalTranscript + interim).trim();
+      };
+      _recognition.onerror = () => {
+        _isListening = false;
+        btn.textContent = "🎤 Говори (Старт)";
+        btn.classList.remove("btn-listening");
+      };
+      _recognition.onend = () => {
+        _isListening = false;
+        btn.textContent = "🎤 Говори (Старт)";
+        btn.classList.remove("btn-listening");
+      };
+      _recognition.start();
+    }
+
+    function runMarkoCommand() {
       const txt = (document.getElementById("markoInput").value || "").trim();
+      const logEl = document.getElementById("markoLog");
       if (!txt) {
-        showToast("Напиши или издиктувай описание първо.");
+        showToast("Напиши или издиктувай команда първо.");
         return;
       }
       const q = getCurrentQuote();
       if (!q) return;
       const lower = txt.toLowerCase();
+      const actions = [];
 
-      // Extract dimensions like "5 на 4" or "5x4" or "5 x 4.2"
-      const dimMatch = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:на|x|х|\*)\s*(\d+(?:[.,]\d+)?)/);
-      if (dimMatch) {
-        q.rooms[appState.activeRoomIdx].length = parseFloat(dimMatch[1].replace(",", "."));
-        q.rooms[appState.activeRoomIdx].width = parseFloat(dimMatch[2].replace(",", "."));
-      }
-      const hMatch = lower.match(/(?:височина|вис\.?)\s*(\d+(?:[.,]\d+)?)/);
-      if (hMatch) {
-        q.rooms[appState.activeRoomIdx].height = parseFloat(hMatch[1].replace(",", "."));
-      }
+      // 1. Pricing mode commands
+      if (lower.includes("само труд")) { setPricingMode("labor"); actions.push("Режим: Само труд"); }
+      else if (lower.includes("разбивка")) { setPricingMode("split"); actions.push("Режим: Труд + Материали (С разбивка)"); }
+      else if (lower.includes("обща цена")) { setPricingMode("combined"); actions.push("Режим: Обща цена с материал"); }
 
-      // Room name
-      const roomNames = ["хол", "спалня", "кухня", "баня", "коридор", "тераса", "гараж", "детска", "фасада"];
-      for (const rn of roomNames) {
-        if (lower.includes(rn)) {
-          q.rooms[appState.activeRoomIdx].name = rn.charAt(0).toUpperCase() + rn.slice(1);
-          if (rn === "фасада") q.pricingMode = "facade";
-          break;
+      // 2. Hidden cost checkboxes & values
+      const toggleChk = (kwList, chkId, valId, label) => {
+        if (kwList.some(k => lower.includes(k))) {
+          const isOff = /махни|изключи|спри|без/.test(lower);
+          const isOn = /сложи|включи|пусни|активирай/.test(lower);
+          const chk = document.getElementById(chkId);
+          if (isOff) { chk.checked = false; actions.push(`Изключих отметка „${label}“`); }
+          else if (isOn) { chk.checked = true; actions.push(`Включих отметка „${label}“`); }
+          const numM = lower.match(new RegExp(`(?:${kwList.join("|")})[^\\d]{0,15}(\\d+(?:[.,]\\d+)?)`));
+          if (numM) {
+            document.getElementById(valId).value = parseFloat(numM[1].replace(",", "."));
+            chk.checked = true;
+            actions.push(`Зададох ${label}: ${numM[1]}`);
+          }
         }
+      };
+      toggleChk(["непредвиден"], "chkUnforeseen", "valUnforeseenPct", "Непредвидени (%)");
+      toggleChk(["организац", "обща работа"], "chkOrg", "valOrgEur", "Организация (€)");
+      toggleChk(["транспорт", "гориво"], "chkTransport", "valTransportEur", "Транспорт (€)");
+      toggleChk(["фирмен", "осигуров"], "chkOverhead", "valOverheadEur", "Фирмени разходи (€)");
+
+      // 3. Work days & Discount
+      const daysM = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:работни\s*)?дни|дни\s*(\d+(?:[.,]\d+)?)/);
+      if (daysM) {
+        const d = parseFloat((daysM[1] || daysM[2]).replace(",", "."));
+        document.getElementById("edWorkDays").value = d;
+        actions.push(`Работни дни: ${d}`);
+      }
+      const discM = lower.match(/отстъпка\s*(\d+(?:[.,]\d+)?)/);
+      if (discM) {
+        const dp = parseFloat(discM[1].replace(",", "."));
+        document.getElementById("edDiscountPct").value = dp;
+        actions.push(`Отстъпка: ${dp}%`);
       }
 
-      // Client name (first two capitalized words before comma if present)
-      const parts = txt.split(",");
-      if (parts.length > 1 && parts[0].trim().split(/\s+/).length <= 3 && !/\d/.test(parts[0])) {
-        q.clientName = parts[0].trim();
-        document.getElementById("edClientName").value = q.clientName;
+      // 4. Room updates or adding room (direct sqm & linear meters)
+      const roomNames = ["хол", "спалня", "кухня", "баня", "коридор", "тераса", "гараж", "детска"];
+      let matchedRoomName = roomNames.find(rn => lower.includes(rn));
+      if (lower.includes("добави стая") || lower.includes("нова стая")) {
+        const newR = { name: matchedRoomName ? (matchedRoomName[0].toUpperCase() + matchedRoomName.slice(1)) : ("Стая " + (q.rooms.length + 1)), ceiling: 0, walls: 0, floor: 0, linPerim: 0, linCorners: 0 };
+        addRoom(newR);
+        actions.push(`Добавих стая „${newR.name}“`);
+      } else if (matchedRoomName) {
+        q.rooms[appState.activeRoomIdx].name = matchedRoomName[0].toUpperCase() + matchedRoomName.slice(1);
       }
 
       const r = q.rooms[appState.activeRoomIdx];
-      const areas = calcRoomAreas(r, q.pricingMode === "facade");
-
-      // Keyword mapping to exact FixBuild v4.8.2 catalog IDs
-      const keywordMap = [
-        { kw: ["грунд"], id: "srv_grund", qty: areas.netWalls },
-        { kw: ["фина шпаклов", "финна шпаклов"], id: "srv_shpaklovka_fina", qty: areas.netWalls },
-        { kw: ["шпаклов"], id: "srv_shpaklovka_gips", qty: areas.netWalls },
-        { kw: ["мрежа"], id: "srv_shpaklovka_mreja", qty: areas.netWalls },
-        { kw: ["цветен латекс", "цветна боя"], id: "srv_boya_cvyat", qty: areas.netWalls },
-        { kw: ["латекс", "боя"], id: "srv_boya_byalo", qty: +(areas.netWalls + areas.ceiling).toFixed(2) },
-        { kw: ["окачен таван", "гипсокартон таван"], id: "srv_gk_tavan_prav", qty: areas.ceiling },
-        { kw: ["гипсокартон", "картон"], id: "srv_gk_predst_konstr", qty: areas.netWalls },
-        { kw: ["хидроизолац"], id: "srv_hidro", qty: areas.floor },
-        { kw: ["фаянс", "плочки стени", "плочки"], id: "srv_fayans", qty: areas.netWalls },
-        { kw: ["гранитогрес", "теракот", "плочки под"], id: "srv_granitogres", qty: areas.floor },
-        { kw: ["ламинат"], id: "srv_laminat", qty: areas.floor },
-        { kw: ["перваз"], id: "srv_pervazi", qty: areas.skirtingPerim },
-        { kw: ["замазка"], id: "srv_samonivel", qty: areas.floor },
-        { kw: ["силикон"], id: "srv_silikonirane", qty: areas.perim }
-      ];
-
-      let addedCount = 0;
-      keywordMap.forEach(m => {
-        if (m.kw.some(k => lower.includes(k))) {
-          const catItem = appState.laborCatalog.find(x => x.id === m.id);
-          if (catItem && !q.laborItems.some(li => li.refId === m.id)) {
-            q.laborItems.push({
-              uid: uid(),
-              refId: catItem.id,
-              name: catItem.name,
-              unit: catItem.unit,
-              qty: m.qty || 1,
-              basePrice: catItem.price
-            });
-            addedCount++;
-          }
+      const setRoomNum = (regex, field, label) => {
+        const m = lower.match(regex);
+        if (m) {
+          r[field] = parseFloat(m[1].replace(",", "."));
+          actions.push(`${r.name}: ${label} = ${r[field]}`);
         }
-      });
+      };
+      setRoomNum(/таван\s*(\d+(?:[.,]\d+)?)/, "ceiling", "Таван м²");
+      setRoomNum(/стени\s*(\d+(?:[.,]\d+)?)/, "walls", "Стени м²");
+      setRoomNum(/под\s*(\d+(?:[.,]\d+)?)/, "floor", "Под м²");
+      setRoomNum(/(?:линейни\s*метри|перваз[и]?|обиколка|л\.?\s*м\.?)\s*(\d+(?:[.,]\d+)?)/, "linPerim", "Первази л.м");
+      setRoomNum(/(?:ъгли|обръщане)\s*(\d+(?:[.,]\d+)?)/, "linCorners", "Ъгли л.м");
 
-      updateModeButtonsUI(q.pricingMode);
-      renderRoomTabsAndEditor();
+      // 5. Remove existing item ("махни шпакловката", "изтрий латекса")
+      if (/^(?:махни|изтрий|премахни)/.test(lower) || lower.includes("махни ") || lower.includes("изтрий ")) {
+        const beforeLen = q.laborItems.length;
+        q.laborItems = q.laborItems.filter(it => {
+          const itLow = it.name.toLowerCase();
+          const hit = (lower.includes("шпаклов") && itLow.includes("шпаклов")) ||
+                      (lower.includes("латекс") && itLow.includes("латекс")) ||
+                      (lower.includes("боя") && itLow.includes("боя")) ||
+                      (lower.includes("грунд") && itLow.includes("грунд")) ||
+                      (lower.includes("гипсокартон") && itLow.includes("гипсокартон")) ||
+                      (lower.includes("плочк") && (itLow.includes("фаянс") || itLow.includes("гранитогрес"))) ||
+                      (lower.includes("ламинат") && itLow.includes("ламинат")) ||
+                      (lower.includes("перваз") && itLow.includes("перваз"));
+          if (hit) actions.push(`Премахнах „${it.name}“`);
+          return !hit;
+        });
+        if (q.laborItems.length !== beforeLen) renderEditorItems();
+      }
+
+      // 6. Change quantity of existing item ("вместо 30 смени я на 20 кв", "смени шпакловката на 20")
+      const changeQtyM = lower.match(/(?:смени|направи|промени)[^\d]*(?:от\s*\d+(?:[.,]\d+)?\s*)?(?:на|за)\s*(\d+(?:[.,]\d+)?)/) ||
+                         lower.match(/вместо\s*(\d+(?:[.,]\d+)?)[^\d]+(\d+(?:[.,]\d+)?)/);
+      if (changeQtyM) {
+        const newVal = parseFloat((changeQtyM[2] || changeQtyM[1]).replace(",", "."));
+        const oldVal = changeQtyM[2] ? parseFloat(changeQtyM[1].replace(",", ".")) : null;
+        let updatedAny = false;
+        q.laborItems.forEach(it => {
+          const itLow = it.name.toLowerCase();
+          const nameMatch = (lower.includes("шпаклов") && itLow.includes("шпаклов")) ||
+                            (lower.includes("латекс") && itLow.includes("латекс")) ||
+                            (lower.includes("боя") && itLow.includes("боя")) ||
+                            (lower.includes("грунд") && itLow.includes("грунд")) ||
+                            (lower.includes("картон") && itLow.includes("гипсокартон")) ||
+                            (lower.includes("плочк") && (itLow.includes("фаянс") || itLow.includes("гранитогрес"))) ||
+                            (lower.includes("ламинат") && itLow.includes("ламинат")) ||
+                            (lower.includes("перваз") && itLow.includes("перваз"));
+          if (nameMatch || (oldVal !== null && Number(it.qty) === oldVal)) {
+            it.qty = newVal;
+            actions.push(`Смених „${it.name}“ на ${newVal} ${it.unit}`);
+            updatedAny = true;
+          }
+        });
+        if (!updatedAny && q.laborItems.length > 0 && oldVal === null) {
+          q.laborItems[q.laborItems.length - 1].qty = newVal;
+          actions.push(`Смених последната позиция на ${newVal}`);
+        }
+      }
+
+      // 7. Add services if not a delete/change-only command
+      if (!/^(?:махни|изтрий|смени|промени)/.test(lower)) {
+        const explicitQtyM = lower.match(/(\d+(?:[.,]\d+)?)\s*(?:кв\.?м?|квадрат|л\.?м|линейни|бр\.?)/);
+        const explicitQty = explicitQtyM ? parseFloat(explicitQtyM[1].replace(",", ".")) : null;
+        const kwMap = [
+          { kw: ["грунд"], id: "srv_grund", qty: explicitQty || ((r.walls || 0) + (r.ceiling || 0)) || 20 },
+          { kw: ["фина шпаклов"], id: "srv_shpaklovka_fina", qty: explicitQty || r.walls || 20 },
+          { kw: ["шпаклов"], id: "srv_shpaklovka_gips", qty: explicitQty || r.walls || 20 },
+          { kw: ["латекс", "боя"], id: "srv_boya_byalo", qty: explicitQty || ((r.walls || 0) + (r.ceiling || 0)) || 20 },
+          { kw: ["окачен таван"], id: "srv_gk_tavan_prav", qty: explicitQty || r.ceiling || 15 },
+          { kw: ["гипсокартон"], id: "srv_gk_predst_konstr", qty: explicitQty || r.walls || 20 },
+          { kw: ["хидроизолац"], id: "srv_hidro", qty: explicitQty || r.floor || 10 },
+          { kw: ["фаянс", "плочки"], id: "srv_fayans", qty: explicitQty || r.walls || 20 },
+          { kw: ["гранитогрес"], id: "srv_granitogres", qty: explicitQty || r.floor || 15 },
+          { kw: ["ламинат"], id: "srv_laminat", qty: explicitQty || r.floor || 15 },
+          { kw: ["перваз"], id: "srv_pervazi", qty: explicitQty || r.linPerim || 15 }
+        ];
+        kwMap.forEach(m => {
+          if (m.kw.some(k => lower.includes(k))) {
+            const catItem = appState.laborCatalog.find(x => x.id === m.id);
+            if (catItem && !q.laborItems.some(li => li.refId === m.id)) {
+              q.laborItems.push({ uid: uid(), refId: catItem.id, cat: catItem.cat, name: catItem.name, unit: catItem.unit, qty: m.qty, basePrice: catItem.price });
+              actions.push(`Добавих „${catItem.name}“ (${m.qty} ${catItem.unit})`);
+            }
+          }
+        });
+      }
+
+      renderRoomTabs();
+      loadActiveRoomInputs();
       renderEditorItems();
       recalcAndRender();
       saveState();
-      showToast(`⚡ Марко обнови стаята (${areas.netWalls} м² стени) и добави ${addedCount} дейности!`);
+
+      if (actions.length > 0) {
+        logEl.innerHTML = "✅ <strong>Изпълнено:</strong><br/>• " + actions.join("<br/>• ");
+        logEl.classList.add("show");
+        showToast("⚡ Марко изпълни командата!");
+      } else {
+        logEl.innerHTML = "ℹ️ Не разпознах конкретна команда. Пробвай: <em>„Смени шпакловката на 20 кв“</em>, <em>„Махни отметката на транспорт“</em> или <em>„Добави 25 кв.м гипсокартон“</em>.";
+        logEl.classList.add("show");
+      }
     }
 
-    // ==================== LABOR & MATERIAL ITEMS IN EDITOR ====================
+    // ==================== LABOR & MATERIAL ITEMS ====================
     function renderEditorItems() {
       const q = getCurrentQuote();
       if (!q) return;
 
       const laborEl = document.getElementById("edLaborList");
       if (q.laborItems.length === 0) {
-        laborEl.innerHTML = `<div class="muted">Няма добавени дейности. Натисни „+ Добави труд“ или опиши на Марко горе.</div>`;
+        laborEl.innerHTML = `<div class="muted">Няма добавени дейности. Натисни „+ Добави труд“.</div>`;
       } else {
         laborEl.innerHTML = q.laborItems.map((item, idx) => `
           <div class="item-row">
             <div class="item-head">
               <div>
                 <div class="item-name">${item.name}</div>
-                <div class="item-meta">Базова цена: ${fmtEur(item.basePrice)} / ${item.unit} • Клиентска: <strong id="clientUnit_${item.uid}">${fmtEur(item.basePrice)}</strong></div>
+                <div class="item-meta">База: ${fmtEur(item.basePrice)} • Клиентска: <strong id="clientUnit_${item.uid}">${fmtEur(item.basePrice)}</strong></div>
               </div>
-              <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('labor', ${idx})">✕</button>
+              <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('labor', ${idx})">🗑️</button>
             </div>
             <div class="item-controls">
               <div>
@@ -5244,7 +5091,7 @@
                 <input type="number" value="${item.basePrice}" step="0.1" min="0" oninput="updateQuoteItem('labor', ${idx}, 'basePrice', this.value)" />
               </div>
               <div style="text-align:right; padding-top:14px;">
-                <strong id="clientLine_${item.uid}" style="font-size:14px; color:var(--bg-dark);">0,00 €</strong>
+                <strong id="clientLine_${item.uid}" style="font-size:14px;">0,00 €</strong>
               </div>
             </div>
           </div>
@@ -5252,12 +5099,12 @@
       }
 
       const matCard = document.getElementById("edMaterialsCard");
-      const showMat = (q.pricingMode === "split" || q.pricingMode === "combined" || q.pricingMode === "facade" || q.materialItems.length > 0);
+      const showMat = (q.pricingMode === "split" || q.pricingMode === "combined");
       matCard.style.display = showMat ? "block" : "none";
 
       const matEl = document.getElementById("edMaterialList");
       if (q.materialItems.length === 0) {
-        matEl.innerHTML = `<div class="muted">Няма добавени материали. Натисни „🪄 Сметни по труда“ или „+ Материал“.</div>`;
+        matEl.innerHTML = `<div class="muted">Няма добавени материали. Натисни „🪄 По труда“ или „+ Материал“.</div>`;
       } else {
         matEl.innerHTML = q.materialItems.map((item, idx) => {
           const lineTotal = (Number(item.qty) || 0) * (Number(item.unitPrice) || 0);
@@ -5266,9 +5113,9 @@
               <div class="item-head">
                 <div>
                   <div class="item-name">${item.name}</div>
-                  <div class="item-meta">Включена фира: +${item.wastePct || 0}% (закръглено до цели опаковки)</div>
+                  <div class="item-meta">Фира: +${item.wastePct || 0}%</div>
                 </div>
-                <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('material', ${idx})">✕</button>
+                <button class="btn btn-danger btn-sm" style="padding:5px 9px;" onclick="removeQuoteItem('material', ${idx})">🗑️</button>
               </div>
               <div class="item-controls">
                 <div>
@@ -5280,7 +5127,7 @@
                   <input type="number" value="${item.unitPrice}" step="0.1" min="0" oninput="updateQuoteItem('material', ${idx}, 'unitPrice', this.value)" />
                 </div>
                 <div style="text-align:right; padding-top:14px;">
-                  <strong style="font-size:14px;">${fmtEur(lineTotal)}</strong>
+                  <strong id="matLine_${item.uid}" style="font-size:14px;">${fmtEur(lineTotal)}</strong>
                 </div>
               </div>
             </div>
@@ -5294,7 +5141,11 @@
       if (!q) return;
       const list = type === "labor" ? q.laborItems : q.materialItems;
       list[idx][field] = Number(val) || 0;
-      if (type === "material") renderEditorItems();
+      if (type === "material") {
+        const it = list[idx];
+        const el = document.getElementById("matLine_" + it.uid);
+        if (el) el.textContent = fmtEur((Number(it.qty) || 0) * (Number(it.unitPrice) || 0));
+      }
       recalcAndRender();
       saveState();
     }
@@ -5312,126 +5163,83 @@
     function autoCalcMaterialsFromLabor() {
       const q = getCurrentQuote();
       if (!q) return;
-      if (q.pricingMode === "labor") q.pricingMode = "split";
-      updateModeButtonsUI(q.pricingMode);
-
       const newMats = [];
       const addMatById = (matId, sqm) => {
         const m = appState.materialCatalog.find(x => x.id === matId);
         if (!m || sqm <= 0) return;
-        const rawQty = sqm * m.normPerSqm * (1 + (m.wastePct || 0) / 100);
-        const packs = Math.max(1, Math.ceil(rawQty));
-        const existing = newMats.find(x => x.refId === matId);
-        if (existing) {
-          existing.qty += packs;
-        } else {
-          newMats.push({
-            uid: uid(),
-            refId: m.id,
-            name: m.name,
-            unit: m.unit,
-            qty: packs,
-            wastePct: m.wastePct,
-            unitPrice: m.price
-          });
-        }
+        const packs = Math.max(1, Math.ceil(sqm * (m.normPerSqm || 0.05) * (1 + (m.wastePct || 0) / 100)));
+        const ex = newMats.find(x => x.refId === matId);
+        if (ex) ex.qty += packs;
+        else newMats.push({ uid: uid(), refId: m.id, cat: m.cat, name: m.name, unit: m.unit, qty: packs, wastePct: m.wastePct, unitPrice: m.price });
       };
-
       q.laborItems.forEach(li => {
         const qty = Number(li.qty) || 0;
         if (li.refId === "srv_grund") addMatById("mat_grund_borogrund", qty);
         if (li.refId === "srv_shpaklovka_gips") addMatById("mat_shpak_ct126", qty);
         if (li.refId === "srv_shpaklovka_fina") addMatById("mat_knauf_zelen_20", qty);
-        if (li.refId === "srv_shpaklovka_q4") { addMatById("mat_shpak_ct126", qty); addMatById("mat_knauf_zelen_20", qty); }
-        if (li.refId === "srv_shpaklovka_mreja") { addMatById("mat_shpak_ct126", qty); addMatById("mat_mreja_staklo", qty); }
-        if (["srv_alu_ugli_hr", "srv_alu_ugli_utoch"].includes(li.refId)) addMatById("mat_alu_ugal_25", qty);
-        if (["srv_boya_byalo", "srv_boya_bezvazd"].includes(li.refId)) addMatById("mat_lateks_byal_15", qty);
-        if (["srv_boya_cvyat", "srv_boya_tamna"].includes(li.refId)) addMatById("mat_lateks_cvyat_10", qty);
-        if (["srv_gk_tavan_prav", "srv_gk_tavan_dvoin", "srv_gk_predst_konstr"].includes(li.refId)) {
-          addMatById("mat_gk_byal", qty); addMatById("mat_cd_profil", qty); addMatById("mat_ud_profil", qty); addMatById("mat_lenta_fibafuse", qty); addMatById("mat_knauf_fugen", qty);
-        }
+        if (li.refId === "srv_boya_byalo") addMatById("mat_lateks_byal_15", qty);
+        if (li.refId === "srv_boya_cvyat") addMatById("mat_lateks_cvyat_10", qty);
+        if (["srv_gk_tavan_prav", "srv_gk_predst_konstr"].includes(li.refId)) { addMatById("mat_gk_byal", qty); addMatById("mat_cd_profil", qty); addMatById("mat_ud_profil", qty); }
         if (li.refId === "srv_hidro") { addMatById("mat_hidro_5kg", qty); addMatById("mat_hidro_lenta", qty); }
-        if (["srv_fayans", "srv_granitogres", "srv_granit_golyam"].includes(li.refId)) {
-          addMatById("mat_cm16", qty); addMatById("mat_ce40", qty); addMatById("mat_klipsi", qty);
-        }
-        if (li.refId === "srv_silikonirane") addMatById("mat_sil_cer_san_bp", qty);
-        if (li.refId === "srv_samonivel") addMatById("mat_samonivel_25", qty);
+        if (["srv_fayans", "srv_granitogres"].includes(li.refId)) { addMatById("mat_cm16", qty); addMatById("mat_ce40", qty); }
         if (li.refId === "srv_laminat") addMatById("mat_podlojka_lam", qty);
         if (li.refId === "srv_pervazi") addMatById("mat_pervaz_pvc", qty);
       });
-
-      addMatById("mat_nailon_platen", 20);
-      addMatById("mat_tikso_obik_38", 20);
       q.materialItems = newMats;
       renderEditorItems();
       recalcAndRender();
       saveState();
-      showToast(`🪄 Изчислени са ${newMats.length} материала с включена фира!`);
+      showToast(`🪄 Сметнати са ${newMats.length} материала.`);
     }
 
-    // ==================== CORE FINANCIAL & HIDDEN COST ENGINE ====================
+    // ==================== FINANCIAL ENGINE ====================
     function computeQuoteTotals(q) {
       let baseLaborTotal = 0;
-      q.laborItems.forEach(item => {
-        baseLaborTotal += (Number(item.qty) || 0) * (Number(item.basePrice) || 0);
-      });
+      q.laborItems.forEach(item => { baseLaborTotal += (Number(item.qty) || 0) * (Number(item.basePrice) || 0); });
 
       const h = q.hidden || {};
       const unforeseenEur = h.unforeseenOn ? baseLaborTotal * ((Number(h.unforeseenPct) || 0) / 100) : 0;
       const orgEur = h.orgOn ? (Number(h.orgEur) || 0) : 0;
       const transportEur = h.transportOn ? (Number(h.transportEur) || 0) : 0;
       const overheadEur = h.overheadOn ? (Number(h.overheadEur) || 0) : 0;
-
       const totalHidden = unforeseenEur + orgEur + transportEur + overheadEur;
       const multiplier = baseLaborTotal > 0 ? (baseLaborTotal + totalHidden) / baseLaborTotal : 1;
 
       let clientLaborTotal = 0;
       const computedLabor = q.laborItems.map(item => {
         const qty = Number(item.qty) || 0;
-        const baseUnit = Number(item.basePrice) || 0;
-        const clientUnit = +(baseUnit * multiplier).toFixed(2);
+        const clientUnit = +((Number(item.basePrice) || 0) * multiplier).toFixed(2);
         const clientLine = +(qty * clientUnit).toFixed(2);
         clientLaborTotal += clientLine;
-        return {
-          ...item,
-          clientUnit,
-          clientLine
-        };
+        return { ...item, clientUnit, clientLine };
       });
 
       let materialTotal = 0;
       const computedMaterials = q.materialItems.map(item => {
-        const qty = Number(item.qty) || 0;
-        const unitPrice = Number(item.unitPrice) || 0;
-        const lineTotal = +(qty * unitPrice).toFixed(2);
+        const lineTotal = +((Number(item.qty) || 0) * (Number(item.unitPrice) || 0)).toFixed(2);
         materialTotal += lineTotal;
         return { ...item, lineTotal };
       });
 
-      const showMatInQuote = (q.pricingMode !== "labor" || materialTotal > 0);
-      const grandTotal = +(clientLaborTotal + (showMatInQuote ? materialTotal : 0)).toFixed(2);
-
-      // Private profit & daily wage
-      const workDays = Math.max(0.5, Number(q.workDays) || 1);
+      const includeMat = (q.pricingMode === "split" || q.pricingMode === "combined");
       const discountPct = Math.max(0, Number(q.discountPct) || 0);
-      const discountedLabor = clientLaborTotal * (1 - discountPct / 100);
-      const directOutOfPocket = transportEur; // fuel/transport paid out of pocket
-      const netProfit = discountedLabor - directOutOfPocket;
-      const dailyWage = netProfit / workDays;
+      const laborAfterDisc = +(clientLaborTotal * (1 - discountPct / 100)).toFixed(2);
+      const grandTotal = +(laborAfterDisc + (includeMat ? materialTotal : 0)).toFixed(2);
+
+      const workDays = Math.max(0.5, Number(q.workDays) || 1);
+      const dailyWage = +((laborAfterDisc - transportEur) / workDays).toFixed(2);
 
       return {
         baseLaborTotal: +baseLaborTotal.toFixed(2),
         totalHidden: +totalHidden.toFixed(2),
-        multiplier,
         computedLabor,
         clientLaborTotal: +clientLaborTotal.toFixed(2),
+        laborAfterDisc,
         computedMaterials,
         materialTotal: +materialTotal.toFixed(2),
-        showMatInQuote,
+        includeMat,
         grandTotal,
-        discountedLabor: +discountedLabor.toFixed(2),
-        netProfit: +netProfit.toFixed(2),
-        dailyWage: +dailyWage.toFixed(2),
+        dailyWage,
         workDays,
         discountPct
       };
@@ -5440,7 +5248,6 @@
     function recalcAndRender() {
       const q = getCurrentQuote();
       if (!q) return;
-
       q.hidden = {
         unforeseenOn: document.getElementById("chkUnforeseen").checked,
         unforeseenPct: Number(document.getElementById("valUnforeseenPct").value) || 0,
@@ -5455,7 +5262,6 @@
       q.discountPct = Number(document.getElementById("edDiscountPct").value) || 0;
 
       const t = computeQuoteTotals(q);
-
       t.computedLabor.forEach(item => {
         const uEl = document.getElementById("clientUnit_" + item.uid);
         const lEl = document.getElementById("clientLine_" + item.uid);
@@ -5463,62 +5269,46 @@
         if (lEl) lEl.textContent = fmtEur(item.clientLine);
       });
 
-      document.getElementById("sumLaborClient").textContent = fmtEur(t.clientLaborTotal);
-      document.getElementById("sumMatRow").style.display = t.showMatInQuote ? "flex" : "none";
+      document.getElementById("sumLaborClient").textContent = fmtEur(t.laborAfterDisc);
+      document.getElementById("sumMatRow").style.display = t.includeMat ? "flex" : "none";
       document.getElementById("sumMatClient").textContent = fmtEur(t.materialTotal);
       document.getElementById("sumGrandTotal").textContent = fmtEur(t.grandTotal);
 
       document.getElementById("privateProfitStats").innerHTML = `
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <span>Чист труд по база:</span><strong>${fmtEur(t.baseLaborTotal)}</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <span>Покрити скрити разходи в труда:</span><strong style="color:#7c5200;">+${fmtEur(t.totalHidden)}</strong>
-        </div>
-        ${t.discountPct > 0 ? `
-        <div style="display:flex; justify-content:space-between; margin-bottom:4px; color:var(--danger);">
-          <span>Труд след ${t.discountPct}% отстъпка:</span><strong>${fmtEur(t.discountedLabor)}</strong>
-        </div>` : ''}
-        <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px solid #b8d8c9; font-size:15px;">
-          <span>Чист надник (${t.workDays} дни):</span>
-          <strong style="color:var(--bg-dark); font-size:17px;">${fmtEur(t.dailyWage)} / ден</strong>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Чист труд по база:</span><strong>${fmtEur(t.baseLaborTotal)}</strong></div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Скрити разходи в труда:</span><strong style="color:#b07400;">+${fmtEur(t.totalHidden)}</strong></div>
+        <div style="display:flex; justify-content:space-between; padding-top:6px; border-top:1px solid var(--priv-border); font-size:15px;">
+          <span>Чист надник (${t.workDays} дни):</span><strong style="font-size:17px;">${fmtEur(t.dailyWage)} / ден</strong>
         </div>
       `;
-
       saveState();
     }
 
-    // ==================== CATALOG MODAL ====================
+    // ==================== CATALOG MODAL (WITH DUPLICATE WARNING) ====================
     function openCatalogModal(type) {
       appState.modalCatalogType = type;
       const q = getCurrentQuote();
       const r = q.rooms[appState.activeRoomIdx];
-      const areas = calcRoomAreas(r, q.pricingMode === "facade");
-
       document.getElementById("catModalTitle").textContent = type === "labor" ? "Добави дейност (Труд)" : "Добави материал";
-      document.getElementById("catActiveRoomInfo").textContent = `${r.name} — Стени: ${areas.netWalls} м², Таван/Под: ${areas.floor} м²`;
+      document.getElementById("catActiveRoomInfo").textContent = `${r.name} — Стени: ${r.walls||0} м², Таван: ${r.ceiling||0} м², Под: ${r.floor||0} м², Первази: ${r.linPerim||0} л.м`;
 
       const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
       const cats = ["ALL", ...new Set(list.map(x => x.cat))];
-      document.getElementById("catModalFilter").innerHTML = cats.map(c => `<option value="${c}">${c === "ALL" ? "Всички категории" : c}</option>`).join("");
+      document.getElementById("catModalFilter").innerHTML = cats.map(c => `<option value="${c}">${c === "ALL" ? "Всички категории (" + list.length + ")" : c}</option>`).join("");
       document.getElementById("catModalSearch").value = "";
-
       renderModalCatalogItems();
       document.getElementById("catalogModal").classList.add("open");
     }
 
-    function closeCatalogModal() {
-      document.getElementById("catalogModal").classList.remove("open");
-    }
+    function closeCatalogModal() { document.getElementById("catalogModal").classList.remove("open"); }
 
-    function getSuggestedQtyForHint(hint, areas) {
-      if (hint === "walls") return areas.netWalls;
-      if (hint === "floor" || hint === "ceiling") return areas.floor;
-      if (hint === "wallsAndCeiling") return +(areas.netWalls + areas.ceiling).toFixed(2);
-      if (hint === "wallsAndFloor") return +(areas.netWalls + areas.floor).toFixed(2);
-      if (hint === "perim") return areas.skirtingPerim;
-      if (hint === "openingsPerim") return areas.openingsPerim;
-      if (hint === "facade") return areas.facadeNet;
+    function getSuggestedQty(hint, r) {
+      if (hint === "walls") return Number(r.walls) || 1;
+      if (hint === "ceiling") return Number(r.ceiling) || 1;
+      if (hint === "floor") return Number(r.floor) || 1;
+      if (hint === "wallsAndCeiling") return +((Number(r.walls) || 0) + (Number(r.ceiling) || 0)).toFixed(2) || 1;
+      if (hint === "perim") return Number(r.linPerim) || 1;
+      if (hint === "openingsPerim") return Number(r.linCorners) || 1;
       return 1;
     }
 
@@ -5527,30 +5317,18 @@
       const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
       const cat = document.getElementById("catModalFilter").value;
       const search = (document.getElementById("catModalSearch").value || "").toLowerCase();
+      const r = getCurrentQuote().rooms[appState.activeRoomIdx];
 
-      const q = getCurrentQuote();
-      const r = q.rooms[appState.activeRoomIdx];
-      const areas = calcRoomAreas(r, q.pricingMode === "facade");
-
-      const filtered = list.filter(item => {
-        if (cat !== "ALL" && item.cat !== cat) return false;
-        if (search && !item.name.toLowerCase().includes(search)) return false;
-        return true;
-      });
-
+      const filtered = list.filter(item => (cat === "ALL" || item.cat === cat) && (!search || item.name.toLowerCase().includes(search)));
       document.getElementById("catModalList").innerHTML = filtered.map(item => {
-        const sugQty = type === "labor" ? getSuggestedQtyForHint(item.areaHint, areas) : 1;
+        const sug = type === "labor" ? getSuggestedQty(item.areaHint, r) : 1;
         return `
-          <div class="card" style="padding:11px; margin-bottom:8px;">
-            <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
-            <div class="muted" style="font-size:12px; margin:3px 0 8px 0;">
-              ${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong> ${item.wastePct ? `(фира +${item.wastePct}%)` : ''}
-            </div>
+          <div class="card" style="padding:10px; margin-bottom:8px;">
+            <div style="font-weight:700; font-size:13px;">${item.name}</div>
+            <div class="muted" style="font-size:11.5px; margin:2px 0 7px 0;">${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong></div>
             <div style="display:flex; gap:6px;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="addItemFromCatalog('${type}', '${item.id}', ${sugQty})">
-                + Добави (${sugQty} ${item.unit})
-              </button>
-              ${sugQty !== 1 ? `<button class="btn btn-soft btn-sm" onclick="addItemFromCatalog('${type}', '${item.id}', 1)">+ 1 ${item.unit}</button>` : ''}
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="addItemFromCatalog('${type}', '${item.id}', ${sug})">+ Добави (${sug} ${item.unit})</button>
+              ${sug !== 1 ? `<button class="btn btn-soft btn-sm" onclick="addItemFromCatalog('${type}', '${item.id}', 1)">+ 1</button>` : ''}
             </div>
           </div>
         `;
@@ -5560,315 +5338,146 @@
     function addItemFromCatalog(type, id, qty) {
       const q = getCurrentQuote();
       if (!q) return;
+      const targetList = type === "labor" ? q.laborItems : q.materialItems;
+      const catalog = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
+      const item = catalog.find(x => x.id === id);
+      if (!item) return;
+
+      // Duplicate check with confirmation!
+      if (targetList.some(x => x.refId === id)) {
+        if (!confirm(`Позицията „${item.name}“ вече е добавена в офертата.\n\nЖелаете ли да я дублирате?`)) {
+          return;
+        }
+      }
+
       if (type === "labor") {
-        const c = appState.laborCatalog.find(x => x.id === id);
-        if (!c) return;
-        q.laborItems.push({
-          uid: uid(),
-          refId: c.id,
-          cat: c.cat || "Труд",
-          name: c.name,
-          unit: c.unit,
-          qty: Number(qty) || 1,
-          basePrice: c.price
-        });
+        q.laborItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty: Number(qty) || 1, basePrice: item.price });
       } else {
-        const m = appState.materialCatalog.find(x => x.id === id);
-        if (!m) return;
-        q.materialItems.push({
-          uid: uid(),
-          refId: m.id,
-          cat: m.cat || "Материали",
-          name: m.name,
-          unit: m.unit,
-          qty: Number(qty) || 1,
-          wastePct: m.wastePct || 0,
-          unitPrice: m.price
-        });
+        q.materialItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty: Number(qty) || 1, wastePct: item.wastePct || 0, unitPrice: item.price });
       }
       renderEditorItems();
       recalcAndRender();
       saveState();
-      showToast("Добавено в офертата");
+      showToast("✅ Добавено в офертата");
     }
 
-    // ==================== CLIENT PREVIEW, VIBER & JSON EXPORT ====================
-    function openPreviewModal() {
+    // ==================== PREVIEW / VIBER / DESKTOP JSON ====================
+    function openPreviewModal(quoteId) {
+      if (quoteId) appState.currentQuoteId = quoteId;
       const q = getCurrentQuote();
       if (!q) return;
       const t = computeQuoteTotals(q);
       const f = appState.firm;
 
-      const roomsSummary = q.rooms.map(r => {
-        const a = calcRoomAreas(r, q.pricingMode === "facade");
-        return `${r.name} (${r.length}×${r.width}×${r.height} м — стени ${a.netWalls} м², таван/под ${a.floor} м²)`;
-      }).join("; ");
-
+      const roomsStr = q.rooms.map(r => `${r.name} (таван ${r.ceiling||0} м², стени ${r.walls||0} м², под ${r.floor||0} м², л.м ${(Number(r.linPerim)||0)+(Number(r.linCorners)||0)})`).join("; ");
       const laborRows = t.computedLabor.map((item, i) => `
-        <tr>
-          <td>${i + 1}. ${item.name}</td>
-          <td class="num">${item.qty} ${item.unit}</td>
-          <td class="num">${fmtEur(item.clientUnit)}</td>
-          <td class="num"><strong>${fmtEur(item.clientLine)}</strong></td>
-        </tr>
+        <tr><td>${i+1}. ${item.name}</td><td class="num">${item.qty} ${item.unit}</td><td class="num">${fmtEur(item.clientUnit)}</td><td class="num"><strong>${fmtEur(item.clientLine)}</strong></td></tr>
       `).join("");
 
-      const matSection = (t.showMatInQuote && t.computedMaterials.length > 0) ? `
-        <h4 style="margin:14px 0 6px 0; color:var(--bg-dark);">II. Необходими материали (с включена технологична фира)</h4>
+      const matHtml = (q.pricingMode === "split" && t.computedMaterials.length > 0) ? `
+        <h4 style="margin:12px 0 5px 0; color:#133c2e;">II. Материали</h4>
         <table class="doc-table">
-          <thead>
-            <tr>
-              <th>Материал / Опаковка</th>
-              <th class="num">Кол-во</th>
-              <th class="num">Ед. цена</th>
-              <th class="num">Сума</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${t.computedMaterials.map((m, i) => `
-              <tr>
-                <td>${i + 1}. ${m.name}</td>
-                <td class="num">${m.qty} ${m.unit}</td>
-                <td class="num">${fmtEur(m.unitPrice)}</td>
-                <td class="num"><strong>${fmtEur(m.lineTotal)}</strong></td>
-              </tr>
-            `).join("")}
-          </tbody>
+          <thead><tr><th>Материал</th><th class="num">Кол-во</th><th class="num">Ед. цена</th><th class="num">Сума</th></tr></thead>
+          <tbody>${t.computedMaterials.map((m,i) => `<tr><td>${i+1}. ${m.name}</td><td class="num">${m.qty} ${m.unit}</td><td class="num">${fmtEur(m.unitPrice)}</td><td class="num"><strong>${fmtEur(m.lineTotal)}</strong></td></tr>`).join("")}</tbody>
         </table>
       ` : "";
 
       const modeNote = q.pricingMode === "labor"
-        ? "Офертата е само за труд. Строителните материали се закупуват директно от Възложителя."
-        : "Включва описаните строително-монтажни дейности и материали по спецификация.";
+        ? "Офертата е само за труд. Материалите са за сметка на Възложителя."
+        : (q.pricingMode === "combined" ? "Офертата е с обща крайна цена (включва труд и материали)." : "Офертата включва труд и материали по приложената разбивка.");
 
       document.getElementById("previewDocContainer").innerHTML = `
         <div class="doc-header">
           <div>
-            <div style="font-size:18px; font-weight:800; color:var(--bg-dark);">${f.name}</div>
+            <div style="font-size:17px; font-weight:800; color:#133c2e;">${f.name}</div>
             <div style="font-size:12px; color:#444;">${f.city} • Тел.: ${f.phone}</div>
             ${f.eik ? `<div style="font-size:12px; color:#444;">ЕИК: ${f.eik}</div>` : ''}
           </div>
           <div style="text-align:right;">
-            <div style="font-size:17px; font-weight:800; color:var(--bg-dark);">ОФЕРТА</div>
-            <div style="font-size:12px;">№ ${q.offerNumber}</div>
-            <div style="font-size:12px;">Дата: ${q.date}</div>
-            <div style="font-size:11px; color:#555;">Валидна ${q.validDays} дни</div>
+            <div style="font-size:16px; font-weight:800; color:#133c2e;">ОФЕРТА № ${q.offerNumber}</div>
+            <div style="font-size:12px;">Дата: ${q.date} • Валидна ${q.validDays} дни</div>
           </div>
         </div>
-
-        <div style="background:#f7f4eb; padding:10px; border-radius:8px; font-size:12.5px; margin-bottom:10px;">
+        <div style="background:#f5f2e9; padding:9px; border-radius:8px; font-size:12px; margin-bottom:10px;">
           <div><strong>Възложител:</strong> ${q.clientName || "—"} ${q.clientPhone ? `(${q.clientPhone})` : ''}</div>
           <div><strong>Обект:</strong> ${q.clientAddress || "—"}</div>
-          <div style="margin-top:4px; color:#444;"><strong>Помещения:</strong> ${roomsSummary}</div>
+          <div style="margin-top:3px; color:#444;"><strong>Помещения:</strong> ${roomsStr}</div>
         </div>
-
-        <h4 style="margin:10px 0 6px 0; color:var(--bg-dark);">I. Строително-монтажни дейности (Труд)</h4>
+        <h4 style="margin:8px 0 5px 0; color:#133c2e;">I. Строително-монтажни дейности</h4>
         <table class="doc-table">
-          <thead>
-            <tr>
-              <th>Дейност</th>
-              <th class="num">Кол-во</th>
-              <th class="num">Ед. цена</th>
-              <th class="num">Сума</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${laborRows || '<tr><td colspan="4">Няма добавени дейности</td></tr>'}
-          </tbody>
+          <thead><tr><th>Дейност</th><th class="num">Кол-во</th><th class="num">Ед. цена</th><th class="num">Сума</th></tr></thead>
+          <tbody>${laborRows || '<tr><td colspan="4">Няма добавени дейности</td></tr>'}</tbody>
         </table>
-
-        ${matSection}
-
-        <div style="background:var(--bg-dark); color:#fff; padding:12px 14px; border-radius:10px; margin-top:10px;">
-          <div style="display:flex; justify-content:space-between; font-size:13px;">
-            <span>Общо труд:</span>
-            <strong>${fmtEur(t.clientLaborTotal)}</strong>
-          </div>
-          ${t.showMatInQuote ? `
-          <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:4px;">
-            <span>Общо материали (ориентировъчно с фира):</span>
-            <strong>${fmtEur(t.materialTotal)}</strong>
-          </div>` : ''}
-          <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; color:var(--accent-gold); border-top:1px solid rgba(255,255,255,0.2); padding-top:7px; margin-top:7px;">
-            <span>КРАЙНА СУМА:</span>
-            <span>${fmtEur(t.grandTotal)}</span>
+        ${matHtml}
+        <div style="background:#133c2e; color:#fff; padding:12px; border-radius:10px; margin-top:10px;">
+          ${q.pricingMode !== "combined" ? `<div style="display:flex; justify-content:space-between; font-size:13px;"><span>Общо труд:</span><strong>${fmtEur(t.laborAfterDisc)}</strong></div>` : ''}
+          ${q.pricingMode === "split" ? `<div style="display:flex; justify-content:space-between; font-size:13px; margin-top:4px;"><span>Общо материали:</span><strong>${fmtEur(t.materialTotal)}</strong></div>` : ''}
+          <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:800; color:#e5a93c; border-top:1px solid rgba(255,255,255,0.2); padding-top:6px; margin-top:6px;">
+            <span>КРАЙНА СУМА:</span><span>${fmtEur(t.grandTotal)}</span>
           </div>
         </div>
-
-        <div style="font-size:11.5px; color:#555; margin-top:10px;">
-          • ${modeNote}<br/>
-          • ${f.vatStatus}.<br/>
-          • Всички суми са в евро (€).
-        </div>
-
-        <div style="display:flex; justify-content:space-between; margin-top:26px; font-size:12px; color:#333;">
-          <div>Изпълнител: ______________________<br/><span style="font-size:11px; color:#666;">${f.name}</span></div>
-          <div>Приемам офертата: ______________________<br/><span style="font-size:11px; color:#666;">${q.clientName || "Възложител"}</span></div>
-        </div>
+        <div style="font-size:11.5px; color:#555; margin-top:9px;">• ${modeNote}<br/>• ${f.vatStatus}.<br/>• Всички цени са в евро (€).</div>
       `;
-
       document.getElementById("previewModal").classList.add("open");
     }
 
-    function closePreviewModal() {
-      document.getElementById("previewModal").classList.remove("open");
-    }
+    function closePreviewModal() { document.getElementById("previewModal").classList.remove("open"); }
 
     function copyQuoteForViber() {
       const q = getCurrentQuote();
       if (!q) return;
       const t = computeQuoteTotals(q);
       const f = appState.firm;
-
-      let lines = [
+      const lines = [
         `📋 *ОФЕРТА № ${q.offerNumber}* (${q.date})`,
         `👷 Изпълнител: *${f.name}* | Тел.: ${f.phone}`,
-        `👤 Клиент: ${q.clientName || "—"}`,
-        `📍 Обект: ${q.clientAddress || "—"}`,
-        ``,
-        `🔨 *ДЕЙНОСТИ (ТРУД):*`
+        `👤 Клиент: ${q.clientName || "—"} | 📍 ${q.clientAddress || "—"}`,
+        ``, `🔨 *ДЕЙНОСТИ:*`
       ];
-
-      t.computedLabor.forEach((item, i) => {
-        lines.push(`${i + 1}. ${item.name} — ${item.qty} ${item.unit} × ${fmtEur(item.clientUnit)} = *${fmtEur(item.clientLine)}*`);
-      });
-
-      if (t.showMatInQuote && t.computedMaterials.length > 0) {
-        lines.push(``, `🧱 *МАТЕРИАЛИ (с включена фира):*`);
-        t.computedMaterials.forEach((m, i) => {
-          lines.push(`${i + 1}. ${m.name} — ${m.qty} ${m.unit} × ${fmtEur(m.unitPrice)} = *${fmtEur(m.lineTotal)}*`);
-        });
+      t.computedLabor.forEach((it, i) => lines.push(`${i+1}. ${it.name} — ${it.qty} ${it.unit} × ${fmtEur(it.clientUnit)} = *${fmtEur(it.clientLine)}*`));
+      if (q.pricingMode === "split" && t.computedMaterials.length) {
+        lines.push(``, `🧱 *МАТЕРИАЛИ:*`);
+        t.computedMaterials.forEach((m, i) => lines.push(`${i+1}. ${m.name} — ${m.qty} ${m.unit} × ${fmtEur(m.unitPrice)} = *${fmtEur(m.lineTotal)}*`));
       }
-
-      lines.push(``);
-      lines.push(`💶 *ОБЩО ТРУД:* ${fmtEur(t.clientLaborTotal)}`);
-      if (t.showMatInQuote) lines.push(`📦 *ОБЩО МАТЕРИАЛИ:* ${fmtEur(t.materialTotal)}`);
-      lines.push(`✅ *КРАЙНА СУМА:* *${fmtEur(t.grandTotal)}*`);
-      lines.push(`ℹ️ ${f.vatStatus}. Валидност: ${q.validDays} дни.`);
-
-      navigator.clipboard.writeText(lines.join("\n")).then(() => {
-        showToast("💜 Офертата е копирана! Постави я във Viber.");
-      }).catch(() => {
-        showToast("Копирай текста от прегледа.");
-      });
+      lines.push(``, `✅ *КРАЙНА СУМА:* *${fmtEur(t.grandTotal)}*`, `ℹ️ ${f.vatStatus}. Валидност: ${q.validDays} дни.`);
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("💜 Копирано за Viber!"));
     }
 
-    // Export 100% NATIVE JSON directly readable by Desktop FixBuild v4.8.2 + AI (Tab 4 -> Импортирай .json)
     function exportOfferForDesktop() {
       const q = getCurrentQuote();
       if (!q) return;
       const t = computeQuoteTotals(q);
-
-      const desktopItems = [];
-      q.laborItems.forEach(li => {
-        desktopItems.push({
-          refId: li.refId || "",
-          type: "labor",
-          cat: li.cat || "Труд",
-          name: li.name,
-          unit: li.unit || "кв.м",
-          qty: Number(li.qty) || 0,
-          price: Number(li.basePrice) || 0,
-          customPrice: false,
-          wasteAdded: false,
-          areaScope: null,
-          manualQtyConfirmed: true
-        });
-      });
-
-      if (t.showMatInQuote) {
-        q.materialItems.forEach(mi => {
-          desktopItems.push({
-            refId: mi.refId || "",
-            type: "mat",
-            cat: mi.cat || "Материали",
-            name: mi.name,
-            unit: mi.unit || "бр.",
-            qty: Number(mi.qty) || 0,
-            price: Number(mi.unitPrice) || 0,
-            customPrice: false,
-            wasteAdded: (Number(mi.wastePct) || 0) > 0,
-            areaScope: null,
-            manualQtyConfirmed: true
-          });
-        });
+      const desktopItems = q.laborItems.map(li => ({
+        refId: li.refId || "", type: "labor", cat: li.cat || "Труд", name: li.name, unit: li.unit || "кв.м",
+        qty: Number(li.qty) || 0, price: Number(li.basePrice) || 0, customPrice: false, wasteAdded: false, areaScope: null, manualQtyConfirmed: true
+      }));
+      if (t.includeMat) {
+        q.materialItems.forEach(mi => desktopItems.push({
+          refId: mi.refId || "", type: "mat", cat: mi.cat || "Материали", name: mi.name, unit: mi.unit || "бр.",
+          qty: Number(mi.qty) || 0, price: Number(mi.unitPrice) || 0, customPrice: false, wasteAdded: (Number(mi.wastePct)||0)>0, areaScope: null, manualQtyConfirmed: true
+        }));
       }
-
-      const desktopRooms = (q.rooms || []).map((r, idx) => {
-        const a = calcRoomAreas(r, q.pricingMode === "facade");
-        return {
-          id: "r_mob_" + idx + "_" + Date.now().toString(36),
-          name: r.name || ("Стая " + (idx + 1)),
-          dims: {
-            mode: "meters",
-            len: r.length || "",
-            wid: r.width || "",
-            hei: r.height || 2.6,
-            deduct: a.openingsTotal || 0,
-            directFloor: "",
-            directWalls: "",
-            directAll: "",
-            directPerim: "",
-            directAllManual: false,
-            perimManual: false
-          },
-          items: idx === 0 ? desktopItems : []
-        };
-      });
-
+      const desktopRooms = q.rooms.map((r, idx) => ({
+        id: "r_mob_" + idx + "_" + Date.now().toString(36),
+        name: r.name || ("Стая " + (idx + 1)),
+        dims: { mode: "direct", directFloor: r.floor||"", directWalls: r.walls||"", directAll: (Number(r.walls)||0)+(Number(r.ceiling)||0), directPerim: r.linPerim||"" },
+        items: idx === 0 ? desktopItems : []
+      }));
       const h = q.hidden || {};
       const payload = {
-        app: "FixBuild",
-        version: "4.8.2",
-        sourceApp: "FixBuild-Mobile",
-        exportedAt: new Date().toISOString(),
+        app: "FixBuild", version: "4.8.2", sourceApp: "FixBuild-Mobile-v3", exportedAt: new Date().toISOString(),
         state: {
-          clientName: q.clientName || "",
-          clientPhone: q.clientPhone || "",
-          clientAddress: q.clientAddress || "",
-          offerNumber: q.offerNumber || "",
-          offerValidity: Number(q.validDays) || 15,
-          offerNote: "Оферта, създадена на оглед през FixBuild Mobile.",
+          clientName: q.clientName||"", clientPhone: q.clientPhone||"", clientAddress: q.clientAddress||"",
+          offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3",
           rooms: desktopRooms,
-          hidden: {
-            unforeseenOn: !!h.unforeseenOn,
-            unforeseenPct: Number(h.unforeseenPct) || 0,
-            generalOn: !!h.orgOn,
-            generalEur: Number(h.orgEur) || 0,
-            fuelOn: !!h.transportOn,
-            fuelEur: Number(h.transportEur) || 0,
-            companyOn: !!h.overheadOn,
-            companyMode: "manual",
-            companyDays: Number(q.workDays) || 5,
-            companyMonths: 1,
-            companyEur: Number(h.overheadEur) || 0,
-            companySyncCtr: false
-          },
-          opts: {
-            weekendOn: false,
-            weekendPct: 25,
-            discountOn: (Number(q.discountPct) || 0) > 0,
-            discountPct: Number(q.discountPct) || 0,
-            vatOn: false,
-            prelimOn: false
-          }
+          hidden: { unforeseenOn: !!h.unforeseenOn, unforeseenPct: Number(h.unforeseenPct)||0, generalOn: !!h.orgOn, generalEur: Number(h.orgEur)||0, fuelOn: !!h.transportOn, fuelEur: Number(h.transportEur)||0, companyOn: !!h.overheadOn, companyMode: "manual", companyDays: Number(q.workDays)||5, companyMonths: 1, companyEur: Number(h.overheadEur)||0, companySyncCtr: false },
+          opts: { weekendOn: false, weekendPct: 25, discountOn: (Number(q.discountPct)||0)>0, discountPct: Number(q.discountPct)||0, vatOn: false, prelimOn: false }
         },
-        contract: {
-          clientName: q.clientName || "",
-          clientEgn: "",
-          address: q.clientAddress || "",
-          date: q.date || new Date().toISOString().slice(0, 10),
-          days: Math.max(1, Math.ceil(Number(q.workDays) || 5)),
-          daysType: "работни дни",
-          warranty: 24,
-          extraNotes: "",
-          scheme: 1
-        }
+        contract: { clientName: q.clientName||"", clientEgn: "", address: q.clientAddress||"", date: q.date, days: Math.max(1, Math.ceil(Number(q.workDays)||5)), daysType: "работни дни", warranty: 24, extraNotes: "", scheme: 1 }
       };
-
       const safeName = (q.clientName || q.offerNumber).replace(/[^a-zA-Z0-9а-яА-Я_-]/g, "_");
       downloadJsonFile(payload, `FixBuild_Oferta_${safeName}.json`);
-      showToast("⬇️ Свален е файл — зареди го директно в FixBuild на компютъра!");
+      showToast("⬇️ Свален е .json файл за компютърния FixBuild!");
     }
 
     function importQuoteJson(event) {
@@ -5878,173 +5487,88 @@
       reader.onload = (e) => {
         try {
           const data = JSON.parse(e.target.result);
-          const desktopState = data.state || (Array.isArray(data.rooms) && data.rooms[0] && Array.isArray(data.rooms[0].items) ? data : null);
-
-          if (desktopState) {
-            const q = createEmptyQuoteObject(desktopState.offerNumber || undefined);
-            q.clientName = desktopState.clientName || "";
-            q.clientPhone = desktopState.clientPhone || "";
-            q.clientAddress = desktopState.clientAddress || "";
-            q.validDays = Number(desktopState.offerValidity) || 15;
-            q.rooms = (desktopState.rooms || []).map(r => {
-              const d = r.dims || {};
-              return {
-                name: r.name || "Стая",
-                length: Number(d.len) || 4.0,
-                width: Number(d.wid) || 3.5,
-                height: Number(d.hei) || 2.6,
-                doors: [],
-                windows: Number(d.deduct) > 0 ? [{ count: 1, w: Number(d.deduct), h: 1 }] : [],
-                insulationType: "EPS (бял)",
-                insulationThick: 10
-              };
-            });
-            if (q.rooms.length === 0) q.rooms = createEmptyQuoteObject().rooms;
-
-            q.laborItems = [];
-            q.materialItems = [];
-            (desktopState.rooms || []).forEach(r => {
-              (r.items || []).forEach(it => {
-                if (it.type === "mat") {
-                  q.materialItems.push({
-                    uid: uid(),
-                    refId: it.refId || "CUSTOM",
-                    cat: it.cat || "Материали",
-                    name: it.name,
-                    unit: it.unit || "бр.",
-                    qty: Number(it.qty) || 1,
-                    wastePct: it.wasteAdded ? 10 : 0,
-                    unitPrice: Number(it.price) || 0
-                  });
-                } else {
-                  q.laborItems.push({
-                    uid: uid(),
-                    refId: it.refId || "CUSTOM",
-                    cat: it.cat || "Труд",
-                    name: it.name,
-                    unit: it.unit || "кв.м",
-                    qty: Number(it.qty) || 1,
-                    basePrice: Number(it.price) || 0
-                  });
-                }
-              });
-            });
-            q.pricingMode = q.materialItems.length > 0 ? "split" : "labor";
-
-            const dh = desktopState.hidden || {};
-            q.hidden = {
-              unforeseenOn: !!dh.unforeseenOn,
-              unforeseenPct: Number(dh.unforeseenPct) || 10,
-              orgOn: !!dh.generalOn,
-              orgEur: Number(dh.generalEur) || 0,
-              transportOn: !!dh.fuelOn,
-              transportEur: Number(dh.fuelEur) || 0,
-              overheadOn: !!dh.companyOn,
-              overheadEur: dh.companyMode === "days" ? +(Number(dh.companyDays || 0) * 12.5).toFixed(2) : (Number(dh.companyEur) || 0)
-            };
-            q.workDays = Number(dh.companyDays) || 5;
-            q.discountPct = desktopState.opts?.discountOn ? (Number(desktopState.opts.discountPct) || 0) : 0;
-
-            appState.quotes.unshift(q);
-            saveState();
-            openQuoteEditor(q.id);
-            showToast("✅ Офертата от FixBuild е заредена успешно!");
-            return;
-          }
-
-          const q = createEmptyQuoteObject(data.offerNumber || undefined);
-          if (data.client) {
-            q.clientName = data.client.name || "";
-            q.clientPhone = data.client.phone || "";
-            q.clientAddress = data.client.address || "";
-          } else if (data.clientName) {
-            q.clientName = data.clientName;
-          }
-          if (data.pricingMode) q.pricingMode = data.pricingMode;
-          if (Array.isArray(data.rooms) && data.rooms.length) q.rooms = data.rooms;
-          if (Array.isArray(data.laborItems)) {
-            q.laborItems = data.laborItems.map(li => ({
-              uid: uid(),
-              refId: li.id || li.refId || "CUSTOM",
-              cat: li.cat || "Труд",
-              name: li.name,
-              unit: li.unit || "кв.м",
-              qty: Number(li.qty) || 1,
-              basePrice: Number(li.basePrice ?? li.unitPrice) || 0
-            }));
-          }
-          if (Array.isArray(data.materialItems)) {
-            q.materialItems = data.materialItems.map(mi => ({
-              uid: uid(),
-              refId: mi.id || mi.refId || "CUSTOM",
-              cat: mi.cat || "Материали",
-              name: mi.name,
-              unit: mi.unit || "бр.",
-              qty: Number(mi.qty) || 1,
-              wastePct: Number(mi.wastePct) || 0,
-              unitPrice: Number(mi.unitPrice) || 0
-            }));
-          }
+          const ds = data.state || data;
+          const q = createEmptyQuoteObject(ds.offerNumber || undefined);
+          q.clientName = ds.clientName || data.client?.name || "";
+          q.clientPhone = ds.clientPhone || data.client?.phone || "";
+          q.clientAddress = ds.clientAddress || data.client?.address || "";
+          q.laborItems = []; q.materialItems = [];
+          (ds.rooms || []).forEach(r => (r.items || []).forEach(it => {
+            if (it.type === "mat") q.materialItems.push({ uid: uid(), refId: it.refId||"CUSTOM", cat: it.cat||"Материали", name: it.name, unit: it.unit||"бр.", qty: Number(it.qty)||1, wastePct: 10, unitPrice: Number(it.price)||0 });
+            else q.laborItems.push({ uid: uid(), refId: it.refId||"CUSTOM", cat: it.cat||"Труд", name: it.name, unit: it.unit||"кв.м", qty: Number(it.qty)||1, basePrice: Number(it.price)||0 });
+          }));
+          q.pricingMode = q.materialItems.length ? "split" : "labor";
           appState.quotes.unshift(q);
           saveState();
           openQuoteEditor(q.id);
-          showToast("✅ Офертата е заредена успешно!");
-        } catch (err) {
-          showToast("❌ Невалиден JSON файл.");
-        }
+          showToast("✅ Офертата е заредена!");
+        } catch { showToast("❌ Невалиден JSON файл."); }
       };
       reader.readAsText(file);
       event.target.value = "";
     }
 
-    // ==================== QUOTES LIST & PROJECTS ====================
+    // ==================== QUOTES LIST & ARCHIVE (UP TO 100) ====================
+    function setQuoteFilter(f) {
+      appState.quoteFilter = f;
+      document.getElementById("qFilterAll").className = "btn btn-sm " + (f === "active" ? "btn-primary" : "btn-soft");
+      document.getElementById("qFilterArchive").className = "btn btn-sm " + (f === "archive" ? "btn-primary" : "btn-soft");
+      renderQuotesList();
+    }
+
+    function toggleArchiveQuote(id) {
+      const q = appState.quotes.find(x => x.id === id);
+      if (!q) return;
+      q.archived = !q.archived;
+      saveState();
+      renderQuotesList();
+      showToast(q.archived ? "🗄️ Преместена в Архив" : "↩️ Върната в Оферти");
+    }
+
+    function deleteQuoteById(id) {
+      if (!confirm("Изтриване на тази оферта?")) return;
+      appState.quotes = appState.quotes.filter(x => x.id !== id);
+      saveState();
+      renderQuotesList();
+      showToast("🗑️ Офертата е изтрита.");
+    }
+
     function renderQuotesList() {
       const search = (document.getElementById("quoteSearch").value || "").toLowerCase();
-      let approvedSum = 0;
-      let approvedCount = 0;
-      let pendingCount = 0;
-
-      appState.quotes.forEach(q => {
-        const t = computeQuoteTotals(q);
-        if (q.status === "approved") {
-          approvedSum += t.grandTotal;
-          approvedCount++;
-        } else {
-          pendingCount++;
-        }
-      });
-
-      document.getElementById("dashApprovedTotal").textContent = fmtEur(approvedSum);
-      document.getElementById("dashStatsSub").textContent = `${approvedCount} одобрени • ${pendingCount} чакащи отговор`;
+      let appSum = 0, appCnt = 0;
+      appState.quotes.forEach(q => { if (q.status === "approved") { appSum += computeQuoteTotals(q).grandTotal; appCnt++; } });
+      document.getElementById("dashApprovedTotal").textContent = fmtEur(appSum);
+      document.getElementById("dashStatsSub").textContent = `${appCnt} одобрени • ${appState.quotes.length} / ${MAX_QUOTES} запазени оферти`;
 
       const filtered = appState.quotes.filter(q => {
-        if (!search) return true;
-        return (q.clientName || "").toLowerCase().includes(search) ||
-               (q.clientAddress || "").toLowerCase().includes(search) ||
-               (q.offerNumber || "").toLowerCase().includes(search);
+        if (appState.quoteFilter === "active" && q.archived) return false;
+        if (appState.quoteFilter === "archive" && !q.archived) return false;
+        if (search && !((q.clientName||"").toLowerCase().includes(search) || (q.clientAddress||"").toLowerCase().includes(search) || (q.offerNumber||"").toLowerCase().includes(search))) return false;
+        return true;
       });
 
-      const container = document.getElementById("quotesListContainer");
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card muted" style="text-align:center;">Няма намерени оферти. Натисни „+ Нова оферта“.</div>`;
+      const el = document.getElementById("quotesListContainer");
+      if (!filtered.length) {
+        el.innerHTML = `<div class="card muted" style="text-align:center;">Няма оферти в този раздел.</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(q => {
+      el.innerHTML = filtered.map(q => {
         const t = computeQuoteTotals(q);
-        const isApp = q.status === "approved";
         return `
-          <div class="card" onclick="openQuoteEditor('${q.id}')" style="cursor:pointer;">
+          <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
               <div>
                 <div style="font-weight:800; font-size:15px;">${q.clientName || "Нов клиент"}</div>
                 <div class="muted" style="font-size:12px;">№ ${q.offerNumber} • ${q.date} • ${q.clientAddress || "Пловдив"}</div>
               </div>
-              <span class="badge ${isApp ? 'badge-green' : ''}">${isApp ? '✅ Одобрена' : '⏳ Чернова'}</span>
+              <strong style="font-size:16px; color:var(--accent-gold-dark);">${fmtEur(t.grandTotal)}</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
-              <span class="muted" style="font-size:12px;">${q.laborItems.length} дейности • Надник: ${fmtEur(t.dailyWage)}/ден</span>
-              <strong style="font-size:16px; color:var(--bg-dark);">${fmtEur(t.grandTotal)}</strong>
+            <div style="display:flex; gap:6px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openQuoteEditor('${q.id}')">✏️ Редактирай</button>
+              <button class="btn btn-soft btn-sm" onclick="openPreviewModal('${q.id}')">👁️ Преглед</button>
+              <button class="btn btn-soft btn-sm" onclick="toggleArchiveQuote('${q.id}')">${q.archived ? '↩️ Върни' : '🗄️ Архив'}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuoteById('${q.id}')">🗑️</button>
             </div>
           </div>
         `;
@@ -6056,80 +5580,86 @@
       if (!q) return;
       q.status = "approved";
       const t = computeQuoteTotals(q);
-
       let proj = appState.projects.find(p => p.quoteId === q.id);
       if (!proj) {
-        proj = {
-          id: uid(),
-          quoteId: q.id,
-          offerNumber: q.offerNumber,
-          clientName: q.clientName || "Клиент",
-          address: q.clientAddress || "Пловдив",
-          agreedTotal: t.grandTotal,
-          advancePaid: 0,
-          siteExpenses: 0,
-          notes: ""
-        };
-        appState.projects.unshift(proj);
+        appState.projects.unshift({ id: uid(), quoteId: q.id, offerNumber: q.offerNumber, clientName: q.clientName || "Клиент", address: q.clientAddress || "Пловдив", agreedTotal: t.grandTotal, advancePaid: 0, siteExpenses: 0, status: "active" });
       } else {
         proj.agreedTotal = t.grandTotal;
-        proj.clientName = q.clientName || proj.clientName;
-        proj.address = q.clientAddress || proj.address;
       }
-
       saveState();
-      showToast("✅ Офертата е одобрена и прехвърлена в „Обекти“!");
+      showToast("✅ Офертата е добавена в „Обекти“!");
       switchTab("projects");
     }
 
     function deleteCurrentQuote() {
       const q = getCurrentQuote();
-      if (!q) return;
-      if (!confirm("Сигурни ли сте, че искате да изтриете тази оферта?")) return;
+      if (!q || !confirm("Изтриване на текущата оферта?")) return;
       appState.quotes = appState.quotes.filter(x => x.id !== q.id);
       appState.currentQuoteId = null;
       saveState();
       switchTab("quotes");
-      showToast("Офертата е изтрита.");
+      showToast("🗑️ Изтрито.");
+    }
+
+    // ==================== PROJECTS (ACTIVE / WAITING / DONE LAMPS) ====================
+    function setProjFilter(f) {
+      appState.projFilter = f;
+      ["all", "active", "waiting", "done"].forEach(k => {
+        document.getElementById("pf-" + k).className = "btn btn-sm " + (k === f ? "btn-primary" : "btn-soft");
+      });
+      renderProjectsList();
+    }
+
+    function setProjectStatus(idx, status) {
+      appState.projects[idx].status = status;
+      saveState();
+      renderProjectsList();
     }
 
     function renderProjectsList() {
-      document.getElementById("projSummaryLine").textContent = `${appState.projects.length} активни обекта`;
+      const cntA = appState.projects.filter(p => (p.status || "active") === "active").length;
+      const cntW = appState.projects.filter(p => p.status === "waiting").length;
+      const cntD = appState.projects.filter(p => p.status === "done").length;
+      document.getElementById("projSummaryLine").textContent = `🟢 ${cntA} Активни • 🟡 ${cntW} Чакащи • 🔵 ${cntD} Завършени`;
+
+      const filtered = appState.projects
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => appState.projFilter === "all" || (p.status || "active") === appState.projFilter);
+
       const container = document.getElementById("projectsListContainer");
-      if (appState.projects.length === 0) {
-        container.innerHTML = `<div class="card muted" style="text-align:center;">Все още няма одобрени обекти. Отвори оферта и натисни „✅ Одобрена (към Обекти)“.</div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="card muted" style="text-align:center;">Няма обекти в този филтър.</div>`;
         return;
       }
 
-      container.innerHTML = appState.projects.map((p, idx) => {
-        const remaining = (Number(p.agreedTotal) || 0) - (Number(p.advancePaid) || 0);
-        const netLeft = (Number(p.agreedTotal) || 0) - (Number(p.siteExpenses) || 0);
+      container.innerHTML = filtered.map(({ p, idx }) => {
+        const st = p.status || "active";
+        const rem = (Number(p.agreedTotal) || 0) - (Number(p.advancePaid) || 0);
+        const net = (Number(p.agreedTotal) || 0) - (Number(p.siteExpenses) || 0);
         return `
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
               <div>
                 <div style="font-weight:800; font-size:15px;">🏠 ${p.clientName}</div>
-                <div class="muted" style="font-size:12px;">Оферта № ${p.offerNumber} • ${p.address}</div>
+                <div class="muted" style="font-size:12px;">№ ${p.offerNumber} • ${p.address}</div>
               </div>
               <button class="btn btn-soft btn-sm" onclick="openQuoteEditor('${p.quoteId}')">Оферта →</button>
             </div>
-            <div class="grid-3" style="margin-top:10px;">
-              <div class="field" style="margin-bottom:0;">
-                <label>Договорено (€)</label>
-                <input type="number" value="${p.agreedTotal}" step="10" oninput="updateProjectField(${idx}, 'agreedTotal', this.value)" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label>Капаро (€)</label>
-                <input type="number" value="${p.advancePaid}" step="10" oninput="updateProjectField(${idx}, 'advancePaid', this.value)" />
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label>Разходи (€)</label>
-                <input type="number" value="${p.siteExpenses}" step="10" oninput="updateProjectField(${idx}, 'siteExpenses', this.value)" />
-              </div>
+
+            <div class="lamp-group">
+              <button class="lamp-btn ${st==='active'?'active-green':''}" onclick="setProjectStatus(${idx}, 'active')"><span class="lamp-dot"></span>Активен</button>
+              <button class="lamp-btn ${st==='waiting'?'active-yellow':''}" onclick="setProjectStatus(${idx}, 'waiting')"><span class="lamp-dot"></span>Чакащ</button>
+              <button class="lamp-btn ${st==='done'?'active-blue':''}" onclick="setProjectStatus(${idx}, 'done')"><span class="lamp-dot"></span>Завършен</button>
             </div>
-            <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:13px;">
-              <span>Остатък от клиент: <strong>${fmtEur(remaining)}</strong></span>
-              <span>Чисто по обекта: <strong style="color:var(--bg-dark);">${fmtEur(netLeft)}</strong></span>
+
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="field" style="margin-bottom:0;"><label>Договорено (€)</label><input type="number" value="${p.agreedTotal}" step="10" oninput="updateProjectField(${idx}, 'agreedTotal', this.value)" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Капаро (€)</label><input type="number" value="${p.advancePaid}" step="10" oninput="updateProjectField(${idx}, 'advancePaid', this.value)" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Разходи (€)</label><input type="number" value="${p.siteExpenses}" step="10" oninput="updateProjectField(${idx}, 'siteExpenses', this.value)" /></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:9px; padding-top:8px; border-top:1px solid var(--border); font-size:12.5px;">
+              <span>Остатък: <strong>${fmtEur(rem)}</strong></span>
+              <span>Чисто: <strong>${fmtEur(net)}</strong></span>
             </div>
           </div>
         `;
@@ -6142,37 +5672,59 @@
       renderProjectsList();
     }
 
-    // ==================== PRICES CATALOG TAB ====================
+    // ==================== PRICES CATALOG + prices.json SYNC (POINT 1) ====================
+    function exportPricesJson() {
+      const payload = {
+        app: "FixBuild-Prices",
+        version: CATALOG_VERSION,
+        exportedAt: new Date().toISOString(),
+        laborCatalog: appState.laborCatalog,
+        materialCatalog: appState.materialCatalog
+      };
+      downloadJsonFile(payload, "prices.json");
+      showToast("⬇️ Свален е prices.json — можеш да го заредиш на другото устройство!");
+    }
+
+    function importPricesJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const lList = data.laborCatalog || data.services;
+          const mList = data.materialCatalog || data.materials;
+          if (!Array.isArray(lList) && !Array.isArray(mList)) throw new Error("bad");
+          if (Array.isArray(lList)) appState.laborCatalog = lList;
+          if (Array.isArray(mList)) appState.materialCatalog = mList;
+          saveState();
+          renderPricesCatalog();
+          showToast(`✅ Заредени цени: ${appState.laborCatalog.length} труд + ${appState.materialCatalog.length} материали!`);
+        } catch {
+          showToast("❌ Невалиден файл prices.json.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
     function renderPricesCatalog() {
       const type = document.getElementById("priceTabType").value;
       const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
       const catSel = document.getElementById("priceCatFilter");
-      const currentCat = catSel.value;
-
+      const cur = catSel.value;
       const cats = ["ALL", ...new Set(list.map(x => x.cat))];
-      catSel.innerHTML = cats.map(c => `<option value="${c}" ${c === currentCat ? 'selected' : ''}>${c === "ALL" ? "Всички категории (" + list.length + ")" : c}</option>`).join("");
-
+      catSel.innerHTML = cats.map(c => `<option value="${c}" ${c===cur?'selected':''}>${c==="ALL" ? "Всички категории ("+list.length+")" : c}</option>`).join("");
       const search = (document.getElementById("priceSearch").value || "").toLowerCase();
-      const filtered = list.filter(item => {
-        if (catSel.value !== "ALL" && item.cat !== catSel.value) return false;
-        if (search && !item.name.toLowerCase().includes(search)) return false;
-        return true;
-      });
+      const filtered = list.filter(it => (catSel.value==="ALL" || it.cat===catSel.value) && (!search || it.name.toLowerCase().includes(search)));
 
       document.getElementById("pricesCatalogContainer").innerHTML = filtered.map(item => `
-        <div class="card" style="padding:12px; margin-bottom:8px;">
-          <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
-          <div class="muted" style="font-size:11.5px; margin-bottom:8px;">${item.cat} • Мярка: ${item.unit}</div>
+        <div class="card" style="padding:11px; margin-bottom:8px;">
+          <div style="font-weight:700; font-size:13px;">${item.name}</div>
+          <div class="muted" style="font-size:11.5px; margin-bottom:7px;">${item.cat} • Мярка: ${item.unit}</div>
           <div class="grid-2" style="align-items:center;">
-            <div>
-              <label style="font-size:11px; color:var(--text-muted);">Ед. цена (€ / ${item.unit})</label>
-              <input type="number" value="${item.price}" step="0.10" oninput="updateCatalogPrice('${type}', '${item.id}', 'price', this.value)" />
-            </div>
-            ${type === "material" ? `
-            <div>
-              <label style="font-size:11px; color:var(--text-muted);">Технологична фира (%)</label>
-              <input type="number" value="${item.wastePct || 0}" step="1" oninput="updateCatalogPrice('${type}', '${item.id}', 'wastePct', this.value)" />
-            </div>` : `<div class="muted" style="font-size:12px; padding-top:14px;">Базова цена за труд</div>`}
+            <div><label style="font-size:11px; color:var(--text-muted);">Цена (€ / ${item.unit})</label><input type="number" value="${item.price}" step="0.10" oninput="updateCatalogPrice('${type}', '${item.id}', 'price', this.value)" /></div>
+            ${type==="material" ? `<div><label style="font-size:11px; color:var(--text-muted);">Фира (%)</label><input type="number" value="${item.wastePct||0}" step="1" oninput="updateCatalogPrice('${type}', '${item.id}', 'wastePct', this.value)" /></div>` : `<div class="muted" style="padding-top:14px;">Базова цена труд</div>`}
           </div>
         </div>
       `).join("");
@@ -6180,19 +5732,12 @@
 
     function updateCatalogPrice(type, id, field, val) {
       const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
-      const item = list.find(x => x.id === id);
-      if (item) {
-        item[field] = Number(val) || 0;
-        saveState();
-      }
+      const it = list.find(x => x.id === id);
+      if (it) { it[field] = Number(val) || 0; saveState(); }
     }
 
-    function openAddCustomPriceModal() {
-      document.getElementById("customPriceModal").classList.add("open");
-    }
-    function closeCustomPriceModal() {
-      document.getElementById("customPriceModal").classList.remove("open");
-    }
+    function openAddCustomPriceModal() { document.getElementById("customPriceModal").classList.add("open"); }
+    function closeCustomPriceModal() { document.getElementById("customPriceModal").classList.remove("open"); }
     function saveNewCustomPrice() {
       const type = document.getElementById("cpType").value;
       const cat = document.getElementById("cpCat").value.trim() || "Други";
@@ -6200,22 +5745,14 @@
       const unit = document.getElementById("cpUnit").value.trim() || "кв.м";
       const price = Number(document.getElementById("cpPrice").value) || 0;
       const wastePct = Number(document.getElementById("cpWaste").value) || 0;
-      if (!name) {
-        showToast("Въведи име на позицията.");
-        return;
-      }
-      if (type === "labor") {
-        appState.laborCatalog.unshift({ id: "LC_" + uid(), cat, name, unit, price, areaHint: "walls" });
-      } else {
-        appState.materialCatalog.unshift({ id: "MC_" + uid(), cat, name, unit, normPerSqm: 0.1, wastePct, price });
-      }
-      saveState();
-      closeCustomPriceModal();
-      renderPricesCatalog();
-      showToast("✅ Позицията е добавена в ценовата листа!");
+      if (!name) { showToast("Въведи име."); return; }
+      if (type === "labor") appState.laborCatalog.unshift({ id: "LC_" + uid(), cat, name, unit, price, areaHint: "walls" });
+      else appState.materialCatalog.unshift({ id: "MC_" + uid(), cat, name, unit, normPerSqm: 0.1, wastePct, price });
+      saveState(); closeCustomPriceModal(); renderPricesCatalog();
+      showToast("✅ Добавено в цените!");
     }
 
-    // ==================== FIRM SETTINGS & BACKUP ====================
+    // ==================== FIRM & BACKUP ====================
     function loadFirmInputs() {
       const f = appState.firm;
       document.getElementById("firmName").value = f.name || "";
@@ -6244,11 +5781,8 @@
       const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
@@ -6263,272 +5797,31 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed.firm) appState.firm = parsed.firm;
-          if (parsed.laborCatalog) appState.laborCatalog = parsed.laborCatalog;
-          if (parsed.materialCatalog) appState.materialCatalog = parsed.materialCatalog;
-          if (parsed.quotes) appState.quotes = parsed.quotes;
-          if (parsed.projects) appState.projects = parsed.projects;
-          saveState();
-          loadFirmInputs();
-          saveFirmSettings();
-          renderQuotesList();
+          const p = JSON.parse(e.target.result);
+          if (p.firm) appState.firm = p.firm;
+          if (p.laborCatalog) appState.laborCatalog = p.laborCatalog;
+          if (p.materialCatalog) appState.materialCatalog = p.materialCatalog;
+          if (p.quotes) appState.quotes = p.quotes;
+          if (p.projects) appState.projects = p.projects;
+          saveState(); loadFirmInputs(); saveFirmSettings(); renderQuotesList();
           showToast("✅ Архивът е възстановен!");
-        } catch (err) {
-          showToast("❌ Грешка при четене на архива.");
-        }
+        } catch { showToast("❌ Грешка в архива."); }
       };
       reader.readAsText(file);
       event.target.value = "";
     }
 
     function resetAllDefaults() {
-      if (!confirm("Възстановяване на стандартните цени и материали на FixBuild?")) return;
+      if (!confirm("Възстановяване на фабричните 98 услуги и 289 материала?")) return;
       appState.laborCatalog = JSON.parse(JSON.stringify(DEFAULT_LABOR_CATALOG));
       appState.materialCatalog = JSON.parse(JSON.stringify(DEFAULT_MATERIAL_CATALOG));
-      saveState();
-      renderPricesCatalog();
+      saveState(); renderPricesCatalog();
       showToast("🔄 Ценовата листа е възстановена.");
-    }
-
-
-    // ==================== SHARED PRICES.JSON SYNC (DESKTOP <-> MOBILE) ====================
-    const PRICES_BACKUP_KEY = "fixbuild_mobile_prices_backup_v1";
-    const PRICES_URL_KEY = "fixbuild_mobile_prices_url_v1";
-
-    function inferServiceAreaHint(s) {
-      const u = (s.unit || "").trim();
-      const n = (s.name || "").toLowerCase();
-      if (["бр.", "точка", "пакет", "чувал"].includes(u)) return "one";
-      if (u === "л.м") {
-        if (["прозор", "ъглохр", "ъгли", "лента", "дограма"].some(k => n.includes(k))) return "openingsPerim";
-        return "perim";
-      }
-      if (u === "кв.м") {
-        if (["таван", "фугиране"].some(k => n.includes(k))) return "ceiling";
-        if (["под", "ламинат", "замазка", "spc", "епоксид", "облепяне", "почистване"].some(k => n.includes(k))) return "floor";
-        if (["бял", "грундиране", "q4", "шлайфане", "хидроизолация"].some(k => n.includes(k))) return "wallsAndCeiling";
-        return "walls";
-      }
-      return "one";
-    }
-
-    function togglePricesUrlBox() {
-      const box = document.getElementById("mobPricesUrlBox");
-      if (!box) return;
-      box.style.display = box.style.display === "none" ? "block" : "none";
-      const inp = document.getElementById("mobPricesUrlInput");
-      if (inp) inp.value = localStorage.getItem(PRICES_URL_KEY) || "";
-    }
-
-    function saveMobilePricesUrl() {
-      const val = (document.getElementById("mobPricesUrlInput")?.value || "").trim();
-      localStorage.setItem(PRICES_URL_KEY, val);
-    }
-
-    function exportMobilePricesJson() {
-      const payload = {
-        version: CATALOG_VERSION,
-        updated: new Date().toISOString().slice(0, 10),
-        currency: "€",
-        company: {
-          name: appState.firm.name || "ФИКСБИЛД ГРУП ЕООД",
-          city: appState.firm.city || "гр. Пловдив",
-          phone: appState.firm.phone || "0886 321 665",
-          manager: "Ангел Георгиев",
-          eik: appState.firm.eik || "",
-          email: "",
-          monthlyOverhead: 250,
-          billableDays: 20
-        },
-        services: appState.laborCatalog.map(s => {
-          const obj = {
-            id: s.id,
-            cat: s.cat,
-            name: s.name,
-            unit: s.unit,
-            price: Number(s.price) || 0
-          };
-          if (s.min !== undefined) obj.min = Number(s.min);
-          if (s.max !== undefined) obj.max = Number(s.max);
-          return obj;
-        }),
-        materials: appState.materialCatalog.map(m => ({
-          id: m.id,
-          cat: m.cat,
-          name: m.name,
-          unit: m.unit,
-          price: Number(m.price) || 0
-        }))
-      };
-      downloadJsonFile(payload, "prices.json");
-      const st = document.getElementById("mobPricesSyncStatus");
-      if (st) st.innerHTML = `<span style="color:var(--success); font-weight:700;">⬇️ Експортиран е prices.json (${payload.services.length} услуги, ${payload.materials.length} материала).</span>`;
-      showToast("⬇️ Свален е общ файл prices.json!");
-    }
-
-    function applyIncomingPricesJson(fresh, sourceLabel) {
-      if (!fresh || !Array.isArray(fresh.services) || !Array.isArray(fresh.materials)) {
-        throw new Error("Невалиден формат на prices.json");
-      }
-      // Save backup for undo
-      localStorage.setItem(PRICES_BACKUP_KEY, JSON.stringify({
-        laborCatalog: appState.laborCatalog,
-        materialCatalog: appState.materialCatalog
-      }));
-
-      const oldLaborMap = new Map(appState.laborCatalog.map(x => [x.id, x]));
-      const oldMatMap = new Map(appState.materialCatalog.map(x => [x.id, x]));
-
-      appState.laborCatalog = fresh.services.map(s => {
-        const prev = oldLaborMap.get(s.id);
-        return {
-          id: s.id || ("srv_" + uid()),
-          cat: s.cat || "Други услуги",
-          name: s.name,
-          unit: s.unit || "кв.м",
-          price: Number(s.price) || 0,
-          min: s.min !== undefined ? Number(s.min) : (prev ? prev.min : undefined),
-          max: s.max !== undefined ? Number(s.max) : (prev ? prev.max : undefined),
-          areaHint: prev?.areaHint || inferServiceAreaHint(s)
-        };
-      });
-
-      appState.materialCatalog = fresh.materials.map(m => {
-        const prev = oldMatMap.get(m.id);
-        const unit = m.unit || "бр.";
-        return {
-          id: m.id || ("mat_" + uid()),
-          cat: m.cat || "Други материали",
-          name: m.name,
-          unit,
-          price: Number(m.price) || 0,
-          normPerSqm: prev?.normPerSqm ?? 0.05,
-          wastePct: prev?.wastePct ?? (["лист", "ролка", "пакет", "торба", "бака", "м"].includes(unit) ? 10 : 0)
-        };
-      });
-
-      // Also sync prices inside pending (non-approved) draft quotes
-      const newLMap = new Map(appState.laborCatalog.map(x => [x.id, x]));
-      const newMMap = new Map(appState.materialCatalog.map(x => [x.id, x]));
-      let updatedDraftRows = 0;
-      appState.quotes.forEach(q => {
-        if (q.status === "approved") return;
-        (q.laborItems || []).forEach(li => {
-          const src = newLMap.get(li.refId);
-          if (src && Number(li.basePrice) !== Number(src.price)) {
-            li.basePrice = Number(src.price);
-            updatedDraftRows++;
-          }
-        });
-        (q.materialItems || []).forEach(mi => {
-          const src = newMMap.get(mi.refId);
-          if (src && Number(mi.unitPrice) !== Number(src.price)) {
-            mi.unitPrice = Number(src.price);
-            updatedDraftRows++;
-          }
-        });
-      });
-
-      saveState();
-      renderPricesCatalog();
-      if (appState.currentQuoteId) {
-        renderEditorItems();
-        recalcAndRender();
-      }
-
-      const verBadge = document.getElementById("mobDbVersionBadge");
-      if (verBadge && fresh.version) verBadge.textContent = "v" + fresh.version;
-
-      const st = document.getElementById("mobPricesSyncStatus");
-      const extra = updatedDraftRows > 0 ? ` • Обновени ${updatedDraftRows} позиции в черновите.` : "";
-      if (st) {
-        st.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ Обновено от ${sourceLabel}: ${appState.laborCatalog.length} услуги и ${appState.materialCatalog.length} материала${extra}</span>`;
-      }
-      showToast(`✅ Цените са синхронизирани (${appState.laborCatalog.length} + ${appState.materialCatalog.length})!`);
-    }
-
-    function importMobilePricesJsonFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const fresh = JSON.parse(e.target.result);
-          applyIncomingPricesJson(fresh, file.name);
-        } catch (err) {
-          showToast("❌ Грешка: " + err.message);
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = "";
-    }
-
-    async function updateMobilePricesOnline() {
-      const st = document.getElementById("mobPricesSyncStatus");
-      if (st) st.textContent = "⏳ Търсене на актуален prices.json...";
-
-      const savedUrl = (localStorage.getItem(PRICES_URL_KEY) || "").trim();
-      const candidates = [];
-      if (savedUrl) candidates.push(savedUrl);
-      candidates.push("./prices.json");
-      candidates.push("https://angelgeorgiev83.github.io/FixBuild/prices.json");
-      candidates.push("https://angelgeorgiev83.github.io/FixBuild-AI/prices.json");
-
-      let lastErr = "Файлът prices.json не е намерен онлайн";
-      for (const baseUrl of candidates) {
-        try {
-          const sep = baseUrl.includes("?") ? "&" : "?";
-          const res = await fetch(baseUrl + sep + "t=" + Date.now(), { cache: "no-store" });
-          if (res && res.ok) {
-            const fresh = await res.json();
-            if (fresh && Array.isArray(fresh.services) && Array.isArray(fresh.materials)) {
-              applyIncomingPricesJson(fresh, baseUrl);
-              return;
-            }
-          }
-        } catch (e) {
-          lastErr = e.message;
-        }
-      }
-
-      if (st) {
-        st.innerHTML = `<span style="color:var(--danger);">⚠️ Не е открит онлайн <code>prices.json</code> (${lastErr}). Качете <code>prices.json</code> в GitHub или използвайте бутона <strong>„⬆️ Импорт prices.json“</strong>.</span>`;
-      }
-      showToast("⚠️ Качи prices.json в GitHub или го зареди като файл.");
-    }
-
-    function restoreMobilePricesBackup() {
-      const raw = localStorage.getItem(PRICES_BACKUP_KEY);
-      if (!raw) {
-        showToast("Няма запазена предишна версия на цените.");
-        return;
-      }
-      if (!confirm("Възстановяване на предишната версия на ценовата листа?")) return;
-      try {
-        const b = JSON.parse(raw);
-        if (Array.isArray(b.laborCatalog)) appState.laborCatalog = b.laborCatalog;
-        if (Array.isArray(b.materialCatalog)) appState.materialCatalog = b.materialCatalog;
-        saveState();
-        renderPricesCatalog();
-        if (appState.currentQuoteId) {
-          renderEditorItems();
-          recalcAndRender();
-        }
-        showToast("↩️ Предишните цени са възстановени.");
-      } catch (e) {
-        showToast("❌ Грешка при възстановяване.");
-      }
     }
 
     // Boot
     loadState();
-    if (!appState.firm.name || !appState.firm.name.trim()) {
-      appState.firm.name = "Ангел Георгиев (АГ)";
-      appState.firm.initials = "АГ";
-      appState.firm.phone = "0886 321 665";
-      appState.firm.city = "гр. Пловдив";
-    }
+    applyTheme();
     loadFirmInputs();
     saveFirmSettings();
     renderQuotesList();
