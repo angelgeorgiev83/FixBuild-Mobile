@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#133c2e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json?v=3" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=3" />
-  <title>FixBuild Mobile v3 — Бързи Оферти (€)</title>
+  <link rel="manifest" href="manifest.json?v=31" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=31" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=31" />
+  <title>FixBuild Mobile v3.1 — Бързи Оферти (€)</title>
   <style>
     :root {
       --bg-dark: #133c2e;
@@ -356,12 +356,68 @@
     }
     .toast.show { opacity: 1; }
 
+    .cat-card-added {
+      border: 2px solid #1f9d55 !important;
+      background: rgba(31, 157, 85, 0.08) !important;
+    }
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-stepper button {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 18px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .qty-stepper input {
+      text-align: center;
+      font-weight: 800;
+      padding: 7px 6px;
+      height: 38px;
+      min-width: 68px;
+    }
+
     @media print {
-      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
-      .topbar, .bottom-nav, .no-print { display: none !important; }
-      .modal-backdrop { position: static !important; background: none !important; display: block !important; }
-      .modal-sheet { max-height: none !important; padding: 0 !important; background: #fff !important; }
-      .doc-paper { border: none !important; padding: 0 !important; }
+      @page { size: A4; margin: 12mm; }
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body > * { display: none !important; }
+      #previewModal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #previewModal .modal-sheet {
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+      #previewModal .no-print { display: none !important; }
+      .doc-paper {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      .doc-table tr { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -4483,10 +4539,24 @@
           if (parsed.theme) appState.theme = parsed.theme;
           if (parsed.firm) appState.firm = { ...appState.firm, ...parsed.firm };
           if (Array.isArray(parsed.quotes)) {
+            const mergeDupes = (arr) => {
+              const map = new Map();
+              (arr || []).forEach(it => {
+                const key = (it.refId && it.refId !== "CUSTOM") ? it.refId : it.name;
+                if (map.has(key)) {
+                  map.get(key).qty = +(Number(map.get(key).qty || 0) + Number(it.qty || 0)).toFixed(2);
+                } else {
+                  map.set(key, { ...it });
+                }
+              });
+              return Array.from(map.values());
+            };
             appState.quotes = parsed.quotes.map(q => ({
               ...q,
               archived: !!q.archived,
               rooms: (q.rooms || []).map(normalizeRoom),
+              laborItems: mergeDupes(q.laborItems),
+              materialItems: mergeDupes(q.materialItems),
               latexColors: Array.isArray(q.latexColors) && q.latexColors.length ? q.latexColors : defaultLatexColors()
             }));
           }
@@ -5084,7 +5154,11 @@
             <div class="item-controls">
               <div>
                 <label style="font-size:11px; color:var(--text-muted);">Кол-во (${item.unit})</label>
-                <input type="number" value="${item.qty}" step="0.1" min="0" oninput="updateQuoteItem('labor', ${idx}, 'qty', this.value)" />
+                <div style="display:flex; gap:4px;">
+                  <button class="btn btn-soft btn-sm" style="padding:4px 9px;" onclick="stepQuoteItem('labor', ${idx}, -1)">−</button>
+                  <input type="number" id="edQty_labor_${idx}" value="${item.qty}" step="0.5" min="0" style="text-align:center;" oninput="updateQuoteItem('labor', ${idx}, 'qty', this.value)" />
+                  <button class="btn btn-soft btn-sm" style="padding:4px 9px;" onclick="stepQuoteItem('labor', ${idx}, 1)">+</button>
+                </div>
               </div>
               <div>
                 <label style="font-size:11px; color:var(--text-muted);">База €/ед.</label>
@@ -5146,6 +5220,18 @@
         const el = document.getElementById("matLine_" + it.uid);
         if (el) el.textContent = fmtEur((Number(it.qty) || 0) * (Number(it.unitPrice) || 0));
       }
+      recalcAndRender();
+      saveState();
+    }
+
+    function stepQuoteItem(type, idx, delta) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const list = type === "labor" ? q.laborItems : q.materialItems;
+      const next = Math.max(0, +(Number(list[idx].qty || 0) + delta).toFixed(2));
+      list[idx].qty = next;
+      const inp = document.getElementById(`edQty_${type}_${idx}`);
+      if (inp) inp.value = next;
       recalcAndRender();
       saveState();
     }
@@ -5317,25 +5403,49 @@
       const list = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
       const cat = document.getElementById("catModalFilter").value;
       const search = (document.getElementById("catModalSearch").value || "").toLowerCase();
-      const r = getCurrentQuote().rooms[appState.activeRoomIdx];
+      const q = getCurrentQuote();
+      const r = q.rooms[appState.activeRoomIdx];
+      const targetList = type === "labor" ? q.laborItems : q.materialItems;
 
       const filtered = list.filter(item => (cat === "ALL" || item.cat === cat) && (!search || item.name.toLowerCase().includes(search)));
       document.getElementById("catModalList").innerHTML = filtered.map(item => {
         const sug = type === "labor" ? getSuggestedQty(item.areaHint, r) : 1;
+        const existingIdx = targetList.findIndex(x => x.refId === item.id);
+        const existing = existingIdx >= 0 ? targetList[existingIdx] : null;
+
+        if (existing) {
+          return `
+            <div class="card cat-card-added" style="padding:11px; margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+                <span class="badge badge-green" style="white-space:nowrap;">✅ ${existing.qty} ${item.unit}</span>
+              </div>
+              <div class="muted" style="font-size:11.5px; margin:3px 0 8px 0;">${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong></div>
+              <div class="qty-stepper">
+                <button class="btn btn-soft" onclick="stepCatalogItem('${type}', '${item.id}', -1)">−</button>
+                <input type="number" step="0.5" min="0" value="${existing.qty}" onchange="setCatalogItemQty('${type}', '${item.id}', this.value)" />
+                <button class="btn btn-primary" onclick="stepCatalogItem('${type}', '${item.id}', 1)">+</button>
+                <button class="btn btn-danger" title="Премахни" onclick="removeCatalogItemByRef('${type}', '${item.id}')">🗑️</button>
+              </div>
+            </div>
+          `;
+        }
+
         return `
-          <div class="card" style="padding:10px; margin-bottom:8px;">
-            <div style="font-weight:700; font-size:13px;">${item.name}</div>
-            <div class="muted" style="font-size:11.5px; margin:2px 0 7px 0;">${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong></div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="addItemFromCatalog('${type}', '${item.id}', ${sug})">+ Добави (${sug} ${item.unit})</button>
-              ${sug !== 1 ? `<button class="btn btn-soft btn-sm" onclick="addItemFromCatalog('${type}', '${item.id}', 1)">+ 1</button>` : ''}
+          <div class="card" style="padding:11px; margin-bottom:9px;">
+            <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
+            <div class="muted" style="font-size:11.5px; margin:3px 0 8px 0;">${item.cat} • <strong>${fmtEur(item.price)} / ${item.unit}</strong></div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="number" id="catQty_${item.id}" step="0.5" min="0.1" value="${sug}" style="width:92px; text-align:center; font-weight:700; padding:8px 6px;" />
+              <span class="muted" style="font-weight:700; min-width:34px;">${item.unit}</span>
+              <button class="btn btn-primary btn-sm" style="flex:1; height:40px;" onclick="addItemFromCatalog('${type}', '${item.id}')">➕ Добави</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function addItemFromCatalog(type, id, qty) {
+    function addItemFromCatalog(type, id) {
       const q = getCurrentQuote();
       if (!q) return;
       const targetList = type === "labor" ? q.laborItems : q.materialItems;
@@ -5343,22 +5453,67 @@
       const item = catalog.find(x => x.id === id);
       if (!item) return;
 
-      // Duplicate check with confirmation!
-      if (targetList.some(x => x.refId === id)) {
-        if (!confirm(`Позицията „${item.name}“ вече е добавена в офертата.\n\nЖелаете ли да я дублирате?`)) {
-          return;
-        }
-      }
+      const qtyInput = document.getElementById("catQty_" + id);
+      const qty = Math.max(0.1, Number(qtyInput ? qtyInput.value : 1) || 1);
 
-      if (type === "labor") {
-        q.laborItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty: Number(qty) || 1, basePrice: item.price });
+      const existing = targetList.find(x => x.refId === id);
+      if (existing) {
+        existing.qty = +(Number(existing.qty) + qty).toFixed(2);
+      } else if (type === "labor") {
+        q.laborItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, basePrice: item.price });
       } else {
-        q.materialItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty: Number(qty) || 1, wastePct: item.wastePct || 0, unitPrice: item.price });
+        q.materialItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, wastePct: item.wastePct || 0, unitPrice: item.price });
       }
       renderEditorItems();
       recalcAndRender();
+      renderModalCatalogItems();
       saveState();
-      showToast("✅ Добавено в офертата");
+      showToast(`✅ Добавено: ${qty} ${item.unit}`);
+    }
+
+    function stepCatalogItem(type, id, delta) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const targetList = type === "labor" ? q.laborItems : q.materialItems;
+      const idx = targetList.findIndex(x => x.refId === id);
+      if (idx < 0) return;
+      const next = +(Number(targetList[idx].qty || 0) + delta).toFixed(2);
+      if (next <= 0) {
+        targetList.splice(idx, 1);
+      } else {
+        targetList[idx].qty = next;
+      }
+      renderEditorItems();
+      recalcAndRender();
+      renderModalCatalogItems();
+      saveState();
+    }
+
+    function setCatalogItemQty(type, id, val) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      const targetList = type === "labor" ? q.laborItems : q.materialItems;
+      const idx = targetList.findIndex(x => x.refId === id);
+      if (idx < 0) return;
+      const next = Number(val) || 0;
+      if (next <= 0) targetList.splice(idx, 1);
+      else targetList[idx].qty = next;
+      renderEditorItems();
+      recalcAndRender();
+      renderModalCatalogItems();
+      saveState();
+    }
+
+    function removeCatalogItemByRef(type, id) {
+      const q = getCurrentQuote();
+      if (!q) return;
+      if (type === "labor") q.laborItems = q.laborItems.filter(x => x.refId !== id);
+      else q.materialItems = q.materialItems.filter(x => x.refId !== id);
+      renderEditorItems();
+      recalcAndRender();
+      renderModalCatalogItems();
+      saveState();
+      showToast("🗑️ Премахнато от офертата");
     }
 
     // ==================== PREVIEW / VIBER / DESKTOP JSON ====================
@@ -5468,7 +5623,7 @@
         app: "FixBuild", version: "4.8.2", sourceApp: "FixBuild-Mobile-v3", exportedAt: new Date().toISOString(),
         state: {
           clientName: q.clientName||"", clientPhone: q.clientPhone||"", clientAddress: q.clientAddress||"",
-          offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3",
+          offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3.1",
           rooms: desktopRooms,
           hidden: { unforeseenOn: !!h.unforeseenOn, unforeseenPct: Number(h.unforeseenPct)||0, generalOn: !!h.orgOn, generalEur: Number(h.orgEur)||0, fuelOn: !!h.transportOn, fuelEur: Number(h.transportEur)||0, companyOn: !!h.overheadOn, companyMode: "manual", companyDays: Number(q.workDays)||5, companyMonths: 1, companyEur: Number(h.overheadEur)||0, companySyncCtr: false },
           opts: { weekendOn: false, weekendPct: 25, discountOn: (Number(q.discountPct)||0)>0, discountPct: Number(q.discountPct)||0, vatOn: false, prelimOn: false }
