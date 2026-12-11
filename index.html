@@ -822,6 +822,38 @@
 
     <!-- ==================== TAB 3: ЦЕНИ (€) ==================== -->
     <section id="view-prices" class="view">
+      <div class="card" style="border-color: var(--accent-gold); background: #fffdf7;">
+        <div class="section-title">
+          <span>🔄 Обща ценова листа с компютъра (prices.json)</span>
+          <span class="badge badge-green" id="mobDbVersionBadge">v4.8.2</span>
+        </div>
+        <p class="muted" style="margin-top:0; font-size:12px;">
+          Синхронизирайте всички <strong>98 услуги</strong> и <strong>289 материала</strong> в евро (€) между телефона и компютърния FixBuild без да сменяте програмите:
+        </p>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <button class="btn btn-primary btn-sm" onclick="updateMobilePricesOnline()">🔄 Обнови от prices.json</button>
+          <label class="btn btn-gold btn-sm" style="cursor:pointer; margin:0;">
+            ⬆️ Импорт prices.json
+            <input type="file" accept=".json" style="display:none;" onchange="importMobilePricesJsonFile(event)" />
+          </label>
+          <button class="btn btn-soft btn-sm" onclick="exportMobilePricesJson()">⬇️ Експорт prices.json</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-soft btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="restoreMobilePricesBackup()">↩️ Възстанови предишни цени</button>
+          <button class="btn btn-soft btn-sm" style="font-size:11.5px; padding:5px 9px;" onclick="togglePricesUrlBox()">⚙️ Онлайн адрес на prices.json</button>
+        </div>
+        <div id="mobPricesUrlBox" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+          <label style="font-size:11.5px; color:var(--text-muted); display:block; margin-bottom:4px;">
+            Адрес на <code>prices.json</code> в GitHub (оставете празно за автоматично търсене в FixBuild-Mobile и FixBuild):
+          </label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="mobPricesUrlInput" placeholder="https://angelgeorgiev83.github.io/FixBuild/prices.json" oninput="saveMobilePricesUrl()" />
+            <button class="btn btn-primary btn-sm" onclick="updateMobilePricesOnline()">Провери</button>
+          </div>
+        </div>
+        <div id="mobPricesSyncStatus" style="margin-top:7px; font-size:12px; color:var(--text-muted);"></div>
+      </div>
+
       <div class="card">
         <div class="section-title">
           <span>Ценова листа в евро (€)</span>
@@ -884,11 +916,18 @@
         <p class="muted" style="margin-top:0;">
           Можете да архивирате всички оферти, обекти и променени цени в един файл или да възстановите данни на друго устройство.
         </p>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom:8px;">
           <button class="btn btn-primary btn-sm" onclick="exportFullBackup()">💾 Пълен архив (.json)</button>
           <label class="btn btn-outline btn-sm" style="cursor:pointer;">
             📥 Възстанови архив
             <input type="file" accept=".json" style="display:none;" onchange="importFullBackup(event)" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-gold btn-sm" onclick="exportMobilePricesJson()">⬇️ Експорт цени (prices.json)</button>
+          <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+            ⬆️ Импорт цени (prices.json)
+            <input type="file" accept=".json" style="display:none;" onchange="importMobilePricesJsonFile(event)" />
           </label>
         </div>
         <button class="btn btn-danger btn-sm btn-block" style="margin-top:10px;" onclick="resetAllDefaults()">🔄 Възстанови фабричните цени на FixBuild</button>
@@ -6250,6 +6289,236 @@
       saveState();
       renderPricesCatalog();
       showToast("🔄 Ценовата листа е възстановена.");
+    }
+
+
+    // ==================== SHARED PRICES.JSON SYNC (DESKTOP <-> MOBILE) ====================
+    const PRICES_BACKUP_KEY = "fixbuild_mobile_prices_backup_v1";
+    const PRICES_URL_KEY = "fixbuild_mobile_prices_url_v1";
+
+    function inferServiceAreaHint(s) {
+      const u = (s.unit || "").trim();
+      const n = (s.name || "").toLowerCase();
+      if (["бр.", "точка", "пакет", "чувал"].includes(u)) return "one";
+      if (u === "л.м") {
+        if (["прозор", "ъглохр", "ъгли", "лента", "дограма"].some(k => n.includes(k))) return "openingsPerim";
+        return "perim";
+      }
+      if (u === "кв.м") {
+        if (["таван", "фугиране"].some(k => n.includes(k))) return "ceiling";
+        if (["под", "ламинат", "замазка", "spc", "епоксид", "облепяне", "почистване"].some(k => n.includes(k))) return "floor";
+        if (["бял", "грундиране", "q4", "шлайфане", "хидроизолация"].some(k => n.includes(k))) return "wallsAndCeiling";
+        return "walls";
+      }
+      return "one";
+    }
+
+    function togglePricesUrlBox() {
+      const box = document.getElementById("mobPricesUrlBox");
+      if (!box) return;
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      const inp = document.getElementById("mobPricesUrlInput");
+      if (inp) inp.value = localStorage.getItem(PRICES_URL_KEY) || "";
+    }
+
+    function saveMobilePricesUrl() {
+      const val = (document.getElementById("mobPricesUrlInput")?.value || "").trim();
+      localStorage.setItem(PRICES_URL_KEY, val);
+    }
+
+    function exportMobilePricesJson() {
+      const payload = {
+        version: CATALOG_VERSION,
+        updated: new Date().toISOString().slice(0, 10),
+        currency: "€",
+        company: {
+          name: appState.firm.name || "ФИКСБИЛД ГРУП ЕООД",
+          city: appState.firm.city || "гр. Пловдив",
+          phone: appState.firm.phone || "0886 321 665",
+          manager: "Ангел Георгиев",
+          eik: appState.firm.eik || "",
+          email: "",
+          monthlyOverhead: 250,
+          billableDays: 20
+        },
+        services: appState.laborCatalog.map(s => {
+          const obj = {
+            id: s.id,
+            cat: s.cat,
+            name: s.name,
+            unit: s.unit,
+            price: Number(s.price) || 0
+          };
+          if (s.min !== undefined) obj.min = Number(s.min);
+          if (s.max !== undefined) obj.max = Number(s.max);
+          return obj;
+        }),
+        materials: appState.materialCatalog.map(m => ({
+          id: m.id,
+          cat: m.cat,
+          name: m.name,
+          unit: m.unit,
+          price: Number(m.price) || 0
+        }))
+      };
+      downloadJsonFile(payload, "prices.json");
+      const st = document.getElementById("mobPricesSyncStatus");
+      if (st) st.innerHTML = `<span style="color:var(--success); font-weight:700;">⬇️ Експортиран е prices.json (${payload.services.length} услуги, ${payload.materials.length} материала).</span>`;
+      showToast("⬇️ Свален е общ файл prices.json!");
+    }
+
+    function applyIncomingPricesJson(fresh, sourceLabel) {
+      if (!fresh || !Array.isArray(fresh.services) || !Array.isArray(fresh.materials)) {
+        throw new Error("Невалиден формат на prices.json");
+      }
+      // Save backup for undo
+      localStorage.setItem(PRICES_BACKUP_KEY, JSON.stringify({
+        laborCatalog: appState.laborCatalog,
+        materialCatalog: appState.materialCatalog
+      }));
+
+      const oldLaborMap = new Map(appState.laborCatalog.map(x => [x.id, x]));
+      const oldMatMap = new Map(appState.materialCatalog.map(x => [x.id, x]));
+
+      appState.laborCatalog = fresh.services.map(s => {
+        const prev = oldLaborMap.get(s.id);
+        return {
+          id: s.id || ("srv_" + uid()),
+          cat: s.cat || "Други услуги",
+          name: s.name,
+          unit: s.unit || "кв.м",
+          price: Number(s.price) || 0,
+          min: s.min !== undefined ? Number(s.min) : (prev ? prev.min : undefined),
+          max: s.max !== undefined ? Number(s.max) : (prev ? prev.max : undefined),
+          areaHint: prev?.areaHint || inferServiceAreaHint(s)
+        };
+      });
+
+      appState.materialCatalog = fresh.materials.map(m => {
+        const prev = oldMatMap.get(m.id);
+        const unit = m.unit || "бр.";
+        return {
+          id: m.id || ("mat_" + uid()),
+          cat: m.cat || "Други материали",
+          name: m.name,
+          unit,
+          price: Number(m.price) || 0,
+          normPerSqm: prev?.normPerSqm ?? 0.05,
+          wastePct: prev?.wastePct ?? (["лист", "ролка", "пакет", "торба", "бака", "м"].includes(unit) ? 10 : 0)
+        };
+      });
+
+      // Also sync prices inside pending (non-approved) draft quotes
+      const newLMap = new Map(appState.laborCatalog.map(x => [x.id, x]));
+      const newMMap = new Map(appState.materialCatalog.map(x => [x.id, x]));
+      let updatedDraftRows = 0;
+      appState.quotes.forEach(q => {
+        if (q.status === "approved") return;
+        (q.laborItems || []).forEach(li => {
+          const src = newLMap.get(li.refId);
+          if (src && Number(li.basePrice) !== Number(src.price)) {
+            li.basePrice = Number(src.price);
+            updatedDraftRows++;
+          }
+        });
+        (q.materialItems || []).forEach(mi => {
+          const src = newMMap.get(mi.refId);
+          if (src && Number(mi.unitPrice) !== Number(src.price)) {
+            mi.unitPrice = Number(src.price);
+            updatedDraftRows++;
+          }
+        });
+      });
+
+      saveState();
+      renderPricesCatalog();
+      if (appState.currentQuoteId) {
+        renderEditorItems();
+        recalcAndRender();
+      }
+
+      const verBadge = document.getElementById("mobDbVersionBadge");
+      if (verBadge && fresh.version) verBadge.textContent = "v" + fresh.version;
+
+      const st = document.getElementById("mobPricesSyncStatus");
+      const extra = updatedDraftRows > 0 ? ` • Обновени ${updatedDraftRows} позиции в черновите.` : "";
+      if (st) {
+        st.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ Обновено от ${sourceLabel}: ${appState.laborCatalog.length} услуги и ${appState.materialCatalog.length} материала${extra}</span>`;
+      }
+      showToast(`✅ Цените са синхронизирани (${appState.laborCatalog.length} + ${appState.materialCatalog.length})!`);
+    }
+
+    function importMobilePricesJsonFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const fresh = JSON.parse(e.target.result);
+          applyIncomingPricesJson(fresh, file.name);
+        } catch (err) {
+          showToast("❌ Грешка: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    async function updateMobilePricesOnline() {
+      const st = document.getElementById("mobPricesSyncStatus");
+      if (st) st.textContent = "⏳ Търсене на актуален prices.json...";
+
+      const savedUrl = (localStorage.getItem(PRICES_URL_KEY) || "").trim();
+      const candidates = [];
+      if (savedUrl) candidates.push(savedUrl);
+      candidates.push("./prices.json");
+      candidates.push("https://angelgeorgiev83.github.io/FixBuild/prices.json");
+      candidates.push("https://angelgeorgiev83.github.io/FixBuild-AI/prices.json");
+
+      let lastErr = "Файлът prices.json не е намерен онлайн";
+      for (const baseUrl of candidates) {
+        try {
+          const sep = baseUrl.includes("?") ? "&" : "?";
+          const res = await fetch(baseUrl + sep + "t=" + Date.now(), { cache: "no-store" });
+          if (res && res.ok) {
+            const fresh = await res.json();
+            if (fresh && Array.isArray(fresh.services) && Array.isArray(fresh.materials)) {
+              applyIncomingPricesJson(fresh, baseUrl);
+              return;
+            }
+          }
+        } catch (e) {
+          lastErr = e.message;
+        }
+      }
+
+      if (st) {
+        st.innerHTML = `<span style="color:var(--danger);">⚠️ Не е открит онлайн <code>prices.json</code> (${lastErr}). Качете <code>prices.json</code> в GitHub или използвайте бутона <strong>„⬆️ Импорт prices.json“</strong>.</span>`;
+      }
+      showToast("⚠️ Качи prices.json в GitHub или го зареди като файл.");
+    }
+
+    function restoreMobilePricesBackup() {
+      const raw = localStorage.getItem(PRICES_BACKUP_KEY);
+      if (!raw) {
+        showToast("Няма запазена предишна версия на цените.");
+        return;
+      }
+      if (!confirm("Възстановяване на предишната версия на ценовата листа?")) return;
+      try {
+        const b = JSON.parse(raw);
+        if (Array.isArray(b.laborCatalog)) appState.laborCatalog = b.laborCatalog;
+        if (Array.isArray(b.materialCatalog)) appState.materialCatalog = b.materialCatalog;
+        saveState();
+        renderPricesCatalog();
+        if (appState.currentQuoteId) {
+          renderEditorItems();
+          recalcAndRender();
+        }
+        showToast("↩️ Предишните цени са възстановени.");
+      } catch (e) {
+        showToast("❌ Грешка при възстановяване.");
+      }
     }
 
     // Boot
