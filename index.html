@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#133c2e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json?v=31" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=31" />
-  <link rel="apple-touch-icon" href="icon-192.png?v=31" />
-  <title>FixBuild Mobile v3.1 — Бързи Оферти (€)</title>
+  <link rel="manifest" href="manifest.json?v=32" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=32" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=32" />
+  <title>FixBuild Mobile v3.2 — Бързи Оферти (€)</title>
   <style>
     :root {
       --bg-dark: #133c2e;
@@ -155,6 +155,21 @@
     .btn:active { transform: scale(0.97); }
     .btn-block { width: 100%; }
     .btn-primary { background: var(--bg-dark); color: #fff; }
+    body.dark .btn-primary { background: #1e6b4f; color: #ffffff; border: 1px solid #34a87d; }
+    .btn-add-bright {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #062112;
+      border: 1px solid #4ade80;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(34, 197, 94, 0.28);
+    }
+    .btn-mat-bright {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1c1002;
+      border: 1px solid #fcd34d;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28);
+    }
     .btn-gold { background: var(--accent-gold); color: #132920; }
     .btn-outline { background: transparent; color: var(--text-main); border: 1.5px solid var(--border); }
     .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 1px solid var(--border); }
@@ -358,65 +373,48 @@
 
     .cat-card-added {
       border: 2px solid #1f9d55 !important;
-      background: rgba(31, 157, 85, 0.08) !important;
+      background: rgba(31, 157, 85, 0.10) !important;
     }
-    .qty-stepper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .qty-stepper { display: flex; align-items: center; gap: 6px; }
+    .qty-stepper button { width: 38px; height: 38px; padding: 0; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+    .qty-stepper input { text-align: center; font-weight: 800; padding: 7px 6px; height: 38px; min-width: 68px; }
+
+    .stage-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .stage-pill {
+      padding: 6px 4px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: var(--input-bg); color: var(--text-muted);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center;
     }
-    .qty-stepper button {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      font-size: 18px;
-      font-weight: 800;
-      flex-shrink: 0;
+    .stage-pill.done {
+      border-color: #22c55e; background: rgba(34, 197, 94, 0.18); color: #15803d;
     }
-    .qty-stepper input {
-      text-align: center;
-      font-weight: 800;
-      padding: 7px 6px;
-      height: 38px;
-      min-width: 68px;
+    body.dark .stage-pill.done { color: #86efac; }
+
+    .shop-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 6px;
+      border-bottom: 1px solid var(--border); cursor: pointer;
     }
+    .shop-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: #22c55e; flex-shrink: 0; }
+    .shop-item.checked { opacity: 0.55; text-decoration: line-through; }
+
+    .receipt-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 8px; padding: 4px 8px; font-size: 11.5px; margin: 4px 4px 0 0;
+    }
+    .receipt-thumb { width: 26px; height: 26px; object-fit: cover; border-radius: 5px; cursor: pointer; }
 
     @media print {
       @page { size: A4; margin: 12mm; }
       body {
-        background: #fff !important;
-        color: #111 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        background: #fff !important; color: #111 !important; padding: 0 !important; margin: 0 !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
       }
       body > * { display: none !important; }
-      #previewModal {
-        display: block !important;
-        position: static !important;
-        inset: auto !important;
-        background: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      #previewModal .modal-sheet {
-        max-width: none !important;
-        max-height: none !important;
-        overflow: visible !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #fff !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-      }
+      #previewModal { display: block !important; position: static !important; inset: auto !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+      #previewModal .modal-sheet { max-width: none !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; background: #fff !important; border-radius: 0 !important; box-shadow: none !important; }
       #previewModal .no-print { display: none !important; }
-      .doc-paper {
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-      }
+      .doc-paper { border: none !important; padding: 0 !important; margin: 0 !important; width: 100% !important; }
       .doc-table tr { page-break-inside: avoid; }
     }
   </style>
@@ -435,6 +433,7 @@
       </div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="cloudTopBtn" title="Облачна синхронизация" onclick="quickCloudSync()">☁️</button>
       <button class="icon-btn" id="themeBtn" title="Светла / Тъмна тема" onclick="toggleTheme()">🌙</button>
       <button class="icon-btn" title="Опресни (Рефреш)" onclick="location.reload()">🔄</button>
       <button class="btn btn-gold btn-sm" onclick="startNewQuote()">+ Нова</button>
@@ -610,7 +609,7 @@
       <div class="card">
         <div class="section-title">
           <span>3. Дейности — Труд (€)</span>
-          <button class="btn btn-primary btn-sm" onclick="openCatalogModal('labor')">+ Добави труд</button>
+          <button class="btn btn-add-bright btn-sm" onclick="openCatalogModal('labor')">+ Добави труд</button>
         </div>
         <div id="edLaborList"></div>
       </div>
@@ -621,7 +620,7 @@
           <span>4. Материали (€)</span>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-soft btn-sm" onclick="autoCalcMaterialsFromLabor()">🪄 По труда</button>
-            <button class="btn btn-primary btn-sm" onclick="openCatalogModal('material')">+ Материал</button>
+            <button class="btn btn-mat-bright btn-sm" onclick="openCatalogModal('material')">+ Материал</button>
           </div>
         </div>
         <div id="edMaterialList"></div>
@@ -707,7 +706,10 @@
 
         <div class="grid-2" style="margin-top:12px;">
           <button class="btn btn-gold" onclick="openPreviewModal()">👁️ Преглед / Viber</button>
-          <button class="btn btn-soft" style="color:#182620; background:#ebe6d8;" onclick="exportOfferForDesktop()">⬇️ За FixBuild (.json)</button>
+          <button class="btn btn-add-bright" onclick="openShoppingListModal()">🛒 Списък магазин</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-soft btn-sm btn-block" style="color:#182620; background:#ebe6d8;" onclick="exportOfferForDesktop()">⬇️ За компютърния FixBuild (.json)</button>
         </div>
         <div class="grid-3" style="margin-top:8px;">
           <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="saveCurrentQuoteExplicit()">💾 Запази</button>
@@ -720,9 +722,17 @@
     <!-- ==================== TAB 2: ОБЕКТИ (С ЛАМПИЧКИ) ==================== -->
     <section id="view-projects" class="view">
       <div class="card card-dark">
-        <div style="font-size:11.5px; color:#b8d1c7;">УПРАВЛЕНИЕ НА ОБЕКТИ</div>
-        <div id="projSummaryLine" style="font-size:17px; font-weight:800; color:var(--accent-gold); margin-top:4px;">0 обекта</div>
-        <div style="font-size:12px; color:#d6e6df; margin-top:3px;">Отмятай статуса с лампичките: 🟢 Активен • 🟡 Чакащ • 🔵 Завършен</div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <div style="font-size:11.5px; color:#b8d1c7;">ОСТАТЪК ЗА СЪБИРАНЕ (АКТ. + ЧАК.)</div>
+            <div id="projOwedTotal" style="font-size:24px; font-weight:800; color:var(--accent-gold); margin-top:2px;">0,00 €</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; color:#b8d1c7;">СЪБРАНО КАПАРО</div>
+            <div id="projCollectedTotal" style="font-size:15px; font-weight:800; color:#86efac; margin-top:2px;">0,00 €</div>
+          </div>
+        </div>
+        <div id="projSummaryLine" style="font-size:12.5px; color:#d6e6df; margin-top:6px;">0 обекта</div>
       </div>
 
       <div class="grid-4" style="margin-bottom:10px;">
@@ -804,6 +814,29 @@
         </div>
       </div>
 
+      <div class="card" style="border-color: var(--accent-gold);">
+        <div class="section-title">
+          <span>☁️ Облачна синхронизация (Телефон ↔ Лаптоп)</span>
+          <span class="badge badge-green">GitHub Облак</span>
+        </div>
+        <div class="muted" style="margin-bottom:8px;">
+          Безплатен частен облак с Вашия GitHub акаунт. Веднъж въведен, прехвърля офертите, обектите и цените (prices.json) с 1 клик без файлове.
+        </div>
+        <div class="field">
+          <label>GitHub Token (с право <code>gist</code>)</label>
+          <input type="password" id="cloudToken" placeholder="ghp_... или github_pat_..." oninput="saveCloudConfig()" />
+        </div>
+        <div class="field">
+          <label>Cloud ID (Gist ID — остави празно при първо качване, ще се създаде само)</label>
+          <input type="text" id="cloudGistId" placeholder="Автоматично при първо качване" oninput="saveCloudConfig()" />
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-add-bright btn-sm" onclick="pushToCloud()">☁️ Качи в облака</button>
+          <button class="btn btn-gold btn-sm" onclick="pullFromCloud()">⬇️ Изтегли от облака</button>
+        </div>
+        <div id="cloudStatusMsg" class="muted" style="margin-top:8px; font-weight:600;"></div>
+      </div>
+
       <div class="card">
         <div class="section-title">Пълен архив на приложението</div>
         <div class="grid-2">
@@ -872,6 +905,59 @@
         <div class="field"><label>Фира %</label><input type="number" id="cpWaste" value="10" step="1" /></div>
       </div>
       <button class="btn btn-primary btn-block" onclick="saveNewCustomPrice()">Запази позицията</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SHOPPING LIST -->
+  <div id="shoppingModal" class="modal-backdrop" onclick="if(event.target===this) closeShoppingModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:16px;">🛒 Списък за магазина</strong>
+        <button class="btn btn-soft btn-sm" onclick="closeShoppingModal()">✕ Затвори</button>
+      </div>
+      <div id="shoppingModalSub" class="muted" style="margin-bottom:8px;"></div>
+      <div id="shoppingListBody"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-gold btn-sm" style="flex:1;" onclick="copyShoppingForViber()">💜 Копирай за Viber</button>
+        <button class="btn btn-soft btn-sm" onclick="clearShoppingChecks()">↺ Изчисти отметки</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD RECEIPT EXPENSE (SYNCED TO FIXPROFIT) -->
+  <div id="expenseModal" class="modal-backdrop" onclick="if(event.target===this) closeExpenseModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="font-size:16px;">📷 Снимай разход / фактура</strong>
+        <button class="btn btn-soft btn-sm" onclick="closeExpenseModal()">✕ Затвори</button>
+      </div>
+      <div id="expProjTitle" class="badge badge-green" style="margin-bottom:10px;">Обект</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Сума (€) *</label>
+          <input type="number" id="expAmount" step="0.01" min="0" placeholder="напр. 85.50" />
+        </div>
+        <div class="field">
+          <label>Категория</label>
+          <select id="expCat">
+            <option value="Материали">Материали</option>
+            <option value="Консумативи">Консумативи</option>
+            <option value="Гориво / Транспорт">Гориво / Транспорт</option>
+            <option value="Инструменти">Инструменти</option>
+            <option value="Друго">Друго</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Описание / Магазин</label>
+        <input type="text" id="expDesc" placeholder="напр. Практикер — лепило и шкурки" />
+      </div>
+      <div class="field">
+        <label>Снимка на фактура / касов бон (камера или галерия)</label>
+        <input type="file" id="expPhotoInput" accept="image/*" capture="environment" onchange="previewReceiptPhoto(event)" />
+        <img id="expPhotoPreview" style="display:none; max-width:100%; max-height:180px; border-radius:10px; margin-top:8px; border:1px solid var(--border);" />
+      </div>
+      <button class="btn btn-add-bright btn-block" onclick="saveReceiptExpense()">💾 Запази в обекта и във FixProfit</button>
     </div>
   </div>
 
@@ -4484,6 +4570,7 @@
       currentQuoteId: null,
       activeRoomIdx: 0,
       modalCatalogType: "labor",
+      cloud: { token: "", gistId: "", lastSync: "" },
       quoteFilter: "active", // active | archive
       projFilter: "all" // all | active | waiting | done
     };
@@ -4538,22 +4625,21 @@
           const parsed = JSON.parse(raw);
           if (parsed.theme) appState.theme = parsed.theme;
           if (parsed.firm) appState.firm = { ...appState.firm, ...parsed.firm };
+          if (parsed.cloud) appState.cloud = { ...appState.cloud, ...parsed.cloud };
           if (Array.isArray(parsed.quotes)) {
             const mergeDupes = (arr) => {
               const map = new Map();
               (arr || []).forEach(it => {
                 const key = (it.refId && it.refId !== "CUSTOM") ? it.refId : it.name;
-                if (map.has(key)) {
-                  map.get(key).qty = +(Number(map.get(key).qty || 0) + Number(it.qty || 0)).toFixed(2);
-                } else {
-                  map.set(key, { ...it });
-                }
+                if (map.has(key)) map.get(key).qty = +(Number(map.get(key).qty || 0) + Number(it.qty || 0)).toFixed(2);
+                else map.set(key, { ...it });
               });
               return Array.from(map.values());
             };
             appState.quotes = parsed.quotes.map(q => ({
               ...q,
               archived: !!q.archived,
+              shoppingChecked: q.shoppingChecked || {},
               rooms: (q.rooms || []).map(normalizeRoom),
               laborItems: mergeDupes(q.laborItems),
               materialItems: mergeDupes(q.materialItems),
@@ -4561,7 +4647,12 @@
             }));
           }
           if (Array.isArray(parsed.projects)) {
-            appState.projects = parsed.projects.map(p => ({ ...p, status: p.status || "active" }));
+            appState.projects = parsed.projects.map(p => ({
+              ...p,
+              status: p.status || "active",
+              stages: p.stages || { deposit: false, mid: false, final: false },
+              receipts: Array.isArray(p.receipts) ? p.receipts : []
+            }));
           }
           if (parsed.catalogVersion === CATALOG_VERSION && Array.isArray(parsed.laborCatalog) && parsed.laborCatalog.length >= 90) {
             appState.laborCatalog = parsed.laborCatalog;
@@ -4603,6 +4694,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         catalogVersion: CATALOG_VERSION,
         theme: appState.theme,
+        cloud: appState.cloud,
         firm: appState.firm,
         laborCatalog: appState.laborCatalog,
         materialCatalog: appState.materialCatalog,
@@ -4633,7 +4725,7 @@
       if (tab === "quotes") renderQuotesList();
       if (tab === "projects") renderProjectsList();
       if (tab === "prices") renderPricesCatalog();
-      if (tab === "firm") loadFirmInputs();
+      if (tab === "firm") { loadFirmInputs(); loadCloudInputs(); }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -5410,9 +5502,7 @@
       const filtered = list.filter(item => (cat === "ALL" || item.cat === cat) && (!search || item.name.toLowerCase().includes(search)));
       document.getElementById("catModalList").innerHTML = filtered.map(item => {
         const sug = type === "labor" ? getSuggestedQty(item.areaHint, r) : 1;
-        const existingIdx = targetList.findIndex(x => x.refId === item.id);
-        const existing = existingIdx >= 0 ? targetList[existingIdx] : null;
-
+        const existing = targetList.find(x => x.refId === item.id);
         if (existing) {
           return `
             <div class="card cat-card-added" style="padding:11px; margin-bottom:9px;">
@@ -5424,13 +5514,12 @@
               <div class="qty-stepper">
                 <button class="btn btn-soft" onclick="stepCatalogItem('${type}', '${item.id}', -1)">−</button>
                 <input type="number" step="0.5" min="0" value="${existing.qty}" onchange="setCatalogItemQty('${type}', '${item.id}', this.value)" />
-                <button class="btn btn-primary" onclick="stepCatalogItem('${type}', '${item.id}', 1)">+</button>
+                <button class="btn btn-add-bright" onclick="stepCatalogItem('${type}', '${item.id}', 1)">+</button>
                 <button class="btn btn-danger" title="Премахни" onclick="removeCatalogItemByRef('${type}', '${item.id}')">🗑️</button>
               </div>
             </div>
           `;
         }
-
         return `
           <div class="card" style="padding:11px; margin-bottom:9px;">
             <div style="font-weight:700; font-size:13.5px;">${item.name}</div>
@@ -5438,7 +5527,7 @@
             <div style="display:flex; gap:8px; align-items:center;">
               <input type="number" id="catQty_${item.id}" step="0.5" min="0.1" value="${sug}" style="width:92px; text-align:center; font-weight:700; padding:8px 6px;" />
               <span class="muted" style="font-weight:700; min-width:34px;">${item.unit}</span>
-              <button class="btn btn-primary btn-sm" style="flex:1; height:40px;" onclick="addItemFromCatalog('${type}', '${item.id}')">➕ Добави</button>
+              <button class="btn ${type==='labor'?'btn-add-bright':'btn-mat-bright'} btn-sm" style="flex:1; height:40px;" onclick="addItemFromCatalog('${type}', '${item.id}')">➕ Добави</button>
             </div>
           </div>
         `;
@@ -5452,67 +5541,39 @@
       const catalog = type === "labor" ? appState.laborCatalog : appState.materialCatalog;
       const item = catalog.find(x => x.id === id);
       if (!item) return;
-
       const qtyInput = document.getElementById("catQty_" + id);
       const qty = Math.max(0.1, Number(qtyInput ? qtyInput.value : 1) || 1);
-
       const existing = targetList.find(x => x.refId === id);
-      if (existing) {
-        existing.qty = +(Number(existing.qty) + qty).toFixed(2);
-      } else if (type === "labor") {
-        q.laborItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, basePrice: item.price });
-      } else {
-        q.materialItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, wastePct: item.wastePct || 0, unitPrice: item.price });
-      }
-      renderEditorItems();
-      recalcAndRender();
-      renderModalCatalogItems();
-      saveState();
+      if (existing) existing.qty = +(Number(existing.qty) + qty).toFixed(2);
+      else if (type === "labor") q.laborItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, basePrice: item.price });
+      else q.materialItems.push({ uid: uid(), refId: item.id, cat: item.cat, name: item.name, unit: item.unit, qty, wastePct: item.wastePct || 0, unitPrice: item.price });
+      renderEditorItems(); recalcAndRender(); renderModalCatalogItems(); saveState();
       showToast(`✅ Добавено: ${qty} ${item.unit}`);
     }
 
     function stepCatalogItem(type, id, delta) {
-      const q = getCurrentQuote();
-      if (!q) return;
-      const targetList = type === "labor" ? q.laborItems : q.materialItems;
-      const idx = targetList.findIndex(x => x.refId === id);
-      if (idx < 0) return;
-      const next = +(Number(targetList[idx].qty || 0) + delta).toFixed(2);
-      if (next <= 0) {
-        targetList.splice(idx, 1);
-      } else {
-        targetList[idx].qty = next;
-      }
-      renderEditorItems();
-      recalcAndRender();
-      renderModalCatalogItems();
-      saveState();
+      const q = getCurrentQuote(); if (!q) return;
+      const list = type === "labor" ? q.laborItems : q.materialItems;
+      const idx = list.findIndex(x => x.refId === id); if (idx < 0) return;
+      const next = +(Number(list[idx].qty || 0) + delta).toFixed(2);
+      if (next <= 0) list.splice(idx, 1); else list[idx].qty = next;
+      renderEditorItems(); recalcAndRender(); renderModalCatalogItems(); saveState();
     }
 
     function setCatalogItemQty(type, id, val) {
-      const q = getCurrentQuote();
-      if (!q) return;
-      const targetList = type === "labor" ? q.laborItems : q.materialItems;
-      const idx = targetList.findIndex(x => x.refId === id);
-      if (idx < 0) return;
+      const q = getCurrentQuote(); if (!q) return;
+      const list = type === "labor" ? q.laborItems : q.materialItems;
+      const idx = list.findIndex(x => x.refId === id); if (idx < 0) return;
       const next = Number(val) || 0;
-      if (next <= 0) targetList.splice(idx, 1);
-      else targetList[idx].qty = next;
-      renderEditorItems();
-      recalcAndRender();
-      renderModalCatalogItems();
-      saveState();
+      if (next <= 0) list.splice(idx, 1); else list[idx].qty = next;
+      renderEditorItems(); recalcAndRender(); renderModalCatalogItems(); saveState();
     }
 
     function removeCatalogItemByRef(type, id) {
-      const q = getCurrentQuote();
-      if (!q) return;
+      const q = getCurrentQuote(); if (!q) return;
       if (type === "labor") q.laborItems = q.laborItems.filter(x => x.refId !== id);
       else q.materialItems = q.materialItems.filter(x => x.refId !== id);
-      renderEditorItems();
-      recalcAndRender();
-      renderModalCatalogItems();
-      saveState();
+      renderEditorItems(); recalcAndRender(); renderModalCatalogItems(); saveState();
       showToast("🗑️ Премахнато от офертата");
     }
 
@@ -5623,7 +5684,7 @@
         app: "FixBuild", version: "4.8.2", sourceApp: "FixBuild-Mobile-v3", exportedAt: new Date().toISOString(),
         state: {
           clientName: q.clientName||"", clientPhone: q.clientPhone||"", clientAddress: q.clientAddress||"",
-          offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3.1",
+          offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3.2",
           rooms: desktopRooms,
           hidden: { unforeseenOn: !!h.unforeseenOn, unforeseenPct: Number(h.unforeseenPct)||0, generalOn: !!h.orgOn, generalEur: Number(h.orgEur)||0, fuelOn: !!h.transportOn, fuelEur: Number(h.transportEur)||0, companyOn: !!h.overheadOn, companyMode: "manual", companyDays: Number(q.workDays)||5, companyMonths: 1, companyEur: Number(h.overheadEur)||0, companySyncCtr: false },
           opts: { weekendOn: false, weekendPct: 25, discountOn: (Number(q.discountPct)||0)>0, discountPct: Number(q.discountPct)||0, vatOn: false, prelimOn: false }
@@ -5771,10 +5832,41 @@
       renderProjectsList();
     }
 
+    function removeProjectFromTab(idx) {
+      const p = appState.projects[idx];
+      if (!p) return;
+      if (!confirm(`Премахване на „${p.clientName}“ от таб Обекти?\n\n(Самата оферта остава запазена в таб Оферти.)`)) return;
+      appState.projects.splice(idx, 1);
+      saveState();
+      renderProjectsList();
+      showToast("✕ Премахнато от Обекти (офертата е запазена).");
+    }
+
+    function toggleProjectStage(idx, stageKey) {
+      const p = appState.projects[idx];
+      if (!p) return;
+      if (!p.stages) p.stages = { deposit: false, mid: false, final: false };
+      p.stages[stageKey] = !p.stages[stageKey];
+      if (p.stages.final) p.status = "done";
+      saveState();
+      renderProjectsList();
+    }
+
     function renderProjectsList() {
       const cntA = appState.projects.filter(p => (p.status || "active") === "active").length;
       const cntW = appState.projects.filter(p => p.status === "waiting").length;
       const cntD = appState.projects.filter(p => p.status === "done").length;
+
+      let totalOwed = 0, totalCollected = 0;
+      appState.projects.forEach(p => {
+        const st = p.status || "active";
+        const agreed = Number(p.agreedTotal) || 0;
+        const paid = Number(p.advancePaid) || 0;
+        totalCollected += paid;
+        if (st !== "done") totalOwed += Math.max(0, agreed - paid);
+      });
+      document.getElementById("projOwedTotal").textContent = fmtEur(totalOwed);
+      document.getElementById("projCollectedTotal").textContent = fmtEur(totalCollected);
       document.getElementById("projSummaryLine").textContent = `🟢 ${cntA} Активни • 🟡 ${cntW} Чакащи • 🔵 ${cntD} Завършени`;
 
       const filtered = appState.projects
@@ -5789,16 +5881,32 @@
 
       container.innerHTML = filtered.map(({ p, idx }) => {
         const st = p.status || "active";
-        const rem = (Number(p.agreedTotal) || 0) - (Number(p.advancePaid) || 0);
+        const stages = p.stages || { deposit: false, mid: false, final: false };
+        const rem = Math.max(0, (Number(p.agreedTotal) || 0) - (Number(p.advancePaid) || 0));
         const net = (Number(p.agreedTotal) || 0) - (Number(p.siteExpenses) || 0);
+        const receiptsHtml = (p.receipts && p.receipts.length) ? `
+          <div style="margin-top:8px; padding-top:6px; border-top:1px dashed var(--border);">
+            <div class="muted" style="font-size:11px; margin-bottom:2px;">Прикачени фактури/разходи (${p.receipts.length}):</div>
+            <div>${p.receipts.map(rc => `
+              <span class="receipt-chip">
+                ${rc.photo ? `<img src="${rc.photo}" class="receipt-thumb" onclick="window.open('${rc.photo}','_blank')" />` : '🧾'}
+                <span>${rc.desc || rc.cat}: <strong>${fmtEur(rc.amount)}</strong></span>
+              </span>
+            `).join("")}</div>
+          </div>
+        ` : "";
+
         return `
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
               <div>
                 <div style="font-weight:800; font-size:15px;">🏠 ${p.clientName}</div>
                 <div class="muted" style="font-size:12px;">№ ${p.offerNumber} • ${p.address}</div>
               </div>
-              <button class="btn btn-soft btn-sm" onclick="openQuoteEditor('${p.quoteId}')">Оферта →</button>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <button class="btn btn-soft btn-sm" onclick="openQuoteEditor('${p.quoteId}')">Оферта →</button>
+                <button class="btn btn-danger btn-sm" style="padding:6px 9px;" title="Махни само от Обекти" onclick="removeProjectFromTab(${idx})">✕</button>
+              </div>
             </div>
 
             <div class="lamp-group">
@@ -5807,13 +5915,27 @@
               <button class="lamp-btn ${st==='done'?'active-blue':''}" onclick="setProjectStatus(${idx}, 'done')"><span class="lamp-dot"></span>Завършен</button>
             </div>
 
+            <div class="stage-row">
+              <button class="stage-pill ${stages.deposit?'done':''}" onclick="toggleProjectStage(${idx}, 'deposit')">${stages.deposit?'✅':'⬜'} Капаро</button>
+              <button class="stage-pill ${stages.mid?'done':''}" onclick="toggleProjectStage(${idx}, 'mid')">${stages.mid?'✅':'⬜'} Междинно</button>
+              <button class="stage-pill ${stages.final?'done':''}" onclick="toggleProjectStage(${idx}, 'final')">${stages.final?'✅':'⬜'} Финал</button>
+            </div>
+
             <div class="grid-3" style="margin-top:10px;">
               <div class="field" style="margin-bottom:0;"><label>Договорено (€)</label><input type="number" value="${p.agreedTotal}" step="10" oninput="updateProjectField(${idx}, 'agreedTotal', this.value)" /></div>
-              <div class="field" style="margin-bottom:0;"><label>Капаро (€)</label><input type="number" value="${p.advancePaid}" step="10" oninput="updateProjectField(${idx}, 'advancePaid', this.value)" /></div>
+              <div class="field" style="margin-bottom:0;"><label>Получено (€)</label><input type="number" value="${p.advancePaid}" step="10" oninput="updateProjectField(${idx}, 'advancePaid', this.value)" /></div>
               <div class="field" style="margin-bottom:0;"><label>Разходи (€)</label><input type="number" value="${p.siteExpenses}" step="10" oninput="updateProjectField(${idx}, 'siteExpenses', this.value)" /></div>
             </div>
+
+            <div class="grid-2" style="margin-top:9px;">
+              <button class="btn btn-add-bright btn-sm" onclick="openExpenseModal(${idx})">📷 Снимай разход</button>
+              <button class="btn btn-soft btn-sm" onclick="openShoppingListModal('${p.quoteId}')">🛒 Списък магазин</button>
+            </div>
+
+            ${receiptsHtml}
+
             <div style="display:flex; justify-content:space-between; margin-top:9px; padding-top:8px; border-top:1px solid var(--border); font-size:12.5px;">
-              <span>Остатък: <strong>${fmtEur(rem)}</strong></span>
+              <span>Остатък: <strong style="color:var(--accent-gold);">${fmtEur(rem)}</strong></span>
               <span>Чисто: <strong>${fmtEur(net)}</strong></span>
             </div>
           </div>
@@ -5974,10 +6096,279 @@
       showToast("🔄 Ценовата листа е възстановена.");
     }
 
+    // ==================== POINT 4A: SHOPPING LIST ====================
+    let _shopQuoteId = null;
+    function openShoppingListModal(quoteId) {
+      _shopQuoteId = quoteId || appState.currentQuoteId;
+      const q = appState.quotes.find(x => x.id === _shopQuoteId);
+      if (!q) { showToast("Няма избрана оферта."); return; }
+      if (!q.shoppingChecked) q.shoppingChecked = {};
+      renderShoppingModal(q);
+      document.getElementById("shoppingModal").classList.add("open");
+    }
+    function closeShoppingModal() { document.getElementById("shoppingModal").classList.remove("open"); }
+    function renderShoppingModal(q) {
+      const mats = q.materialItems || [];
+      const sub = document.getElementById("shoppingModalSub");
+      const body = document.getElementById("shoppingListBody");
+      if (!mats.length) {
+        sub.textContent = "Няма добавени материали в тази оферта.";
+        body.innerHTML = `<div class="muted" style="padding:12px 0;">Включи „Труд + Материали“ и натисни „🪄 По труда“ или „+ Материал“.</div>`;
+        return;
+      }
+      const checkedCount = mats.filter(m => q.shoppingChecked[m.uid]).length;
+      const total = mats.reduce((s, m) => s + (Number(m.qty)||0)*(Number(m.unitPrice)||0), 0);
+      sub.textContent = `${q.clientName || q.offerNumber} • Натоварени: ${checkedCount}/${mats.length} • Прогноза: ${fmtEur(total)}`;
+      body.innerHTML = mats.map(m => {
+        const chk = !!q.shoppingChecked[m.uid];
+        return `
+          <label class="shop-item ${chk?'checked':''}">
+            <input type="checkbox" ${chk?'checked':''} onchange="toggleShopItem('${m.uid}', this.checked)" />
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:13px;">${m.name}</div>
+              <div class="muted" style="font-size:11.5px;">${m.qty} ${m.unit} × ${fmtEur(m.unitPrice)} = ${fmtEur((Number(m.qty)||0)*(Number(m.unitPrice)||0))}</div>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+    function toggleShopItem(itemUid, isChecked) {
+      const q = appState.quotes.find(x => x.id === _shopQuoteId); if (!q) return;
+      if (!q.shoppingChecked) q.shoppingChecked = {};
+      q.shoppingChecked[itemUid] = isChecked;
+      saveState(); renderShoppingModal(q);
+    }
+    function clearShoppingChecks() {
+      const q = appState.quotes.find(x => x.id === _shopQuoteId); if (!q) return;
+      q.shoppingChecked = {};
+      saveState(); renderShoppingModal(q);
+    }
+    function copyShoppingForViber() {
+      const q = appState.quotes.find(x => x.id === _shopQuoteId); if (!q) return;
+      const mats = q.materialItems || [];
+      if (!mats.length) { showToast("Няма материали."); return; }
+      const lines = [`🛒 *СПИСЪК ЗА МАГАЗИНА* (${q.clientName || q.offerNumber})`, ``];
+      let total = 0;
+      mats.forEach((m, i) => {
+        const sum = (Number(m.qty)||0)*(Number(m.unitPrice)||0); total += sum;
+        lines.push(`${q.shoppingChecked?.[m.uid] ? '✅' : '⬜'} ${i+1}. ${m.name} — *${m.qty} ${m.unit}* (${fmtEur(sum)})`);
+      });
+      lines.push(``, `💶 Прогнозно общо: *${fmtEur(total)}*`);
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("💜 Списъкът е копиран за Viber!"));
+    }
+
+    // ==================== POINT 4B: RECEIPT PHOTO -> OBJECT & FIXPROFIT ====================
+    let _expProjIdx = null;
+    let _expPhotoDataUrl = "";
+    function openExpenseModal(projIdx) {
+      _expProjIdx = projIdx;
+      _expPhotoDataUrl = "";
+      const p = appState.projects[projIdx]; if (!p) return;
+      document.getElementById("expProjTitle").textContent = `🏠 ${p.clientName} (${p.offerNumber})`;
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expDesc").value = "";
+      document.getElementById("expPhotoInput").value = "";
+      const img = document.getElementById("expPhotoPreview");
+      img.src = ""; img.style.display = "none";
+      document.getElementById("expenseModal").classList.add("open");
+    }
+    function closeExpenseModal() { document.getElementById("expenseModal").classList.remove("open"); }
+
+    function previewReceiptPhoto(event) {
+      const file = event.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          _expPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const prev = document.getElementById("expPhotoPreview");
+          prev.src = _expPhotoDataUrl; prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncExpenseToFixProfit(proj, receipt) {
+      try {
+        const raw = localStorage.getItem("fixprofit_data_v1");
+        if (!raw) return false;
+        const fp = JSON.parse(raw);
+        if (!fp || typeof fp !== "object") return false;
+        if (!Array.isArray(fp.projects)) fp.projects = [];
+        let fpProj = fp.projects.find(x => (x.offerNumber && x.offerNumber === proj.offerNumber) || (x.name && x.name === proj.clientName));
+        if (!fpProj) {
+          fpProj = {
+            id: "fp_mob_" + Date.now(),
+            name: proj.clientName,
+            address: proj.address || "гр. Пловдив",
+            offerNumber: proj.offerNumber,
+            agreed: Number(proj.agreedTotal) || 0,
+            status: "active",
+            payments: [],
+            expenses: []
+          };
+          fp.projects.unshift(fpProj);
+        }
+        if (!Array.isArray(fpProj.expenses)) fpProj.expenses = [];
+        fpProj.expenses.unshift({
+          id: "exp_" + Date.now(),
+          date: receipt.date,
+          cat: receipt.cat,
+          desc: receipt.desc || "Разход от FixBuild Mobile",
+          amount: receipt.amount,
+          photo: receipt.photo || ""
+        });
+        localStorage.setItem("fixprofit_data_v1", JSON.stringify(fp));
+        return true;
+      } catch (e) { console.error(e); return false; }
+    }
+
+    function saveReceiptExpense() {
+      const p = appState.projects[_expProjIdx]; if (!p) return;
+      const amount = Number(document.getElementById("expAmount").value) || 0;
+      const cat = document.getElementById("expCat").value;
+      const desc = document.getElementById("expDesc").value.trim() || cat;
+      if (amount <= 0) { showToast("Въведи сума в €."); return; }
+      const receipt = { id: uid(), date: new Date().toISOString().slice(0, 10), cat, desc, amount, photo: _expPhotoDataUrl };
+      if (!Array.isArray(p.receipts)) p.receipts = [];
+      p.receipts.unshift(receipt);
+      p.siteExpenses = +((Number(p.siteExpenses) || 0) + amount).toFixed(2);
+      const syncedFP = syncExpenseToFixProfit(p, receipt);
+      saveState();
+      closeExpenseModal();
+      renderProjectsList();
+      showToast(syncedFP ? "✅ Записано в обекта + прехвърлено във FixProfit!" : "✅ Разходът е записан в обекта!");
+    }
+
+    // ==================== CLOUD SYNC (GITHUB PRIVATE GIST) ====================
+    function loadCloudInputs() {
+      const t = document.getElementById("cloudToken");
+      const g = document.getElementById("cloudGistId");
+      const s = document.getElementById("cloudStatusMsg");
+      if (t) t.value = appState.cloud?.token || "";
+      if (g) g.value = appState.cloud?.gistId || "";
+      if (s && appState.cloud?.lastSync) s.textContent = "Последна синхронизация: " + appState.cloud.lastSync;
+    }
+
+    function saveCloudConfig() {
+      appState.cloud = {
+        ...appState.cloud,
+        token: (document.getElementById("cloudToken")?.value || "").trim(),
+        gistId: (document.getElementById("cloudGistId")?.value || "").trim()
+      };
+      saveState();
+    }
+
+    async function pushToCloud() {
+      const token = (appState.cloud?.token || "").trim();
+      if (!token) { showToast("⚠️ Въведи GitHub Token в таб Фирма → Облак."); switchTab("firm"); return; }
+      const statusEl = document.getElementById("cloudStatusMsg");
+      if (statusEl) statusEl.textContent = "⏳ Качване в облака...";
+      try {
+        const pricesPayload = {
+          app: "FixBuild-Prices",
+          version: CATALOG_VERSION,
+          updated: new Date().toISOString().slice(0, 10),
+          services: appState.laborCatalog,
+          materials: appState.materialCatalog,
+          laborCatalog: appState.laborCatalog,
+          materialCatalog: appState.materialCatalog
+        };
+        const mobilePayload = {
+          app: "FixBuild-Mobile-Cloud",
+          version: "3.2",
+          updatedAt: new Date().toISOString(),
+          firm: appState.firm,
+          quotes: appState.quotes,
+          projects: appState.projects
+        };
+        const body = {
+          description: "FixBuild Cloud Sync (Mobile + PC)",
+          public: false,
+          files: {
+            "prices.json": { content: JSON.stringify(pricesPayload, null, 2) },
+            "fixbuild_mobile_cloud.json": { content: JSON.stringify(mobilePayload, null, 2) }
+          }
+        };
+        const gistId = (appState.cloud?.gistId || "").trim();
+        const url = gistId ? `https://api.github.com/gists/${encodeURIComponent(gistId)}` : "https://api.github.com/gists";
+        const method = gistId ? "PATCH" : "POST";
+        const res = await fetch(url, {
+          method,
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        appState.cloud.gistId = data.id;
+        appState.cloud.lastSync = new Date().toLocaleString("bg-BG") + " (Качено)";
+        saveState();
+        loadCloudInputs();
+        showToast("☁️ Успешно качено в облака!");
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "❌ Грешка при качване: " + e.message;
+        showToast("❌ Грешка с облака: " + e.message);
+      }
+    }
+
+    async function pullFromCloud() {
+      const token = (appState.cloud?.token || "").trim();
+      const gistId = (appState.cloud?.gistId || "").trim();
+      if (!token || !gistId) { showToast("⚠️ Въведи Token и Cloud ID в таб Фирма."); switchTab("firm"); return; }
+      const statusEl = document.getElementById("cloudStatusMsg");
+      if (statusEl) statusEl.textContent = "⏳ Изтегляне от облака...";
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const files = data.files || {};
+        if (files["prices.json"]?.content) {
+          const pr = JSON.parse(files["prices.json"].content);
+          const lList = pr.laborCatalog || pr.services;
+          const mList = pr.materialCatalog || pr.materials;
+          if (Array.isArray(lList)) appState.laborCatalog = lList;
+          if (Array.isArray(mList)) appState.materialCatalog = mList;
+        }
+        if (files["fixbuild_mobile_cloud.json"]?.content) {
+          const mob = JSON.parse(files["fixbuild_mobile_cloud.json"].content);
+          if (mob.firm) appState.firm = { ...appState.firm, ...mob.firm };
+          if (Array.isArray(mob.quotes)) appState.quotes = mob.quotes;
+          if (Array.isArray(mob.projects)) appState.projects = mob.projects;
+        }
+        appState.cloud.lastSync = new Date().toLocaleString("bg-BG") + " (Изтеглено)";
+        saveState();
+        loadFirmInputs(); saveFirmSettings(); loadCloudInputs(); renderQuotesList();
+        showToast("☁️ Данните и цените са изтеглени от облака!");
+      } catch (e) {
+        if (statusEl) statusEl.textContent = "❌ Грешка при изтегляне: " + e.message;
+        showToast("❌ Грешка с облака: " + e.message);
+      }
+    }
+
+    function quickCloudSync() {
+      if (!appState.cloud?.token) {
+        switchTab("firm");
+        showToast("☁️ Въведи GitHub Token веднъж, за да пуснеш облака.");
+      } else {
+        pushToCloud();
+      }
+    }
+
     // Boot
     loadState();
     applyTheme();
     loadFirmInputs();
+    loadCloudInputs();
     saveFirmSettings();
     renderQuotesList();
   </script>
