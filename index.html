@@ -6,10 +6,10 @@
  <meta name="theme-color" content="#133c2e" />
  <meta name="apple-mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
- <link rel="manifest" href="manifest.json?v=33" />
- <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=33" />
- <link rel="apple-touch-icon" href="icon-192.png?v=33" />
- <title>FixBuild Mobile v3.3 — Бързи Оферти (€)</title>
+ <link rel="manifest" href="manifest.json?v=34" />
+ <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=34" />
+ <link rel="apple-touch-icon" href="icon-192.png?v=34" />
+ <title>FixBuild Mobile v3.4 — Бързи Оферти (€)</title>
  <style>
  :root {
  --bg-dark: #133c2e;
@@ -403,20 +403,30 @@
  border-radius: 8px; padding: 4px 8px; font-size: 11.5px; margin: 4px 4px 0 0;
  }
  .receipt-thumb { width: 26px; height: 26px; object-fit: cover; border-radius: 5px; cursor: pointer; }
- .star-btn {
- background: none; border: none; font-size: 19px; cursor: pointer;
- padding: 2px 5px; line-height: 1; flex-shrink: 0;
- }
- .fav-toggle-btn { white-space: nowrap; }
- .fav-toggle-btn.active {
- background: var(--accent-gold) !important; color: #132920 !important;
- border-color: var(--accent-gold) !important; font-weight: 800;
- }
- .quick-action-link {
- display: inline-flex; align-items: center; justify-content: center;
- width: 34px; height: 34px; border-radius: 9px; text-decoration: none;
- background: var(--bg-soft); border: 1px solid var(--border); font-size: 15px;
- }
+    .star-btn {
+      background: none; border: none; font-size: 19px; cursor: pointer;
+      padding: 2px 5px; line-height: 1; flex-shrink: 0;
+    }
+    .fav-toggle-btn { white-space: nowrap; }
+    .fav-toggle-btn.active {
+      background: var(--accent-gold) !important; color: #132920 !important;
+      border-color: var(--accent-gold) !important; font-weight: 800;
+    }
+    .quick-action-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 9px; text-decoration: none;
+      background: var(--bg-soft); border: 1px solid var(--border); font-size: 15px;
+    }
+    .quick-pkg-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .pkg-chip {
+      white-space: nowrap; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .pkg-chip:active { transform: scale(0.96); }
 
  @media print {
  @page { size: A4; margin: 12mm; }
@@ -625,6 +635,14 @@
  <span>3. Дейности — Труд (€)</span>
  <button class="btn btn-add-bright btn-sm" onclick="openCatalogModal('labor')">+ Добави труд</button>
  </div>
+ <div class="muted" style="font-size:11.5px; margin-bottom:5px;">⚡ Бърз пакет с 1 клик (авто-квадратура от активната стая):</div>
+ <div class="quick-pkg-bar">
+ <button type="button" class="pkg-chip" onclick="applyQuickPackage('refresh')">🎨 Освежаване</button>
+ <button type="button" class="pkg-chip" onclick="applyQuickPackage('plaster_paint')">🧱 Шпакловка + Боя</button>
+ <button type="button" class="pkg-chip" onclick="applyQuickPackage('gk_ceiling')">⬜ Таван ГК</button>
+ <button type="button" class="pkg-chip" onclick="applyQuickPackage('bath')">🛁 Баня (плочки)</button>
+ <button type="button" class="pkg-chip" onclick="applyQuickPackage('laminate')">🪵 Ламинат + Первази</button>
+ </div>
  <div id="edLaborList"></div>
  </div>
 
@@ -723,7 +741,10 @@
  <button class="btn btn-add-bright" onclick="openShoppingListModal()">🛒 Списък магазин</button>
  </div>
  <div style="margin-top:8px;">
- <button class="btn btn-soft btn-sm btn-block" style="color:#182620; background:#ebe6d8;" onclick="exportOfferForDesktop()">⬇️ За компютърния FixBuild (.json)</button>
+ <div class="grid-2">
+ <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="duplicateQuote(appState.currentQuoteId)">📋 Дублирай (Вариант Б)</button>
+ <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="exportOfferForDesktop()">⬇️ За PC (.json)</button>
+ </div>
  </div>
  <div class="grid-3" style="margin-top:8px;">
  <button class="btn btn-soft btn-sm" style="color:#182620; background:#ebe6d8;" onclick="saveCurrentQuoteExplicit()">💾 Запази</button>
@@ -5748,7 +5769,7 @@
  app: "FixBuild", version: "4.8.2", sourceApp: "FixBuild-Mobile-v3", exportedAt: new Date().toISOString(),
  state: {
  clientName: q.clientName||"", clientPhone: q.clientPhone||"", clientAddress: q.clientAddress||"",
- offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3.3",
+ offerNumber: q.offerNumber||"", offerValidity: Number(q.validDays)||15, offerNote: "От FixBuild Mobile v3.4",
  rooms: desktopRooms,
  hidden: { unforeseenOn: !!h.unforeseenOn, unforeseenPct: Number(h.unforeseenPct)||0, generalOn: !!h.orgOn, generalEur: Number(h.orgEur)||0, fuelOn: !!h.transportOn, fuelEur: Number(h.transportEur)||0, companyOn: !!h.overheadOn, companyMode: "manual", companyDays: Number(q.workDays)||5, companyMonths: 1, companyEur: Number(h.overheadEur)||0, companySyncCtr: false },
  opts: { weekendOn: false, weekendPct: 25, discountOn: (Number(q.discountPct)||0)>0, discountPct: Number(q.discountPct)||0, vatOn: false, prelimOn: false }
@@ -5847,6 +5868,7 @@
  <div style="display:flex; gap:6px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); flex-wrap:wrap;">
  <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openQuoteEditor('${q.id}')">✏️ Редактирай</button>
  <button class="btn btn-soft btn-sm" onclick="openPreviewModal('${q.id}')">👁️ Преглед</button>
+ <button class="btn btn-soft btn-sm" onclick="duplicateQuote('${q.id}')" title="Копирай като Вариант Б">📋 Вар. Б</button>
  <button class="btn btn-soft btn-sm" onclick="toggleArchiveQuote('${q.id}')">${q.archived ? '↩️ Върни' : '🗄️ Архив'}</button>
  <button class="btn btn-danger btn-sm" onclick="deleteQuoteById('${q.id}')">🗑️</button>
  </div>
@@ -5869,6 +5891,103 @@
  saveState();
  showToast("✅ Офертата е добавена в „Обекти“!");
  switchTab("projects");
+ }
+
+ function duplicateQuote(quoteId) {
+ const src = appState.quotes.find(q => q.id === quoteId);
+ if (!src) return;
+ if (appState.quotes.length >= MAX_QUOTES) {
+ showToast("⚠️ Достигнат е лимитът от 100 оферти.");
+ return;
+ }
+ const copy = JSON.parse(JSON.stringify(src));
+ copy.id = uid();
+ copy.date = new Date().toISOString().slice(0, 10);
+ copy.status = "pending";
+ copy.archived = false;
+ copy.offerNumber = "2027-" + String(appState.quotes.length + 1).padStart(3, "0");
+ const baseName = (copy.clientName || "Клиент").replace(/\s*\(Вариант\s*Б\)$/i, "").trim();
+ copy.clientName = baseName + " (Вариант Б)";
+ copy.laborItems = (copy.laborItems || []).map(it => ({ ...it, uid: uid() }));
+ copy.materialItems = (copy.materialItems || []).map(it => ({ ...it, uid: uid() }));
+ appState.quotes.unshift(copy);
+ saveState();
+ openQuoteEditor(copy.id);
+ showToast("📋 Създаден е Вариант Б — можеш да редактираш спокойно!");
+ }
+
+ function applyQuickPackage(pkgKey) {
+ const q = getCurrentQuote();
+ if (!q) return;
+ const r = q.rooms[appState.activeRoomIdx] || { name: "Стая", walls: 40, ceiling: 20, floor: 20, linPerim: 18, linCorners: 6 };
+ const walls = Number(r.walls) || 0;
+ const ceil = Number(r.ceiling) || 0;
+ const flr = Number(r.floor) || 0;
+ const perim = Number(r.linPerim) || 0;
+ const wc = +(walls + ceil).toFixed(2) || 20;
+
+ const packages = {
+ refresh: {
+ label: "Освежаване (грунд + боя)",
+ items: [
+ { id: "srv_grund", qty: wc },
+ { id: "srv_boya_byalo", qty: wc }
+ ]
+ },
+ plaster_paint: {
+ label: "Шпакловка + Боя",
+ items: [
+ { id: "srv_grund", qty: wc },
+ { id: "srv_shpaklovka_gips", qty: walls || wc },
+ { id: "srv_shpaklovka_fina", qty: wc },
+ { id: "srv_boya_byalo", qty: wc }
+ ]
+ },
+ gk_ceiling: {
+ label: "Таван гипсокартон",
+ items: [
+ { id: "srv_gk_tavan_prav", qty: ceil || flr || 15 },
+ { id: "srv_gk_fugirane", qty: ceil || flr || 15 },
+ { id: "srv_grund", qty: ceil || flr || 15 },
+ { id: "srv_boya_byalo", qty: ceil || flr || 15 }
+ ]
+ },
+ bath: {
+ label: "Баня (хидро + плочки)",
+ items: [
+ { id: "srv_hidro", qty: +(flr + walls * 0.4).toFixed(1) || 12 },
+ { id: "srv_fayans", qty: walls || 20 },
+ { id: "srv_granitogres", qty: flr || 5 },
+ { id: "srv_silikonirane", qty: perim || 10 }
+ ]
+ },
+ laminate: {
+ label: "Ламинат + Первази",
+ items: [
+ { id: "srv_laminat", qty: flr || 18 },
+ { id: "srv_pervazi", qty: perim || 16 }
+ ]
+ }
+ };
+ const pkg = packages[pkgKey];
+ if (!pkg) return;
+ let addedCnt = 0;
+ pkg.items.forEach(spec => {
+ const catItem = appState.laborCatalog.find(x => x.id === spec.id);
+ if (!catItem) return;
+ const qty = Math.max(1, +Number(spec.qty).toFixed(2));
+ const existing = q.laborItems.find(x => x.refId === catItem.id);
+ if (existing) {
+ existing.qty = +(Number(existing.qty || 0) + qty).toFixed(2);
+ } else {
+ q.laborItems.push({ uid: uid(), refId: catItem.id, cat: catItem.cat, name: catItem.name, unit: catItem.unit, qty, basePrice: catItem.price });
+ }
+ addedCnt++;
+ });
+ renderEditorItems();
+ recalcAndRender();
+ saveState();
+ showToast(`⚡ Добавен пакет „${pkg.label}“ (${addedCnt} позиции за ${r.name || 'стаята'})!`);
  }
 
  function deleteCurrentQuote() {
@@ -6357,7 +6476,7 @@
  };
  const mobilePayload = {
  app: "FixBuild-Mobile-Cloud",
- version: "3.3",
+ version: "3.4",
  updatedAt: new Date().toISOString(),
  firm: appState.firm,
  quotes: appState.quotes,
